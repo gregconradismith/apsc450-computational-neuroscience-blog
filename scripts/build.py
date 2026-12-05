@@ -1,0 +1,205 @@
+"""Build the site from editable HTML fragments and shared templates. No dependencies."""
+from pathlib import Path
+from urllib.parse import urlsplit, urljoin, unquote, parse_qs, quote
+from html.parser import HTMLParser
+from datetime import datetime
+import argparse, collections, html, json, os, posixpath, re, shutil
+
+ROOT=Path(__file__).resolve().parents[1]
+BASE='https://apsc450computationalneuroscience.wordpress.com/'
+HOSTS={'apsc450computationalneuroscience.wordpress.com','apsc450computationalneuroscience.com','www.apsc450computationalneuroscience.com'}
+parser=argparse.ArgumentParser();parser.add_argument('--preview',action='store_true');parser.add_argument('--output',default='dist');args=parser.parse_args()
+OUT=ROOT/args.output
+OUT.mkdir(parents=True,exist_ok=True)
+catalog=json.loads((ROOT/'content/catalog.json').read_text())
+protected=json.loads((ROOT/'content/protected.json').read_text())
+external=json.loads((ROOT/'content/external-images.json').read_text())
+media=json.loads((ROOT/'reports/media.json').read_text())
+media_files={f['file']:f for f in media['files']}
+private_materials=json.loads((ROOT/'content/private-materials.json').read_text())
+PRIVATE_READINGS='https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/READINGS.md'
+
+def path_for(url):return unquote(urlsplit(url).path)
+def norm(path):return '/'+path.strip('/')+'/' if path.strip('/') else '/'
+by_path={norm(path_for(p['URL'])):p for p in catalog+protected}
+by_id={str(p['ID']):norm(path_for(p['URL'])) for p in catalog+protected}
+protected_paths={norm(path_for(p['URL'])) for p in protected}
+posts=sorted([p for p in catalog if p['type']=='post'],key=lambda p:p['date'],reverse=True)
+archives={'/posts/':('Announcements',posts),'/author/wmgreg/':('Author: Greg@WM',posts)}
+for p in posts:
+    date=datetime.fromisoformat(p['date'])
+    for key,title in [(f'/{date:%Y}/',f'{date:%Y}'),(f'/{date:%Y/%m}/',date.strftime('%B %Y'))]:
+        archives.setdefault(key,(title,[]))[1].append(p)
+    for kind,label in [('categories','Category'),('tags','Tag')]:
+        for term in p[kind].values():
+            key=f"/{'category' if kind=='categories' else 'tag'}/{term['slug']}/"
+            archives.setdefault(key,(f"{label}: {term['name']}",[]))[1].append(p)
+archive_pages={}
+for route,(title,items) in archives.items():
+    for i in range(0,len(items),10):
+        current=route if i==0 else route+f'page/{i//10+1}/'
+        archive_pages[current]=(title,items[i:i+10],route,i//10+1,(len(items)+9)//10)
+routes=set(by_path)|set(archive_pages)|{'/search/','/site-index/','/404.html'}
+# WordPress short URLs and old ?page_id / ?p links resolve to copied pages.
+shorts={}
+for f in (ROOT/'source').glob('public-posts-*.json'):
+    for p in json.loads(f.read_text())['posts']:
+        if p.get('short_URL'):shorts[p['short_URL'].replace('http://','https://')]=norm(path_for(p['URL']))
+missing_internal=set();preview_external=set();used_media=set()
+
+def relative(target,current):
+    start=current.strip('/') if current.endswith('/') else posixpath.dirname(current.strip('/'))
+    dest=target.lstrip('/')
+    if target.endswith('/'):
+        return posixpath.relpath(dest or '.',start or '.')+'/'
+    return posixpath.relpath(dest,start or '.')
+
+def rewrite_url(value,current,tag='',attribute=''):
+    value=html.unescape(value)
+    if not value or value.startswith(('#','data:','mailto:','tel:','javascript:')):return value
+    if value in shorts:return relative(shorts[value],current)
+    if value.startswith(('assets/','favicon.png')):return relative('/'+value,current)
+    absolute=urljoin(BASE,value)
+    parsed=urlsplit(absolute)
+    clean=absolute.split('#',1)[0]
+    if clean in external:return relative('/'+external[clean],current)
+    if 'wp-content/uploads/' in parsed.path:
+        file='wp-content/uploads/'+unquote(parsed.path.split('wp-content/uploads/',1)[1])
+        if file in private_materials:return private_materials[file]
+        if file in media_files:
+            used_media.add(file)
+            if args.preview and media_files[file]['bytes']>25*1024*1024:
+                preview_external.add(BASE+quote(file));return BASE+quote(file)
+            return relative('/'+file,current)+('#'+parsed.fragment if parsed.fragment else '')
+        return absolute
+    if parsed.netloc in HOSTS:
+        if attribute=='action':
+            if 'wp-login.php' in parsed.path:return absolute
+            return relative('/search/',current)
+        query=parse_qs(parsed.query)
+        if 's' in query:return relative('/search/',current)+'?q='+quote(query['s'][0])
+        if 'p' in query or 'page_id' in query:
+            key=(query.get('p') or query.get('page_id'))[0]
+            path=by_id.get(key)
+        else:path=norm(unquote(parsed.path))
+        if path == '/readings/':return PRIVATE_READINGS
+        if path in protected_paths:return absolute
+        if path in routes:
+            return relative(path,current)+('#'+parsed.fragment if parsed.fragment else '')
+        if parsed.path.endswith('/feed/') or parsed.path=='/feed/':return relative('/feed.xml',current)
+        if parsed.path not in ('/wp-login.php','/xmlrpc.php'):
+            missing_internal.add(absolute)
+        return absolute
+    return absolute if value.startswith('//') else value
+
+class Rewriter(HTMLParser):
+    def __init__(self,current):super().__init__(convert_charrefs=False);self.current=current;self.out=[]
+    def handle_starttag(self,tag,attrs):
+        fixed=[]
+        for key,value in attrs:
+            if value is None:fixed.append(key);continue
+            if key in ('href','src','action','poster','data-orig-file','data-large-file'):
+                value=rewrite_url(value,self.current,tag,key)
+            elif key=='srcset':
+                value=', '.join(' '.join([rewrite_url(v.strip().split()[0],self.current,tag,'src')]+v.strip().split()[1:]) for v in value.split(',') if v.strip())
+            elif key=='style':
+                value=re.sub(r'url\(([^)]+)\)',lambda m:'url('+rewrite_url(m.group(1).strip('"\''),self.current)+')',value)
+            fixed.append(key+'="'+html.escape(value,quote=True)+'"')
+        self.out.append('<'+tag+(' '+' '.join(fixed) if fixed else '')+'>')
+    def handle_startendtag(self,tag,attrs):self.handle_starttag(tag,attrs)
+    def handle_endtag(self,tag):self.out.append('</'+tag+'>')
+    def handle_data(self,data):
+        # Inline theme background image paths are relative to each page.
+        self.out.append(re.sub(r'url\(["\']?(assets/[^)"\']+)["\']?\)',lambda m:'url("'+relative('/'+m.group(1),self.current)+'")',data))
+    def handle_entityref(self,name):self.out.append('&'+name+';')
+    def handle_charref(self,name):self.out.append('&#'+name+';')
+    def handle_comment(self,data):self.out.append('<!--'+data+'-->')
+    def handle_decl(self,data):self.out.append('<!'+data+'>')
+
+def rewrite(text,current):
+    parser=Rewriter(current);parser.feed(text);return ''.join(parser.out)
+
+def template(name):return (ROOT/'templates'/name).read_text()
+
+def nav_for(route):
+    nav=template('navigation.html').replace('href="/"','href="'+BASE+'"')
+    if route!='/':
+        nav=re.sub(r'\b(?:current-menu-item|current_page_item|current-menu-ancestor|current-menu-parent|current_page_parent|current_page_ancestor)\b','',nav)
+        nav=re.sub(r'\saria-current="page"','',nav)
+        def current(m):
+            return m.group(0).replace('class="','class="current-menu-item ',1) if norm(path_for(m.group(2)))==route else m.group(0)
+        nav=re.sub(r'(<li\b[^>]*>\s*<a\b[^>]*href=")([^"]+)("[^>]*>)',current,nav)
+    return nav
+
+def metadata(post):
+    date=datetime.fromisoformat(post['date'])
+    return '<div class="entry-meta"><span class="posted-on"><a href="'+post['URL']+'" rel="bookmark"><time class="entry-date published" datetime="'+post['date']+'">'+date.strftime('%B ')+str(date.day)+date.strftime(', %Y')+'</time></a></span><span class="byline"><span class="sep"> / </span><span class="author vcard"><a class="url fn n" href="'+BASE+'author/wmgreg/">'+html.escape(post['author'])+'</a></span></span></div>'
+
+def article(post,summary=False):
+    title=re.sub(r'\s+(\S+)$',r'&nbsp;\1',post['title']);pid=post['ID'];kind=post['type']
+    if summary:title='<a href="'+post['URL']+'" rel="bookmark">'+title+'</a>'
+    header='<header class="entry-header"><h1 class="entry-title">'+title+'</h1>'+(metadata(post) if kind=='post' else '')+'</header>'
+    content=post['excerpt'] if summary else (ROOT/post['source']).read_text()
+    if path_for(post['URL'])=='/':content=content.replace('<h2 class="wp-block-heading">Further reading</h2>','<h2 class="wp-block-heading" id="FurtherReading">Further reading</h2>')
+    return f'<article id="post-{pid}" class="post-{pid} {kind} type-{kind} status-publish hentry">'+header+'<div class="'+('entry-summary' if summary else 'entry-content')+'">'+content+'</div></article>'
+
+def post_navigation(post):
+    idx=posts.index(post);parts=[]
+    for label,j,cls in [('Previous',idx+1,'nav-previous'),('Next',idx-1,'nav-next')]:
+        if 0<=j<len(posts):parts.append('<div class="'+cls+'"><a href="'+posts[j]['URL']+'" rel="'+('prev' if label=='Previous' else 'next')+'">'+posts[j]['title']+'</a></div>')
+    return '<nav class="navigation post-navigation" aria-label="Post navigation"><div class="nav-links">'+''.join(parts)+'</div></nav>'
+
+def render(route,title,articles,full=False,body_class='',after=''):
+    head=template('head.html')
+    page_title='Computational Neuroscience | a 400-level discussion/capstone course at William &amp; Mary' if route=='/' else title+' | Computational Neuroscience'
+    head=re.sub(r'<title>.*?</title>','<title>'+page_title+'</title>',head,flags=re.S)
+    head=head.replace('</head>','<link rel="stylesheet" href="assets/blocks.css"><link rel="stylesheet" href="assets/site.css"></head>')
+    header=template('header.html').replace('href="'+BASE+'"','href="'+BASE+'"')
+    classes='wp-theme-pubhemingway-rewritten customizer-styles-applied '+body_class
+    if full:classes+=' page-template-nosidebar-page page-template-nosidebar-page-php'
+    if route=='/':classes+=' home'
+    sidebar='' if full else template('sidebar.html')
+    page='<!DOCTYPE html><html lang="en">'+head+'<body class="'+classes+'"><div id="page" class="hfeed site">'+header+nav_for(route)+'<div id="content" class="site-content"><div id="primary" class="content-area"><main id="main" class="site-main" role="main">'+articles+after+'</main></div>'+sidebar+'</div>'+template('footer.html')+'</div><script src="assets/theme.js" defer></script><script src="assets/navigation.js" defer></script><script src="assets/site.js" defer></script></body></html>'
+    target=OUT/route.strip('/')/ 'index.html' if route.endswith('/') else OUT/route.lstrip('/')
+    target.parent.mkdir(parents=True,exist_ok=True);target.write_text(rewrite(page,route))
+
+# All output assets are local in the default build; preview hosting has a 25 MiB file limit.
+shutil.copytree(ROOT/'theme',OUT,dirs_exist_ok=True)
+for file,entry in media_files.items():
+    if args.preview and entry['bytes']>25*1024*1024:continue
+    dest=OUT/file;dest.parent.mkdir(parents=True,exist_ok=True)
+    if not dest.exists() or dest.stat().st_size!=entry['bytes']:shutil.copy2(ROOT/'media'/file,dest)
+
+for route,post in by_path.items():
+    if post.get('protected'):
+        title='Protected: '+post['title']
+        content='<article class="page type-page post-password-required hentry"><header class="entry-header"><h1 class="entry-title">'+title+'</h1></header><div class="entry-content"><p>This content is password-protected.</p><p><a href="'+post['URL']+'">Open the protected page on WordPress</a></p></div></article>'
+        if route == '/readings/':content=content.replace('Open the protected page on WordPress','Open the protected reading repository').replace(post['URL'],PRIVATE_READINGS)
+        render(route,title,content,True,'wp-singular page')
+    else:
+        full=post['page_template']=='nosidebar-page.php'
+        body='wp-singular page page-template-default page-id-'+str(post['ID']) if post['type']=='page' else 'wp-singular single single-post postid-'+str(post['ID'])
+        render(route,post['title'],article(post),full,body,post_navigation(post) if post['type']=='post' else '')
+for route,(title,items,base,page,count) in archive_pages.items():
+    links=[]
+    for n in range(1,count+1):links.append('<a href="'+BASE+(base if n==1 else base+'page/'+str(n)+'/').lstrip('/')+'">'+str(n)+'</a>')
+    heading='<header class="page-header"><h1 class="page-title">'+title+'</h1></header>'
+    render(route,title,heading+''.join(article(p,True) for p in items),False,'archive', '<nav class="navigation paging-navigation" aria-label="Archive pages">'+' &nbsp; '.join(links)+'</nav>')
+search='<article class="page hentry"><header class="entry-header"><h1 class="entry-title">Search</h1></header><div class="entry-content"><form role="search" action="'+BASE+'search/"><label for="site-search">Search this site</label><p><input id="site-search" type="search" name="q"><button type="submit">Search</button></p></form><p id="search-status" role="status"></p><div id="search-results"></div></div></article>'
+render('/search/','Search',search,True,'page')
+index='<article class="page hentry"><header class="entry-header"><h1 class="entry-title">Site index</h1></header><div class="entry-content">'
+for kind,label in [('page','Course pages'),('post','Announcements')]:
+    index+='<h2>'+label+'</h2><ul>'+''.join('<li><a href="'+p['URL']+'">'+p['title']+'</a></li>' for p in sorted(catalog,key=lambda p:html.unescape(p['title']).casefold()) if p['type']==kind)+'</ul>'
+index+='<h2>Protected pages</h2><ul>'+''.join('<li><a href="'+p['URL']+'">'+p['title']+'</a></li>' for p in protected)+'</ul></div></article>'
+render('/site-index/','Site index',index,True,'page')
+render('/404.html','Page not found','<article class="page hentry"><h1>Page not found</h1><p><a href="'+BASE+'site-index/">Browse all pages</a> or <a href="'+BASE+'search/">search this site</a>.</p></article>',True,'error404')
+class Text(HTMLParser):
+    def __init__(self):super().__init__();self.text=[]
+    def handle_data(self,data):self.text.append(data)
+search_index=[]
+for p in catalog:
+    t=Text();t.feed((ROOT/p['source']).read_text());search_index.append({'title':html.unescape(p['title']),'path':norm(path_for(p['URL'])).lstrip('/'),'text':' '.join(' '.join(t.text).split()),'type':p['type']})
+(OUT/'search-index.json').write_text(json.dumps(search_index,ensure_ascii=False))
+(OUT/'.nojekyll').write_text('')
+(ROOT/'reports/build.json').write_text(json.dumps({'preview':args.preview,'public_pages':116,'posts':26,'protected_shells':len(protected),'archive_pages':len(archive_pages),'total_html_routes':len(routes),'copied_media':len(media_files)-len(preview_external),'oversize_preview_links':sorted(preview_external),'unresolved_original_links':sorted(missing_internal)},indent=2)+'\n')
+print(json.dumps({'html_routes':len(routes),'public_pages':116,'posts':26,'protected_shells':len(protected),'archives':len(archive_pages),'media_files':len(media_files),'preview':args.preview,'oversize_preview_links':len(preview_external),'unresolved_original_links':len(missing_internal)},indent=2))

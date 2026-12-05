@@ -1,0 +1,3836 @@
+[
+  {
+    "ID": 3947,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/05/06/final-project-reminders/",
+    "title": "Final project reminders",
+    "slug": "final-project-reminders",
+    "date": "2025-05-06T10:19:24-04:00",
+    "modified": "2025-05-06T10:19:24-04:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Final projects are due Wednesday, May 14. Regardless of your choice of topic and deliverable, remember the guiding principles of this term project include engaging genuinely and deeply with your topic, and creating a high-quality deliverable that represents your best work (and is worthy to be shared with others). If the creation of your deliverable [&hellip;]</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3947-final-project-reminders.html",
+    "protected": false
+  },
+  {
+    "ID": 3939,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/24/notes-from-class-thursday-april-24/",
+    "title": "Notes from class Thursday, April 24",
+    "slug": "notes-from-class-thursday-april-24",
+    "date": "2025-04-24T15:39:02-04:00",
+    "modified": "2025-04-24T15:39:02-04:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>In Computational Neuroscience today, we learned about good old-fashioned AI (GOFAI) and how it compares to modern LLM-based generative AI, through a conversation with  ChatGPT (see link below). <a href=\"https://chatgpt.com/share/680a8feb-0c38-8007-b8f9-4c22e38c2520\" rel=\"nofollow\">https://chatgpt.com/share/680a8feb-0c38-8007-b8f9-4c22e38c2520</a> Have a good weekend. &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3939-notes-from-class-thursday-april-24.html",
+    "protected": false
+  },
+  {
+    "ID": 3937,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/21/preparation-for-class-tuesday-april-22/",
+    "title": "Preparation for class Tuesday, April 22",
+    "slug": "preparation-for-class-tuesday-april-22",
+    "date": "2025-04-21T10:37:40-04:00",
+    "modified": "2025-04-21T10:37:40-04:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>There is no assignment before class. Use the released time to work on your final project. You might want to bring a laptop on Tuesday because I will give you some time to submit course evaluations. &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3937-preparation-for-class-tuesday-april-22.html",
+    "protected": false
+  },
+  {
+    "ID": 3933,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/16/preparation-for-class-thursday-april-17/",
+    "title": "Preparation for class Thursday, April 17",
+    "slug": "preparation-for-class-thursday-april-17",
+    "date": "2025-04-16T13:30:36-04:00",
+    "modified": "2025-04-16T13:30:36-04:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>On Thursday we will be discussing Theory of Mind. There is no assigned reading or watching to be done before class. Use the extra time to work on your term project. &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3933-preparation-for-class-thursday-april-17.html",
+    "protected": false
+  },
+  {
+    "ID": 3928,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/12/preparation-for-class-tuesday-april-15/",
+    "title": "Preparation for class Tuesday, April 15",
+    "slug": "preparation-for-class-tuesday-april-15",
+    "date": "2025-04-12T12:00:16-04:00",
+    "modified": "2025-04-12T12:00:16-04:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>In the next class, we will discuss how linguistics turned computational with the work of Noam Chomsky &#8211; see blog page Language is not learned. There are three short videos to watch prior to class. Use the extra time to continue working on your final projects. &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3928-preparation-for-class-tuesday-april-15.html",
+    "protected": false
+  },
+  {
+    "ID": 3921,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/09/preparation-for-class-thursday-april-10/",
+    "title": "Preparation for class Thursday, April 10",
+    "slug": "preparation-for-class-thursday-april-10",
+    "date": "2025-04-09T08:17:59-04:00",
+    "modified": "2025-04-09T08:17:59-04:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The assignment for class Thursday includes two short readings related to the neuroscience of smell. See the blog page: Olfactory Coding. &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3921-preparation-for-class-thursday-april-10.html",
+    "protected": false
+  },
+  {
+    "ID": 3909,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/04/preparation-for-class-tuesday-april-8/",
+    "title": "Preparation for class Tuesday, April 8",
+    "slug": "preparation-for-class-tuesday-april-8",
+    "date": "2025-04-04T19:07:49-04:00",
+    "modified": "2025-04-04T19:07:49-04:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Next class we will be discussing Hippocampal Place Cells. The only preparation is to watch a short video on the topic (see blog page). Use the extra time to continue working on your final projects. &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3909-preparation-for-class-tuesday-april-8.html",
+    "protected": false
+  },
+  {
+    "ID": 3904,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/02/preparation-for-class-thursday-april-3/",
+    "title": "Preparation for class Thursday, April 3",
+    "slug": "preparation-for-class-thursday-april-3",
+    "date": "2025-04-02T13:48:11-04:00",
+    "modified": "2025-04-02T13:48:11-04:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Next class we will be discussing EEG, local field potentials, and hippocampal place cells. There is nothing to read in advance. Friendly reminder: The target date for the Final Project proposal is today. This is assignment #4 in Bb. Don&#8217;t rush on this assignment! It&#8217;s important that you think carefully about your project proposal (topic, [&hellip;]</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3904-preparation-for-class-thursday-april-3.html",
+    "protected": false
+  },
+  {
+    "ID": 3900,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/03/28/preparation-for-class-tuesday-april-1/",
+    "title": "Preparation for class Tuesday, April 1",
+    "slug": "preparation-for-class-tuesday-april-1",
+    "date": "2025-03-28T08:57:32-04:00",
+    "modified": "2025-03-28T08:57:32-04:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Next class we will be discussing Thalamus: Firing Mode and Synaptic Interactions. The reading is Steriade, M., McCormick, D. A., &amp; Sejnowski, T. J. (1993). Thalamocortical oscillations in the sleeping and aroused brain. Science, 262(5134), 679-685. [PDF] Friendly reminder: Work on your Final Project proposal this weekend (target date Wednesday, April 2). I recommend you [&hellip;]</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3900-preparation-for-class-tuesday-april-1.html",
+    "protected": false
+  },
+  {
+    "ID": 3893,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/thalamus-firing-mode-and-synaptic-interactions/",
+    "title": "Thalamus: Firing Mode and Synaptic interactions",
+    "slug": "thalamus-firing-mode-and-synaptic-interactions",
+    "date": "2025-03-28T08:52:31-04:00",
+    "modified": "2025-03-28T08:52:31-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Preparation Read Steriade, M., McCormick, D. A., &amp; Sejnowski, T. J. (1993). Thalamocortical oscillations in the sleeping and aroused brain. Science, 262(5134), 679-685. [PDF] Work on your Final Project proposal (target date Wednesday, April 2).</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3893-thalamus-firing-mode-and-synaptic-interactions.html",
+    "protected": false
+  },
+  {
+    "ID": 3886,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/03/25/reading-for-thursday-february-27-3/",
+    "title": "Reading for Thursday, February 27",
+    "slug": "reading-for-thursday-february-27-3",
+    "date": "2025-03-25T13:45:36-04:00",
+    "modified": "2025-03-25T13:45:36-04:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The assignment for Thursday, March 27 is posted. See the blog page Synaptic Scaling and Synaptic Computation. Bring the reading to class and be prepared to share your thoughts. &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3886-reading-for-thursday-february-27-3.html",
+    "protected": false
+  },
+  {
+    "ID": 3877,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2025/",
+    "title": "Spring 2025",
+    "slug": "spring-2025",
+    "date": "2025-03-20T16:43:58-04:00",
+    "modified": "2025-03-20T16:43:58-04:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3877-spring-2025.html",
+    "protected": false
+  },
+  {
+    "ID": 3870,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/03/20/preparation-for-class-tuesday-march-25/",
+    "title": "Preparation for class Tuesday, March 25",
+    "slug": "preparation-for-class-tuesday-march-25",
+    "date": "2025-03-20T16:00:24-04:00",
+    "modified": "2025-03-20T16:00:24-04:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The blog page Hebbian synapses and spike-time dependent plasticity (STDP) has been updated. The main reading is Our main reading is “Hebbian Learning and Plasticity” by Wulfram Gerstner. As you start thinking about your Final Project, I recommend you take a look at these good examples. &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3870-preparation-for-class-tuesday-march-25.html",
+    "protected": false
+  },
+  {
+    "ID": 3874,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2025-final-project-statement/",
+    "title": "Spring 2025 Final Project Statement",
+    "slug": "spring-2025-final-project-statement",
+    "date": "2025-03-20T15:59:52-04:00",
+    "modified": "2025-03-20T15:59:52-04:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The term project will involve independent library research and deep intellectual engagement with computational neuroscience topic of interest to you. As a deliverable that demonstrates your learning, you might wish to construct a blog page that introduces the other students to your topic, much like those used in this course. &nbsp;This blog page would include [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3874-spring-2025-final-project-statement.html",
+    "protected": false
+  },
+  {
+    "ID": 3860,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/03/19/reading-for-thursday-february-27/",
+    "title": "Reading for Thursday, February 27",
+    "slug": "reading-for-thursday-february-27",
+    "date": "2025-03-19T10:11:20-04:00",
+    "modified": "2025-03-19T10:11:20-04:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The assignment for Thursday, March 20 is posted. See the blog page The Recent Excitement about Neural Networks. Upload your work to Bb as Assignment #3. Bring a copy to class and be prepared to share your thoughts. &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3860-reading-for-thursday-february-27.html",
+    "protected": false
+  },
+  {
+    "ID": 3837,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/03/07/enjoy-spring-break/",
+    "title": "Enjoy Spring Break!",
+    "slug": "enjoy-spring-break",
+    "date": "2025-03-07T14:18:35-05:00",
+    "modified": "2025-03-07T14:18:35-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>I wish you all a good Spring Break. If you want to learn more about computational neuroscience over break, here are two ideas (entirely optional). You could read Genealogy of the “Grandmother Cell” — a short history of neuroscience essay (30 min) that considers philosophical aspects of the concept of feature detectors in visual processing. [&hellip;]</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3837-enjoy-spring-break.html",
+    "protected": false
+  },
+  {
+    "ID": 3833,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/03/05/reading-for-thursday-march-6/",
+    "title": "Reading for Thursday, March 6",
+    "slug": "reading-for-thursday-march-6",
+    "date": "2025-03-05T15:51:37-05:00",
+    "modified": "2025-03-05T15:51:37-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The reading for class on Thursday is the classic paper &#8220;What the frog&#8217;s eye tells the frog&#8217;s brain&#8221; by Lettvin, J. Y., Maturana, H. R., McCulloch, W. S., &amp; Pitts, W. H. (1959).  Proceedings of the IRE, 47(11), 1940-1951. Focus on the Introduction, Methods, the first paragraph of Findings, General Discussion and Conclusion. That is, read [&hellip;]</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3833-reading-for-thursday-march-6.html",
+    "protected": false
+  },
+  {
+    "ID": 3825,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/28/preparation-for-class-tuesday-march-4/",
+    "title": "Preparation for class Tuesday, March 4",
+    "slug": "preparation-for-class-tuesday-march-4",
+    "date": "2025-02-28T11:52:11-05:00",
+    "modified": "2025-02-28T11:52:11-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Our paper for Tuesday is Carr, C.E., 1993. Processing of temporal information in the brain. Annual review of neuroscience, 16(1), pp.223-243.  This review discusses studies of neural coding of temporal information in the neuroethological context of weakly electric fish, barn owls, and echolocating bats.  The circuits considered achieve their function using delay lines and coincidence [&hellip;]</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3825-preparation-for-class-tuesday-march-4.html",
+    "protected": false
+  },
+  {
+    "ID": 3818,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/26/reading-for-thursday-february-27-2/",
+    "title": "Reading for Thursday, February 27",
+    "slug": "reading-for-thursday-february-27-2",
+    "date": "2025-02-26T16:07:44-05:00",
+    "modified": "2025-02-26T16:07:44-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The reading for class on Thursday is a recent review by Mikail Khona and Ila R. Fiete on Attractor and integrator networks in the brain. [PDF] The entire review is quite good. Please read the text through in its entirety (pp. 744-761). Read closely and be prepared to ask questions. Class Thursday will focus on [&hellip;]</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3818-reading-for-thursday-february-27-2.html",
+    "protected": false
+  },
+  {
+    "ID": 3803,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/19/preparation-for-next-class-tuesday-february-25/",
+    "title": "Preparation for next class Tuesday, February 25",
+    "slug": "preparation-for-next-class-tuesday-february-25",
+    "date": "2025-02-19T14:55:46-05:00",
+    "modified": "2025-02-19T15:02:40-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Because William &amp; Mary is closed on Thursday for Winter Storm Kingston, the next class will not be until next week: Tuesday, February 25. The blog page for Tuesday is Line attractor networks (or how the brain keeps the eyes still). Come to class having carefully read the assigned PNAS article. Enjoy the snow. Be [&hellip;]</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3803-preparation-for-next-class-tuesday-february-25.html",
+    "protected": false
+  },
+  {
+    "ID": 3796,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/14/preparation-for-class-tuesday-february-18/",
+    "title": "Preparation for class Tuesday, February 18",
+    "slug": "preparation-for-class-tuesday-february-18",
+    "date": "2025-02-14T16:16:56-05:00",
+    "modified": "2025-02-14T16:16:56-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Tuesday will be our second day discussing &#8220;neural integrators&#8221;. The blog page is Neural Integrators (e.g., the vestibulo-ocular reflex and head direction cells). The assignment before class on Tuesday is the following two readings. Read pp. 376-385 of Baer, Connors, and Paradiso (topic: the Vestibular System). [PDF] Read pp. 33-38, 42-44 of Robinson (1989). Integrating with neurons. Annu [&hellip;]</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3796-preparation-for-class-tuesday-february-18.html",
+    "protected": false
+  },
+  {
+    "ID": 3786,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/12/preparation-for-class-thursday-february-6-2/",
+    "title": "Preparation for class Thursday, February 13",
+    "slug": "preparation-for-class-thursday-february-6-2",
+    "date": "2025-02-12T11:28:00-05:00",
+    "modified": "2025-02-14T16:14:20-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The reading for class on Thursday is Goldman, Compte, and Wang (2009).  Neural Integrator Models.  Focus on pp. 165-172 and Figures 1-5. This will be the first of two days discussing &#8220;neural integrators&#8221;. The blog page for the next two classes is Neural Integrators (e.g., the vestibulo-ocular reflex and head direction cells), but the only assignment [&hellip;]</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3786-preparation-for-class-thursday-february-6-2.html",
+    "protected": false
+  },
+  {
+    "ID": 3779,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/08/preparation-for-class-tuesday-february-11/",
+    "title": "Preparation for class Tuesday, February 11",
+    "slug": "preparation-for-class-tuesday-february-11",
+    "date": "2025-02-08T17:53:03-05:00",
+    "modified": "2025-02-08T17:53:03-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The video and readings for class on Tuesday are posted on the course blog page Marr&#8217;s Three Levels of Inquiry. The written part is to be turned in at the beginning of class, so it needs to be printed out (but there is no need to upload it to Blackboard). &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3779-preparation-for-class-tuesday-february-11.html",
+    "protected": false
+  },
+  {
+    "ID": 3769,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/05/preparation-for-class-thursday-february-6/",
+    "title": "Preparation for class Thursday, February 6",
+    "slug": "preparation-for-class-thursday-february-6",
+    "date": "2025-02-05T11:56:27-05:00",
+    "modified": "2025-02-05T11:56:27-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The reading for class on Tuesday is posted on the course blog page Information, Representation, and Physical Computation. &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3769-preparation-for-class-thursday-february-6.html",
+    "protected": false
+  },
+  {
+    "ID": 3752,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/01/31/preparation-for-class-tuesday-february-4/",
+    "title": "Preparation for class Tuesday, February 4",
+    "slug": "preparation-for-class-tuesday-february-4",
+    "date": "2025-01-31T10:29:25-05:00",
+    "modified": "2025-01-31T10:29:25-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The readings for class on Tuesday is posted on the course blog page Philosophy and our mental life. The written part is to be turned in via Blackboard as Assignment 2. This is due before class on Tuesday. Please type your answers or write clearly. Include the questions as well as your responses. &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3752-preparation-for-class-tuesday-february-4.html",
+    "protected": false
+  },
+  {
+    "ID": 3732,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/the-organization-of-the-brain/",
+    "title": "The Organization of the Brain",
+    "slug": "the-organization-of-the-brain",
+    "date": "2025-01-31T09:55:29-05:00",
+    "modified": "2025-01-31T09:56:02-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Overview By functional organization of the brain, we mean an integrated view of neurophysiology, cellular and systems neuroscience, and the anatomy of the central nervous system. The best introductory reading I know of is this classic Scientific American article by Walle_Nauta and Michael Feirtag titled &#8220;The organization of the brain.&#8221; The peripheral sensory apparatus for [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3732-the-organization-of-the-brain.html",
+    "protected": false
+  },
+  {
+    "ID": 3723,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/01/30/bring-the-reading-to-class-today/",
+    "title": "Bring the reading to class today.",
+    "slug": "bring-the-reading-to-class-today",
+    "date": "2025-01-30T08:06:18-05:00",
+    "modified": "2025-01-30T08:06:18-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Please come to class with a physical or electronic copy of Nagel&#8217;s &#8220;What is it like to be a bat?&#8221; so we can closely read the most critical parts before the discussion. &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3723-bring-the-reading-to-class-today.html",
+    "protected": false
+  },
+  {
+    "ID": 3718,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/01/28/slides-from-today-preparation-for-thursday/",
+    "title": "Slides from today, preparation for Thursday",
+    "slug": "slides-from-today-preparation-for-thursday",
+    "date": "2025-01-28T20:39:02-05:00",
+    "modified": "2025-01-28T20:39:02-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>As promised, here are the &#8220;Is your brain a computer?&#8221; lecture slides Your assignment to prepare for Thursday&#8217;s discussion can be found on the page What is it like to be a bat? &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3718-slides-from-today-preparation-for-thursday.html",
+    "protected": false
+  },
+  {
+    "ID": 3715,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/01/24/preparation-for-class-tuesday-january-28/",
+    "title": "Preparation for class Tuesday, January 28",
+    "slug": "preparation-for-class-tuesday-january-28",
+    "date": "2025-01-24T11:54:27-05:00",
+    "modified": "2025-01-24T11:54:27-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The reading/watching for class on Tuesday is posted on the course blog page Is your brain a computer? The written part is to be turned in via Blackboard as Assignment 1. This is due before class on Tuesday. Please type your answers or write clearly. Include the questions as well as your responses. &#8211;Greg</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": true,
+      "ping_status": "open",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3715-preparation-for-class-tuesday-january-28.html",
+    "protected": false
+  },
+  {
+    "ID": 3659,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/",
+    "title": "A kind of impalpability to this whole business",
+    "slug": "a-kind-of-impalpability-to-this-whole-business",
+    "date": "2025-01-22T20:21:29-05:00",
+    "modified": "2025-01-24T10:59:22-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>What is computational neuroscience? Computational neuroscience has two faces. On the one hand, it builds computational models of neural phenomenon, analogous to the way computational chemistry, climate science, and computational economics, among others, build computational models of their respective phenomena. &nbsp;On the other hand, computational neuroscience studies the way the nervous systems compute and process [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3659-a-kind-of-impalpability-to-this-whole-business.html",
+    "protected": false
+  },
+  {
+    "ID": 3657,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/01/22/welcome-to-computational-neuroscience-spring-2025/",
+    "title": "Welcome to Computational Neuroscience!",
+    "slug": "welcome-to-computational-neuroscience-spring-2025",
+    "date": "2025-01-22T20:20:21-05:00",
+    "modified": "2025-01-24T10:00:53-05:00",
+    "type": "post",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The first day of classes for APSC 450 is Thursday, January 23, 2025. I&#8217;m looking forward to meeting you. I have posted tentative versions of the syllabus and calendar. Feel free to look through the course blog, beginning with the page A kind of impalpability to this whole business.</p>\n",
+    "categories": {
+      "Announcement": {
+        "ID": 290,
+        "name": "Announcement",
+        "slug": "announcement",
+        "description": "",
+        "post_count": 26,
+        "parent": 0,
+        "meta": {
+          "links": {
+            "self": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement",
+            "help": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/categories/slug:announcement/help",
+            "site": "https://public-api.wordpress.com/rest/v1.1/sites/156333255"
+          }
+        }
+      }
+    },
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/posts/3657-welcome-to-computational-neuroscience-spring-2025.html",
+    "protected": false
+  },
+  {
+    "ID": 3639,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/calendar-spring-2025/",
+    "title": "Calendar &#8211; Spring 2025",
+    "slug": "calendar-spring-2025",
+    "date": "2025-01-02T12:00:15-05:00",
+    "modified": "2025-05-06T09:57:16-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Thursday January 23 &#8211;&nbsp;First Day of Classes &#8211;&nbsp;A kind of impalpability to this whole business Tuesday January 28 &#8211;&nbsp;Is your brain a computer? Thursday January 30 &#8211; What&#8217;s it like to be a bat? Friday January 31 &#8211; Last day to add/drop Tuesday February 4 &#8211; Philosophy and our mental life, The problem of&nbsp;qualia,&nbsp;and The [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3639-calendar-spring-2025.html",
+    "protected": false
+  },
+  {
+    "ID": 3575,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/consciousness-without-cortex/",
+    "title": "Consciousness without cortex",
+    "slug": "consciousness-without-cortex",
+    "date": "2023-04-24T13:52:27-04:00",
+    "modified": "2023-04-24T14:18:58-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Assumptions on the neural basis of cognition usually focus on cortical mecha- nisms. Birds have no cortex, but recent studies in parrots and corvids show that their cognitive skills are on par with primates. These cognitive !ndings are accompanied by neurobiological discoveries that reveal avian and mammalian forebrains are homologous, and show similarities in connectivity [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3575-consciousness-without-cortex.html",
+    "protected": false
+  },
+  {
+    "ID": 3519,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/olfactory-network-dynamics/",
+    "title": "Olfactory network dynamics",
+    "slug": "olfactory-network-dynamics",
+    "date": "2023-04-07T15:13:12-04:00",
+    "modified": "2023-04-07T15:24:53-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Preparation Using the Perusall system, closely read and annotate&#8230; Laurent, G. (2002). Olfactory network dynamics and the coding of multidimensional signals. Nature Reviews Neuroscience, 3(11), 884-895. [Nature Reviews Neuroscience] [Perusall] Discussion The contrast between odour representations in the antennal lobe and in the mushroom body is enormous. An observer looking at activity in these two [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3519-olfactory-network-dynamics.html",
+    "protected": false
+  },
+  {
+    "ID": 3484,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/hippocampal-place-cells-2/",
+    "title": "Hippocampal place cells",
+    "slug": "hippocampal-place-cells-2",
+    "date": "2023-03-23T13:19:14-04:00",
+    "modified": "2025-04-04T19:01:38-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Preparation Watch the video lecture below by Nancy Kanwisher on the hippocampus and place cells Nancy Kanwisher- Hippocampus and place cells Further Reading Moser, E.I., Moser, M.B. and McNaughton, B.L., 2017. Spatial representation in the hippocampal formation: a history. Nature neuroscience, 20(11), p.1448.&nbsp;[PDF] Hardcastle, K., Ganguli, S. and Giocomo, L.M., 2017. Cell types for our [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3484-hippocampal-place-cells-2.html",
+    "protected": false
+  },
+  {
+    "ID": 3434,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2023/",
+    "title": "Spring 2023",
+    "slug": "spring-2023",
+    "date": "2023-03-18T17:05:56-04:00",
+    "modified": "2023-03-18T17:05:56-04:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3434-spring-2023.html",
+    "protected": false
+  },
+  {
+    "ID": 3421,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2023-midterm-project/",
+    "title": "Spring 2023 &#8211; Midterm Project",
+    "slug": "spring-2023-midterm-project",
+    "date": "2023-03-18T17:03:57-04:00",
+    "modified": "2023-03-22T11:29:45-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Select one of the following books about consciousness and evolutionary neuroscience. Read your chosen book between Monday March 20 and Sunday March 26. Groups of students with common readings will have book club-like discussions in class on Tuesday March 28. On Thursday March 30 there will be between-group un-book club-type sharing. The Books Metazoa: Animal [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3421-spring-2023-midterm-project.html",
+    "protected": false
+  },
+  {
+    "ID": 3306,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/feature-detectors-what-the-frogs-eye-tells-the-frogs-brain/",
+    "title": "Feature detectors &#8211; What the frog&#8217;s eye tells the frog&#8217;s brain",
+    "slug": "feature-detectors-what-the-frogs-eye-tells-the-frogs-brain",
+    "date": "2023-02-24T09:59:00-05:00",
+    "modified": "2025-03-05T15:51:49-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Assignment Read the &#8220;What the frog&#8217;s eye tells the frog&#8217;s brain&#8221; by Lettvin, J. Y., Maturana, H. R., McCulloch, W. S., &amp; Pitts, W. H. (1959).  Proceedings of the IRE, 47(11), 1940-1951. Focus on the Introduction, Methods, the first paragraph of Findings, General Discussion and Conclusion. That is, read the whole paper but de-emphasize the figures [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3306-feature-detectors-what-the-frogs-eye-tells-the-frogs-brain.html",
+    "protected": false
+  },
+  {
+    "ID": 3115,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/calendar-spring-2023/",
+    "title": "Calendar Spring 2023",
+    "slug": "calendar-spring-2023",
+    "date": "2023-01-16T10:10:39-05:00",
+    "modified": "2023-04-25T20:25:20-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Thursday January 26 &#8211;&nbsp;First Day of Classes &#8211;&nbsp;A kind of impalpability to this whole business Tuesday January 31 &#8211;&nbsp;Is your brain a computer? Thursday February 2 &#8211; What&#8217;s it like to be a bat? Friday February 3 &#8211; Last day to add/drop Tuesday February 7 &#8211; Philosophy and our mental life and The problem of&nbsp;qualia&nbsp; [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3115-calendar-spring-2023.html",
+    "protected": false
+  },
+  {
+    "ID": 3096,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/evelyn-basham-plant-disease-recognition-with-neural-networks/",
+    "title": "Evelyn Basham &#8211; Plant Disease Recognition With Neural Networks",
+    "slug": "evelyn-basham-plant-disease-recognition-with-neural-networks",
+    "date": "2020-05-04T11:12:14-04:00",
+    "modified": "2023-04-29T12:08:21-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Preparation Read: How the brain recognizes objects Watch: Guidelines for Diagnosing Plant Problems After watching the video, jot down a few features of plant diseases (i.e. shape, texture, etc.) that are important to their classification in your notebook. Overview As agriculture continues to develop into a global enterprise, so too does the spread of diseases [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3096-evelyn-basham-plant-disease-recognition-with-neural-networks.html",
+    "protected": false
+  },
+  {
+    "ID": 3091,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2020-final-projects/",
+    "title": "Spring 2020 Final Projects",
+    "slug": "spring-2020-final-projects",
+    "date": "2020-05-04T11:06:30-04:00",
+    "modified": "2023-04-29T12:09:13-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>&nbsp; Evelyn Basham on &#8220;Plant Disease Recognition with Neural Networks&#8221; Mehar Nasir on “The Paradox Of Brain Heterogeneity and Functional Stability&#8221; &nbsp; &nbsp; This page is under construction. &nbsp;Scraps below. Kayla Davis on “The Consciousness Instinct: Unraveling the Mystery of How the Brain Makes the Mind” by Michael S. Gazzaniga Sejal Dhawan on “Beyond Words: [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3091-spring-2020-final-projects.html",
+    "protected": false
+  },
+  {
+    "ID": 3073,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/links/",
+    "title": "Links",
+    "slug": "links",
+    "date": "2020-04-23T16:25:07-04:00",
+    "modified": "2023-02-02T10:42:04-05:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Online Resources for Systems and Computational Neuroscience from the Simons Foundation The Stanford Encyclopedia of Philosophy Houdé, O., Kayser, D., Koenig, O., Proust, J., &amp; Rastier, F. (2004). Dictionary of cognitive science: Neuroscience, psychology, artificial intelligence, linguistics, and philosophy. Routledge. [SWEM Online]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/3073-links.html",
+    "protected": false
+  },
+  {
+    "ID": 2996,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/electroreception/",
+    "title": "Electroreception",
+    "slug": "electroreception",
+    "date": "2020-04-13T15:23:09-04:00",
+    "modified": "2020-04-13T15:23:09-04:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Moller, P. (1995). Electric Fishes: History and Behavior (London: Chapman and Hall). Rose, G.J. (2004). Insights into neural mechanisms and evolution of behaviour from electric fish. Nat. Rev. Neurosci. 5, 943–951. Sawtell, N.B., Williams, A., and Bell, C.C. (2005). From sparks to spikes: information processing in the electrosensory systems of fish. Curr. Opin. Neurobiol. 15, [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2996-electroreception.html",
+    "protected": false
+  },
+  {
+    "ID": 2974,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/thought-beyond-words/",
+    "title": "Thought beyond words",
+    "slug": "thought-beyond-words",
+    "date": "2020-04-13T14:43:06+00:00",
+    "modified": "2020-04-13T14:43:06+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Further reading Thought without language? Since Newton there is no physical, there is just properties of the world, the way things are, and this includes the mental.  Idealization is moving toward reality, not away.  &#8220;Mathematics is a language&#8221; is a metaphor. &nbsp; &nbsp; &nbsp; &nbsp; Schooler, J. W., Ohlsson, S., &amp; [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2974-thought-beyond-words.html",
+    "protected": false
+  },
+  {
+    "ID": 2928,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2020-midterm-glow-and-grow/",
+    "title": "Spring 2020 Midterm Projects &#8211; Peer-to-peer discussion",
+    "slug": "spring-2020-midterm-glow-and-grow",
+    "date": "2020-04-09T15:51:11+00:00",
+    "modified": "2020-04-09T16:23:58+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Find your name/project on the list.  Your assignment is to view and comment on the project that comes before you, the one that comes after you, and two others of your choosing (4 reviews total). For each review, watch (or listen to) the midterm project.  Then share your thoughts with the project author as a [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2928-spring-2020-midterm-glow-and-grow.html",
+    "protected": false
+  },
+  {
+    "ID": 2906,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/andrew-lyubovsky-on-the-mind-on-paper-reading-consciousness-and-rationality-by-david-r-olson/",
+    "title": "Andrew Lyubovsky on &#8220;The mind on paper: reading, consciousness, and rationality&#8221; by David R. Olson",
+    "slug": "andrew-lyubovsky-on-the-mind-on-paper-reading-consciousness-and-rationality-by-david-r-olson",
+    "date": "2020-04-09T15:35:02+00:00",
+    "modified": "2020-04-09T15:35:16+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>David R. Olson.  The mind on paper: reading, consciousness, and rationality.   Cambridge University Press, 2016. Andrew Lyubovsky &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2906-andrew-lyubovsky-on-the-mind-on-paper-reading-consciousness-and-rationality-by-david-r-olson.html",
+    "protected": false
+  },
+  {
+    "ID": 2903,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/anna-rader-on-behave-the-biology-of-humans-at-our-best-and-worst-by-robert-m-sapolsky/",
+    "title": "Anna Rader on &#8220;Behave: The Biology of Humans at Our Best and Worst&#8221; by Robert M. Sapolsky",
+    "slug": "anna-rader-on-behave-the-biology-of-humans-at-our-best-and-worst-by-robert-m-sapolsky",
+    "date": "2020-04-09T15:34:16+00:00",
+    "modified": "2020-04-09T15:36:04+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Robert M. Sapolsky.  Behave: The Biology of Humans at Our Best and Worst.  Penguin, 2017. Anna Rader</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2903-anna-rader-on-behave-the-biology-of-humans-at-our-best-and-worst-by-robert-m-sapolsky.html",
+    "protected": false
+  },
+  {
+    "ID": 2900,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/kayla-davis-on-the-consciousness-instinct-unraveling-the-mystery-of-how-the-brain-makes-the-mind-by-michael-s-gazzaniga/",
+    "title": "Kayla Davis on &#8220;The Consciousness Instinct: Unraveling the Mystery of How the Brain Makes the Mind&#8221; by Michael S. Gazzaniga",
+    "slug": "kayla-davis-on-the-consciousness-instinct-unraveling-the-mystery-of-how-the-brain-makes-the-mind-by-michael-s-gazzaniga",
+    "date": "2020-04-09T15:33:29+00:00",
+    "modified": "2020-04-09T15:36:45+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Michael S. Gazzaniga.  The Consciousness Instinct: Unraveling the Mystery of How the Brain Makes the Mind.  Farrar, Straus and Giroux, 2019. Kayla Davis</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2900-kayla-davis-on-the-consciousness-instinct-unraveling-the-mystery-of-how-the-brain-makes-the-mind-by-michael-s-gazzaniga.html",
+    "protected": false
+  },
+  {
+    "ID": 2897,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/monica-bonilla-on-are-we-smart-enough-to-know-how-smart-animals-are-by-frans-de-waal/",
+    "title": "Monica Bonilla on &#8220;Are We Smart Enough to Know How Smart Animals Are?&#8221; by Frans de Waal",
+    "slug": "monica-bonilla-on-are-we-smart-enough-to-know-how-smart-animals-are-by-frans-de-waal",
+    "date": "2020-04-09T15:32:44+00:00",
+    "modified": "2020-04-09T15:37:32+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Frans de Waal.  Are We Smart Enough to Know How Smart Animals Are?  WW Norton &amp; Company, 2016. Monica Bonilla</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2897-monica-bonilla-on-are-we-smart-enough-to-know-how-smart-animals-are-by-frans-de-waal.html",
+    "protected": false
+  },
+  {
+    "ID": 2894,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/evelyn-basham-on-the-mind-of-the-horse-an-introduction-to-equine-cognition-by-michel-antoine-leblanc/",
+    "title": "Evelyn Basham on &#8220;The Mind of the Horse: An Introduction to Equine Cognition&#8221; by Michel-Antoine Leblanc",
+    "slug": "evelyn-basham-on-the-mind-of-the-horse-an-introduction-to-equine-cognition-by-michel-antoine-leblanc",
+    "date": "2020-04-09T15:27:44+00:00",
+    "modified": "2020-04-09T15:38:16+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Michel-Antoine Leblanc; translated by Giselle Weiss. The Mind of the Horse: An Introduction to Equine Cognition. Harvard University Press, 2013.  [Online via SWEM] Evelyn Basham</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2894-evelyn-basham-on-the-mind-of-the-horse-an-introduction-to-equine-cognition-by-michel-antoine-leblanc.html",
+    "protected": false
+  },
+  {
+    "ID": 2890,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/lindsay-stolting-on-natural-born-cyborgs-minds-technologies-and-the-future-of-human-intelligence-by-andy-clark/",
+    "title": "Lindsay Stolting on &#8220;Natural-Born Cyborgs: Minds, Technologies, and the Future of Human Intelligence&#8221; by Andy Clark",
+    "slug": "lindsay-stolting-on-natural-born-cyborgs-minds-technologies-and-the-future-of-human-intelligence-by-andy-clark",
+    "date": "2020-04-09T15:26:51+00:00",
+    "modified": "2020-04-09T15:38:54+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Andy Clark.  Natural-Born Cyborgs: Minds, Technologies, and the Future of Human Intelligence. Oxford University Press, 2003. Lindsay Stolting <a href=\"https://spark.adobe.com/video/a3TZuQWVm5zX3\" rel=\"nofollow\">https://spark.adobe.com/video/a3TZuQWVm5zX3</a></p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2890-lindsay-stolting-on-natural-born-cyborgs-minds-technologies-and-the-future-of-human-intelligence-by-andy-clark.html",
+    "protected": false
+  },
+  {
+    "ID": 2887,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/saumya-sharman-on-the-soul-of-an-octopus-a-surprising-exploration-into-the-wonder-of-consciousness-on-sy-montgomery/",
+    "title": "Saumya Sharman on &#8220;The Soul of an Octopus: A Surprising Exploration into the Wonder of Consciousness&#8221; on Sy Montgomery",
+    "slug": "saumya-sharman-on-the-soul-of-an-octopus-a-surprising-exploration-into-the-wonder-of-consciousness-on-sy-montgomery",
+    "date": "2020-04-09T15:26:07+00:00",
+    "modified": "2020-04-09T15:39:45+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Sy Montgomery.  The Soul of an Octopus: A Surprising Exploration into the Wonder of Consciousness. Atria Books, 2016. Saumya Sharman <a href=\"https://spark.adobe.com/video/5rHLei2tJYBTX\" rel=\"nofollow\">https://spark.adobe.com/video/5rHLei2tJYBTX</a></p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2887-saumya-sharman-on-the-soul-of-an-octopus-a-surprising-exploration-into-the-wonder-of-consciousness-on-sy-montgomery.html",
+    "protected": false
+  },
+  {
+    "ID": 2884,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/mehar-nasir-on-discovering-the-human-connectome-by-olaf-sporns/",
+    "title": "Mehar Nasir on &#8220;Discovering the Human Connectome&#8221; by Olaf Sporns",
+    "slug": "mehar-nasir-on-discovering-the-human-connectome-by-olaf-sporns",
+    "date": "2020-04-09T15:25:20+00:00",
+    "modified": "2020-04-09T15:40:23+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Olaf Sporns.  Discovering the Human Connectome. MIT Press, 2012.  [Online via SWEM] Mehar Nasir</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2884-mehar-nasir-on-discovering-the-human-connectome-by-olaf-sporns.html",
+    "protected": false
+  },
+  {
+    "ID": 2882,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/bella-salas-on-proust-and-the-squid-the-story-and-science-of-the-reading-brain-by-maryanne-wolf/",
+    "title": "Bella Salas on &#8220;Proust and the Squid: The Story and Science of the Reading Brain&#8221; by Maryanne Wolf",
+    "slug": "bella-salas-on-proust-and-the-squid-the-story-and-science-of-the-reading-brain-by-maryanne-wolf",
+    "date": "2020-04-09T15:24:29+00:00",
+    "modified": "2020-04-09T15:41:06+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Maryanne Wolf.  Proust and the Squid: The Story and Science of the Reading Brain. Harper Perennial, 2008. Bella Salas</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2882-bella-salas-on-proust-and-the-squid-the-story-and-science-of-the-reading-brain-by-maryanne-wolf.html",
+    "protected": false
+  },
+  {
+    "ID": 2876,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/sejal-dhawan-on-beyond-words-what-animals-think-and-feel-by-carl-safina/",
+    "title": "Sejal Dhawan on &#8220;Beyond Words: What Animals Think and Feel&#8221; by Carl Safina",
+    "slug": "sejal-dhawan-on-beyond-words-what-animals-think-and-feel-by-carl-safina",
+    "date": "2020-04-09T15:23:24+00:00",
+    "modified": "2020-04-09T15:43:17+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Carl Safina. Beyond Words: What Animals Think and Feel. Macmillan, 2015. Sejal Dhawan <a href=\"https://spark.adobe.com/video/UXP1mmFpcwMVP\" rel=\"nofollow\">https://spark.adobe.com/video/UXP1mmFpcwMVP</a></p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2876-sejal-dhawan-on-beyond-words-what-animals-think-and-feel-by-carl-safina.html",
+    "protected": false
+  },
+  {
+    "ID": 2873,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/akshata-pisharody-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith/",
+    "title": "Akshata Pisharody on &#8220;Other Minds: The Octopus, the Sea, and the Deep Origins of Consciousness&#8221; by Peter Godfrey-Smith",
+    "slug": "akshata-pisharody-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith",
+    "date": "2020-04-09T15:19:16+00:00",
+    "modified": "2020-04-09T15:44:02+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Peter Godfrey-Smith. Other Minds: The Octopus, the Sea, and the Deep Origins of Consciousness. Farrar, Straus and Giroux, 2016. Akshata Pisharody &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2873-akshata-pisharody-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith.html",
+    "protected": false
+  },
+  {
+    "ID": 2870,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/paul-marcelli-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith/",
+    "title": "Paul Marcelli on &#8220;Other Minds: The Octopus, the Sea, and the Deep Origins of Consciousness&#8221; by Peter Godfrey-Smith",
+    "slug": "paul-marcelli-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith",
+    "date": "2020-04-09T15:18:45+00:00",
+    "modified": "2020-04-09T15:44:38+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Peter Godfrey-Smith. Other Minds: The Octopus, the Sea, and the Deep Origins of Consciousness. Farrar, Straus and Giroux, 2016. Paul Marcelli</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2870-paul-marcelli-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith.html",
+    "protected": false
+  },
+  {
+    "ID": 2867,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/nico-druck-on-metaphors-we-live-by-by-george-lakoff-and-mark-johnson/",
+    "title": "Nico Druck on &#8220;Metaphors We Live By&#8221; by George Lakoff and Mark Johnson",
+    "slug": "nico-druck-on-metaphors-we-live-by-by-george-lakoff-and-mark-johnson",
+    "date": "2020-04-09T15:17:54+00:00",
+    "modified": "2020-04-09T15:45:12+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>George Lakoff and Mark Johnson. Metaphors We Live By. University of Chicago Press, 2008. Nico Druck &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2867-nico-druck-on-metaphors-we-live-by-by-george-lakoff-and-mark-johnson.html",
+    "protected": false
+  },
+  {
+    "ID": 2864,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/andrea-del-carpio-gomez-on-anxious-using-the-brain-to-understand-and-treat-fear-and-anxiety-by-joseph-ledoux/",
+    "title": "Andrea Del Carpio Gomez on &#8220;Anxious: Using the Brain to Understand and Treat Fear and Anxiety&#8221; by Joseph LeDoux  ",
+    "slug": "andrea-del-carpio-gomez-on-anxious-using-the-brain-to-understand-and-treat-fear-and-anxiety-by-joseph-ledoux",
+    "date": "2020-04-09T15:16:12+00:00",
+    "modified": "2020-04-09T15:45:53+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Joseph LeDoux. Anxious: Using the Brain to Understand and Treat Fear and Anxiety. Penguin, 2016. Andrea Del Carpio Gomez <a href=\"https://spark.adobe.com/video/nm3Skep4HXAYJ\" rel=\"nofollow\">https://spark.adobe.com/video/nm3Skep4HXAYJ</a></p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2864-andrea-del-carpio-gomez-on-anxious-using-the-brain-to-understand-and-treat-fear-and-anxiety-by-joseph-ledoux.html",
+    "protected": false
+  },
+  {
+    "ID": 2862,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/alyssa-luz-ricca-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/",
+    "title": "Alyssa Luz-Ricca on &#8220;The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains&#8221; by Joseph LeDoux  ",
+    "slug": "alyssa-luz-ricca-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux",
+    "date": "2020-04-09T15:15:31+00:00",
+    "modified": "2020-04-09T15:48:40+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Joseph LeDoux.  The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains. Viking, 2019. Alyssa Luz-Ricca: <a href=\"https://spark.adobe.com/video/lGTZgrUlxtfWx\" rel=\"nofollow\">https://spark.adobe.com/video/lGTZgrUlxtfWx</a> &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2862-alyssa-luz-ricca-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux.html",
+    "protected": false
+  },
+  {
+    "ID": 2860,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/emma-glass-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/",
+    "title": "Emma Glass on &#8220;The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains&#8221; by Joseph LeDoux  ",
+    "slug": "emma-glass-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux",
+    "date": "2020-04-09T15:13:21+00:00",
+    "modified": "2020-04-09T15:49:30+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Joseph LeDoux.  The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains. Viking, 2019. Emma Glass &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2860-emma-glass-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux.html",
+    "protected": false
+  },
+  {
+    "ID": 2856,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/",
+    "title": "Sarah Jo McGeady on &#8220;The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains&#8221; by Joseph LeDoux  ",
+    "slug": "sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux",
+    "date": "2020-04-09T15:08:50+00:00",
+    "modified": "2020-04-09T15:48:02+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": {
+      "ID": 2420,
+      "type": "page",
+      "link": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/posts/2420",
+      "title": "Spring 2020 Midterm Book Choices"
+    },
+    "excerpt": "<p>Joseph LeDoux.  The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains. Viking, 2019. Sarah Jo McGeady</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2856-sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux.html",
+    "protected": false
+  },
+  {
+    "ID": 2804,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/social-intelligence/",
+    "title": "Social Intelligence",
+    "slug": "social-intelligence",
+    "date": "2020-04-07T17:22:16+00:00",
+    "modified": "2023-04-25T18:47:45-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>[Under construction] Preparation Nancy Kanwisher &#8211; Introduction to Social Intelligence Ken Nakayama &#8211; The Social Mind Rebecca Saxe &#8211; MVPA: Window on the Mind via fMRI Part 1 Rebecca Saxe &#8211; MVPA: Window on the Mind via fMRI Part 2</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2804-social-intelligence.html",
+    "protected": false
+  },
+  {
+    "ID": 2802,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/evolution-of-human-cognition/",
+    "title": "Evolution of human cognition",
+    "slug": "evolution-of-human-cognition",
+    "date": "2020-04-07T17:15:35+00:00",
+    "modified": "2023-04-25T18:53:17-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>[under construction] Preparation Read&nbsp;and annotate Heyes, C. (2012). New thinking: the evolution of human cognition.Phil. Trans. R. Soc. B 367, 2091-2096. &nbsp;&nbsp;[PDF]&nbsp;This link should take you to the assignment within Perusall. &nbsp; Further reading Heyes, C. (2012). New thinking: the evolution of human cognition. Phil. Trans. R. Soc. B 367, 2091-2096.   [PDF] Confer, Jaime C., [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2802-evolution-of-human-cognition.html",
+    "protected": false
+  },
+  {
+    "ID": 2742,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/courses/",
+    "title": "Courses",
+    "slug": "courses",
+    "date": "2020-04-03T17:43:33+00:00",
+    "modified": "2020-04-03T17:44:39+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Tomaso Poggio, and Gabriel Kreiman. RES.9-003 Brains, Minds and Machines Summer Course. Summer 2015. Massachusetts Institute of Technology: MIT OpenCourseWare, <a href=\"https://ocw.mit.edu\" rel=\"nofollow\">https://ocw.mit.edu</a>. License: Creative Commons BY-NC-SA.</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2742-courses.html",
+    "protected": false
+  },
+  {
+    "ID": 2656,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/the-evolution-of-language-systems-in-the-human-brain/",
+    "title": "The evolution of language systems in the human brain",
+    "slug": "the-evolution-of-language-systems-in-the-human-brain",
+    "date": "2020-04-01T13:51:47+00:00",
+    "modified": "2020-04-10T15:15:13+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Preparation Consider this quote: The details of the motor programs instantiated in the motor cortex likewise are phenotypically acquired. Given the architectural similarity of the cortical-striatal-cortical circuits implicated in motor control and cognition noted earlier, it is most unlikely that the cognitive “pattern generators” that specify syntactic operations are innately specified. The neural mechanisms implicated [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2656-the-evolution-of-language-systems-in-the-human-brain.html",
+    "protected": false
+  },
+  {
+    "ID": 2654,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/the-faculty-of-language-what-is-it-who-has-it-and-how-did-it-evolve/",
+    "title": "The faculty of language: What is it, who has it, and how did it evolve?",
+    "slug": "the-faculty-of-language-what-is-it-who-has-it-and-how-did-it-evolve",
+    "date": "2020-04-01T13:51:10+00:00",
+    "modified": "2020-04-08T16:34:42+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>The aim of evolutionary neuroscience is not just to document the history of brain evolution, but to explain it.  (George F. Striedter, Brain Evolution) Preparation Before reading Hauser et al. 2000, review the following distinctions from evolutionary biology. characters that are derived vs. ancestral homology vs. analogy adaptation vs. exaptation To get us started thinking [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2654-the-faculty-of-language-what-is-it-who-has-it-and-how-did-it-evolve.html",
+    "protected": false
+  },
+  {
+    "ID": 2482,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/virtual-classroom/",
+    "title": "Virtual classroom",
+    "slug": "virtual-classroom",
+    "date": "2020-03-17T13:22:45+00:00",
+    "modified": "2020-03-23T20:08:24+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Use your W&amp;M email address when creating accounts.  Do not pay for anything!  Off Campus Access to W&amp;M Libraries Virtual Private Network Zoom Class will meet via Zoom video conference at the normal class time (MWF 11:00-11:50am).  Join the class using this stable URL:  https://cwm.zoom.us/j/674322161 Note: Zoom Pro is available to W&amp;M students. No payment or [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": true,
+      "comment_status": "open",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2482-virtual-classroom.html",
+    "protected": false
+  },
+  {
+    "ID": 2420,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2020-midterm-book-choices/",
+    "title": "Spring 2020 Midterm Book Choices",
+    "slug": "spring-2020-midterm-book-choices",
+    "date": "2020-03-11T13:23:49+00:00",
+    "modified": "2020-04-09T15:01:11+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Joseph LeDoux.  The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains. Viking, 2019. Sarah Jo McGeady: Emma Glass: Alyssa Luz-Ricca: <a href=\"https://spark.adobe.com/video/lGTZgrUlxtfWx\" rel=\"nofollow\">https://spark.adobe.com/video/lGTZgrUlxtfWx</a> Joseph LeDoux. Anxious: Using the Brain to Understand and Treat Fear and Anxiety. Penguin, 2016. Andrea Del Carpio Gomez <a href=\"https://spark.adobe.com/video/nm3Skep4HXAYJ\" rel=\"nofollow\">https://spark.adobe.com/video/nm3Skep4HXAYJ</a> George Lakoff and Mark Johnson. Metaphors We Live By. University of Chicago [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2420-spring-2020-midterm-book-choices.html",
+    "protected": false
+  },
+  {
+    "ID": 2394,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2020-projects/",
+    "title": "Spring 2020",
+    "slug": "spring-2020-projects",
+    "date": "2020-03-03T13:46:38+00:00",
+    "modified": "2020-03-03T14:23:39+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2394-spring-2020-projects.html",
+    "protected": false
+  },
+  {
+    "ID": 2389,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2018-projects/",
+    "title": "Spring 2018",
+    "slug": "spring-2018-projects",
+    "date": "2020-03-03T13:44:35+00:00",
+    "modified": "2020-03-03T14:23:54+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2389-spring-2018-projects.html",
+    "protected": false
+  },
+  {
+    "ID": 2383,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/2019-midterm-project-octopus/",
+    "title": "Spring 2020 Midterm Project Statement",
+    "slug": "2019-midterm-project-octopus",
+    "date": "2020-03-03T13:35:04+00:00",
+    "modified": "2020-03-22T21:18:29+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Select a book relevant to the course that is of personal interest.  Although there are other possibilities, many of these pre-approved book suggestions are focused on animal intelligence (neuroethology), artificial intelligence (cybernetics), consciousness, language, and neuro-culture.  Your book choice for the midterm project may be &#8211; but is not required to be &#8211; related to [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2383-2019-midterm-project-octopus.html",
+    "protected": false
+  },
+  {
+    "ID": 2329,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/assignment-1/",
+    "title": "Assignment 1",
+    "slug": "assignment-1",
+    "date": "2020-01-30T16:38:48+00:00",
+    "modified": "2020-02-05T17:06:09+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>While home for Spring Break, walking the dog with one of your parents, you are introduced to a high school science teacher who recently moved into the neighborhood.   You talk, with dogs on leash, and it becomes apparent that Ms. Z is an experienced teacher midway in age between yourself and your parents.   [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2329-assignment-1.html",
+    "protected": false
+  },
+  {
+    "ID": 2314,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/definitions/",
+    "title": "Definitions",
+    "slug": "definitions",
+    "date": "2020-01-27T17:30:45+00:00",
+    "modified": "2020-01-27T17:43:19+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Preparation None yet. Information Computation Representation &nbsp; &nbsp; &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2314-definitions.html",
+    "protected": false
+  },
+  {
+    "ID": 2290,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/the-problem-of-qualia/",
+    "title": "The problem of qualia",
+    "slug": "the-problem-of-qualia",
+    "date": "2020-01-26T20:00:25+00:00",
+    "modified": "2023-02-03T14:51:58-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Cognitive neuroscientists &#8220;&#8230;ought to be able to exploit the conceptual and technical resources of computational research to help find explanations of how neural structures achieve their effects&#8230;&#8221; (Churchland et al. 1993).&nbsp; &nbsp; Given the range of effects of neural structures &#8212; reflexes to consciousness &#8212; this is a tall order! While it seems plausible that [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2290-the-problem-of-qualia.html",
+    "protected": false
+  },
+  {
+    "ID": 2227,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/the-empty-brain/",
+    "title": "Is the brain a computer?",
+    "slug": "the-empty-brain",
+    "date": "2020-01-21T21:41:11+00:00",
+    "modified": "2025-01-24T11:39:56-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Overview This course focuses on computational neuroscience as the study of how nervous systems perform computations and process information. But is the brain a computer? Or is this conception an&nbsp;analogy drawn from modern technology that we (perhaps inappropriately) apply to the functional organization of nervous systems? &nbsp;What is a computer, exactly? And which brain (i.e., [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2227-the-empty-brain.html",
+    "protected": false
+  },
+  {
+    "ID": 2194,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/calendar-2/",
+    "title": "Calendar Spring 2020",
+    "slug": "calendar-2",
+    "date": "2019-12-27T22:00:10+00:00",
+    "modified": "2023-01-16T09:48:17-05:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Wednesday January 22 &#8211;&nbsp;First Day of Classes &#8211;&nbsp;A kind of impalpability to this whole business Friday January 24 &#8211;&nbsp;Is your brain a computer? Monday January 27 &#8211; What&#8217;s it like to be a bat? Wednesday January 29 &#8211; The problem of&nbsp;qualia&nbsp; Friday January 31 &#8211;&nbsp;Add/Drop Deadline&nbsp;&#8211; Philosophy and our mental life Monday February 3 &#8211; [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2194-calendar-2.html",
+    "protected": false
+  },
+  {
+    "ID": 2135,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/chomsky-without-language/",
+    "title": "Chomsky without language:  Are there perceptual-cognitive universals?",
+    "slug": "chomsky-without-language",
+    "date": "2019-04-11T14:52:41+00:00",
+    "modified": "2023-04-19T15:22:25-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Preparation Read &#8230; Bregman, A.S., 1981. Chomsky without language. Cognition, 10(1-3), p.33.&nbsp;&nbsp;[PDF] Discussion and further reading Thought without language? Since Newton there is no physical, there is just properties of the world, the way things are, and this includes the mental. &nbsp;Idealization is moving toward reality, not away. &nbsp;&#8220;Mathematics is a language&#8221; is a metaphor. [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2135-chomsky-without-language.html",
+    "protected": false
+  },
+  {
+    "ID": 2091,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/breathing-the-prebotc-eupnea-and-sighs/",
+    "title": "Breathing, the preBötC, eupnea, and sighs",
+    "slug": "breathing-the-prebotc-eupnea-and-sighs",
+    "date": "2019-03-27T00:15:40+00:00",
+    "modified": "2019-03-27T00:15:40+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation Smith, J.C., Ellenberger, H.H., Ballanyi, K., Richter, D.W. and Feldman, J.L., 1991. Pre-Botzinger complex: a brainstem region that may generate respiratory rhythm in mammals. Science, 254(5032), pp.726-729.  [PDF] Li, P., Janczewski, W.A., Yackle, K., Kam, K., Pagliardini, S., Krasnow, M.A. and Feldman, J.L., 2016. The peptidergic control circuit for sighing. Nature, 530(7590), p.293.  [PDF] &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2091-breathing-the-prebotc-eupnea-and-sighs.html",
+    "protected": false
+  },
+  {
+    "ID": 2082,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/synaptic-scaling-and-redistribution/",
+    "title": "Synaptic scaling and synaptic computation",
+    "slug": "synaptic-scaling-and-redistribution",
+    "date": "2019-03-27T00:02:55+00:00",
+    "modified": "2025-03-25T13:43:54-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Assignment Read through this blog page and then complete the reading Abbott, L.F. and Regehr, W.G., 2004. Synaptic computation. Nature, 431(7010), p.796. [PDF] Properties of STDP are variable Consider how the amount and type of spike-time-depedent plasticity (STDP) evoked by pairing of pre- and postsynaptic action potentials depends on the preparation and neuronal connection being studied. [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2082-synaptic-scaling-and-redistribution.html",
+    "protected": false
+  },
+  {
+    "ID": 2063,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/scraps/",
+    "title": "Scraps",
+    "slug": "scraps",
+    "date": "2019-03-21T20:18:01+00:00",
+    "modified": "2019-03-21T20:18:01+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2063-scraps.html",
+    "protected": false
+  },
+  {
+    "ID": 2058,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/themes/",
+    "title": "Themes",
+    "slug": "themes",
+    "date": "2019-03-21T20:10:10+00:00",
+    "modified": "2019-03-21T20:10:10+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2058-themes.html",
+    "protected": false
+  },
+  {
+    "ID": 2015,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/projects-3/midterm-project-octopus-gallery/",
+    "title": "Example Midterm Projects",
+    "slug": "midterm-project-octopus-gallery",
+    "date": "2019-03-19T12:44:26+00:00",
+    "modified": "2020-03-03T14:21:44+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": {
+      "ID": 1899,
+      "type": "page",
+      "link": "https://public-api.wordpress.com/rest/v1.1/sites/156333255/posts/1899",
+      "title": "Projects"
+    },
+    "excerpt": "<p>In Spring 2018 students selected one of the two following books The soul of an octopus: A surprising exploration into the wonder of consciousness by Susan Montgomery Montgomery, S., 2015. The soul of an octopus: A surprising exploration into the wonder of consciousness. Simon and Schuster. [SWEM] [Amazon] Reviews: Publishers Weekly, The Guardian, NPR. Other minds: The octopus, [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2015-midterm-project-octopus-gallery.html",
+    "protected": false
+  },
+  {
+    "ID": 1992,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/biosonar/",
+    "title": "Biosonar",
+    "slug": "biosonar",
+    "date": "2019-03-14T14:08:59+00:00",
+    "modified": "2019-03-14T14:08:59+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation Read Chapter 5 &#8220;The Biosonar System of Bats&#8221; (pp. 106-139) in Keith T. Sillar, Laurence D. Picton, William J. Heitler.  Neuroethology of Predation and Escape. Wiley-Blackwell, 2016.  [PDF] Further reading &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1992-biosonar.html",
+    "protected": false
+  },
+  {
+    "ID": 1978,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/cephalopod-brains/",
+    "title": "Cephalopod brains and behavior",
+    "slug": "cephalopod-brains",
+    "date": "2019-03-14T13:43:25+00:00",
+    "modified": "2019-03-14T14:31:46+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation For Tuesday read: Hochner, B., 2008. Octopuses. Current Biology, 18(19), pp.R897-R898.  [PDF] Read Chapter 12 &#8220;Molluscan Defense and Escape Systems&#8221; (pp. 304-325) in Keith T. Sillar, Laurence D. Picton, William J. Heitler.  Neuroethology of Predation and Escape. Wiley-Blackwell, 2016.  [PDF] For Thursday read: Shigeno, S., Andrews, P., Ponte, G. and Fiorito, G., 2018. Cephalopod brains: an overview [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1978-cephalopod-brains.html",
+    "protected": false
+  },
+  {
+    "ID": 1970,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/olfactory-coding/",
+    "title": "Olfactory coding",
+    "slug": "olfactory-coding",
+    "date": "2019-03-14T11:50:18+00:00",
+    "modified": "2025-04-09T07:54:12-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Preparation Read the Introduction and Psychological Questions (two pages: p. 217-218) of Speculations on Smell [PDF] (written 60 years ago by Jerome Y. Lettvin and Robert C. Gesteland). Consider the quality of the writing and the character of this &#8220;phenomenological&#8221; analysis of the lived experience of smell. Read the first half of Chapter 2 &#8220;Olfaction&#8221; [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1970-olfactory-coding.html",
+    "protected": false
+  },
+  {
+    "ID": 1912,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/movies/",
+    "title": "Movies",
+    "slug": "movies",
+    "date": "2019-02-21T13:29:13+00:00",
+    "modified": "2019-02-22T02:50:16+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>&nbsp; &nbsp; &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1912-movies.html",
+    "protected": false
+  },
+  {
+    "ID": 1903,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/final-project-tbd/",
+    "title": "Spring 2020 Final Project Statement",
+    "slug": "final-project-tbd",
+    "date": "2019-02-21T13:15:43+00:00",
+    "modified": "2020-04-22T11:53:05-04:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The term project will involve independent library research and deep intellectual engagement with computational neuroscience topic of interest to you. As a deliverable that demonstrates your learning, you might wish to construct a blog page that introduces the other students to your topic, much like those used in this course.  This blog page would include [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1903-final-project-tbd.html",
+    "protected": false
+  },
+  {
+    "ID": 1899,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/projects-3/",
+    "title": "Projects",
+    "slug": "projects-3",
+    "date": "2019-02-21T13:04:13+00:00",
+    "modified": "2019-02-21T13:04:13+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1899-projects-3.html",
+    "protected": false
+  },
+  {
+    "ID": 1886,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/evolutionary-trends-in-directional-hearing/",
+    "title": "Evolutionary trends in directional hearing",
+    "slug": "evolutionary-trends-in-directional-hearing",
+    "date": "2019-02-19T17:47:08+00:00",
+    "modified": "2023-02-24T09:33:43-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Optional further reading The comparative approach that we have discussed in class is exemplified by this review article: Carr, C.E. and Christensen-Dalsgaard, J., 2016. Evolutionary trends in directional hearing. Current opinion in neurobiology, 40, pp.111-117. Overview Interaural time differences (ITDs) are an important cue for the localization of sounds in azimuthal space. Both birds and [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1886-evolutionary-trends-in-directional-hearing.html",
+    "protected": false
+  },
+  {
+    "ID": 1811,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/how-the-brain-keeps-the-eyes-still/",
+    "title": "Line attractor networks (or how the brain keeps the eyes still)",
+    "slug": "how-the-brain-keeps-the-eyes-still",
+    "date": "2019-02-08T14:24:11+00:00",
+    "modified": "2025-02-19T14:59:43-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Preparation Read Seung, H.S., 1996. How the brain keeps the eyes still. PNAS 93(23):13339-13344. Overview The brain can hold the eyes still because it stores a memory of eye position.  The brain&#8217;s memory of horizontal eye position is stored by persistent neural activity in a network known as the &#8220;neural integrator,&#8221; which is located in the [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1811-how-the-brain-keeps-the-eyes-still.html",
+    "protected": false
+  },
+  {
+    "ID": 1795,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/book-review/",
+    "title": "Books",
+    "slug": "book-review",
+    "date": "2019-02-01T01:21:15+00:00",
+    "modified": "2019-02-21T13:24:56+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Two Amazon &#8220;ideas lists&#8221; for further readings on computational neuroscience: Academic computational neuroscience textbooks and monographs. General interest books related to the course: computational neuroscience, theory of mind, neuroethology, artificial intelligence, etc. &nbsp; &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1795-book-review.html",
+    "protected": false
+  },
+  {
+    "ID": 1761,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-basal-ganglia-and-action-selection/",
+    "title": "Basal ganglia and action selection",
+    "slug": "_-basal-ganglia-and-action-selection",
+    "date": "2019-01-18T23:25:47+00:00",
+    "modified": "2020-04-01T20:42:27+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Close reading Grillner, S., Robertson, B., &amp; Stephenson‐Jones, M. (2013). The evolutionary origin of the vertebrate basal ganglia and its role in action selection. The Journal of physiology, 591(22), 5425-5431.    [PDF] Grillner, S., &amp; Robertson, B. (2016). The basal ganglia over 500 million years. Current Biology, 26(20), R1088-R1100.  [PDF] Summary [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1761-_-basal-ganglia-and-action-selection.html",
+    "protected": false
+  },
+  {
+    "ID": 1731,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/neuroscience-story-and-reading/",
+    "title": "Neuroscience, Story and Reading",
+    "slug": "neuroscience-story-and-reading",
+    "date": "2019-01-17T15:20:38+00:00",
+    "modified": "2019-01-17T15:37:34+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Reading List How Literature Plays with the Brain: The Neuroscience of Reading and Art by Paul B. Armstrong [Amazon] [SWEM] Proust and the Squid: The Story and Science of the Reading Brain by Maryanne Wolf [Amazon] [SWEM] Storytelling and the Sciences of Mind by David Herman  [Amazon] [SWEM] The Cambridge Introduction to Narrative by H. [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1731-neuroscience-story-and-reading.html",
+    "protected": false
+  },
+  {
+    "ID": 1660,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/en-soi-and-pour-soi/",
+    "title": "En-Soi and Pour-Soi",
+    "slug": "en-soi-and-pour-soi",
+    "date": "2019-01-16T21:39:51+00:00",
+    "modified": "2019-01-16T21:39:51+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>En-Soi (being-in-itself, objective) vs. Pour-Soi (being-for-itself, subjective) Sartre defines two types, or ways, of being: en-soi, or being-in-itself, and pour-soi, or being-for-itself. He uses the first of these, en-soi, to describe things that have a definable and complete essence yet are not conscious of themselves or their essential completeness. Trees, rocks, and birds, for example, [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1660-en-soi-and-pour-soi.html",
+    "protected": false
+  },
+  {
+    "ID": 1629,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-random/",
+    "title": "_ Random Scraps",
+    "slug": "_-random",
+    "date": "2019-01-15T21:57:14+00:00",
+    "modified": "2019-01-16T21:36:55+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Writing prompt (200-400 words):  How is the answer to the philosophical/theological question Are we just material beings, or something more? related to (constrained by?) the scientific answer to Is Your Brain a Computer?  Come to the next class prepared to share what you have written in your notebook. Jerry Lettvin&#8217;s thinking was once described &#8212; I [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1629-_-random.html",
+    "protected": false
+  },
+  {
+    "ID": 1604,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/calendar/",
+    "title": "Calendar",
+    "slug": "calendar",
+    "date": "2019-01-15T17:28:03+00:00",
+    "modified": "2023-02-02T15:53:33-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>&nbsp; Thursday January 17 First Day of Classes A kind of impalpability to this whole business Tuesday January 22 What&#8217;s It Like to Be a Bat? Thursday January 24 No Class &nbsp; Tuesday January 29 Philosophy and Our Mental Life Thursday January 31 Marr&#8217;s Three Levels of Inquiry Tuesday February 5 Marr&#8217;s Computational&nbsp;Vision Thursday February [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1604-calendar.html",
+    "protected": false
+  },
+  {
+    "ID": 1597,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/grading-scheme/",
+    "title": "Grading scheme",
+    "slug": "grading-scheme",
+    "date": "2019-01-11T14:33:31+00:00",
+    "modified": "2019-01-11T14:33:32+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>The grading scheme is A = 94.0-100, A- = 90.0-93.9, B+ = 87.0-89.9, B = 84.0-86.9, and so on.</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1597-grading-scheme.html",
+    "protected": false
+  },
+  {
+    "ID": 1591,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/ada-accommadation/",
+    "title": "ADA Accommodation",
+    "slug": "ada-accommadation",
+    "date": "2019-01-11T14:12:51+00:00",
+    "modified": "2019-08-20T00:39:03+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>William &amp; Mary accommodates students with disabilities in accordance with federal laws and university policy.  Any student who feels they may need an accommodation based on the impact of a learning, psychiatric, physical, or chronic health diagnosis should contact Student Accessibility Services staff at 757-221-2512 or at sas@wm.edu to determine if accommodations are warranted and [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1591-ada-accommadation.html",
+    "protected": false
+  },
+  {
+    "ID": 1569,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/projects-2/",
+    "title": "Example Term Projects",
+    "slug": "projects-2",
+    "date": "2019-01-10T14:16:49+00:00",
+    "modified": "2023-04-29T12:30:52-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Coding Pain by Erin Lottes (Spring 2018) Erin: I used a Corel Studio Video free trial, Corel painter studio, and a Wacom drawing tablet that I already owned. &nbsp;I drew my illustrations in painter studio and recorded using the video software. You could do the same thing with MS paint and a regular mouse. The [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1569-projects-2.html",
+    "protected": false
+  },
+  {
+    "ID": 1550,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-neural-fields/",
+    "title": "_ Neural fields",
+    "slug": "_-neural-fields",
+    "date": "2019-01-10T13:09:11+00:00",
+    "modified": "2019-01-10T13:09:11+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; Coombes, S., beim Graben, P. and Potthast, R., 2014. Tutorial on neural field theory. In Neural fields (pp. 1-43). Springer, Berlin, Heidelberg. Summary Response Further reading &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1550-_-neural-fields.html",
+    "protected": false
+  },
+  {
+    "ID": 1513,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/other/",
+    "title": "Other",
+    "slug": "other",
+    "date": "2019-01-09T15:04:12+00:00",
+    "modified": "2019-01-10T12:54:48+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>A bibliography of computational neuroscience books and monographs. The Uri Alon Lab Collection of Complex Networks Nature.com / Subject / Computational Neuroscience Ross Kirsling’s Directed Graph Editor &nbsp; Special Issues of Journals Synthese Volume 153, Issue 3, December 2006.  John Bickle, editor.  This issue is the third annual special issue of Synthese dedicated to “Neuroscience [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1513-other.html",
+    "protected": false
+  },
+  {
+    "ID": 1436,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-cerebellum/",
+    "title": "Synaptic Learning Rules &#8211; Cerebellum",
+    "slug": "_-cerebellum",
+    "date": "2019-01-08T16:57:21+00:00",
+    "modified": "2020-04-01T20:19:51+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class &nbsp; Synaptic Learning Rules Tuned to Functional Requirements Read &#8230; &nbsp; <a href=\"https://www.simonsfoundation.org/2018/10/18/beyond-movement-first-direct-evidence-to-support-thinking-in-the-cerebellum/\" rel=\"nofollow\">https://www.simonsfoundation.org/2018/10/18/beyond-movement-first-direct-evidence-to-support-thinking-in-the-cerebellum/</a> Apps, R. and Garwicz, M., 2005. Anatomical and physiological foundations of cerebellar information processing. Nature Reviews Neuroscience, 6(4), p.297.    [PDF] &nbsp; Summary Response Further reading</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1436-_-cerebellum.html",
+    "protected": false
+  },
+  {
+    "ID": 1428,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-semiotics/",
+    "title": "_  Semiotics",
+    "slug": "_-semiotics",
+    "date": "2019-01-08T16:37:59+00:00",
+    "modified": "2019-01-08T19:44:18+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; Grush, R., 2001. The semantic challenge to computational neuroscience. Theory and Method in the Neurosciences, pp.155-172. &nbsp; &nbsp; Semiotics is the &#8220;study of signs.&#8221;  A sign is traditionally defined as &#8220;something which stands for something else.&#8221; &#8230; All meaningful phenomena (including words and images) are signs. To interpret something [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1428-_-semiotics.html",
+    "protected": false
+  },
+  {
+    "ID": 1424,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-dendritic-computation/",
+    "title": "_  Dendritic computation",
+    "slug": "_-dendritic-computation",
+    "date": "2019-01-08T16:27:18+00:00",
+    "modified": "2019-01-08T16:27:18+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; Stuart, G.J. and Spruston, N., 2015. Dendritic integration: 60 years of progress. Nature Neuroscience, 18(12), p.1713. &nbsp; Summary Response Further reading &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1424-_-dendritic-computation.html",
+    "protected": false
+  },
+  {
+    "ID": 1410,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-consciousness/",
+    "title": "_  Consciousness",
+    "slug": "_-consciousness",
+    "date": "2019-01-08T15:57:22+00:00",
+    "modified": "2019-01-09T00:32:39+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; Levine, J., 1983. Materialism and qualia: The explanatory gap. Pacific philosophical quarterly, 64(4), pp.354-361. &nbsp; Pennartz, Cyriel M. A.. The Brain&#8217;s Representational Power : On Consciousness and the Integration of Modalities, MIT Press, 2015. [ProQuestEbookCentral] &nbsp; The approach I chose for this book is, first, to isolate brain systems [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1410-_-consciousness.html",
+    "protected": false
+  },
+  {
+    "ID": 1404,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-deep-learning/",
+    "title": "_  Deep learning",
+    "slug": "_-deep-learning",
+    "date": "2019-01-07T21:33:01+00:00",
+    "modified": "2019-01-07T21:33:08+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; Guo, Y., Liu, Y., Oerlemans, A., Lao, S., Wu, S. and Lew, M.S., 2016. Deep learning for visual understanding: A review. Neurocomputing, 187, pp.27-48. &nbsp; Summary Response Further reading &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1404-_-deep-learning.html",
+    "protected": false
+  },
+  {
+    "ID": 1393,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-poetry-of-science/",
+    "title": "_  Poetry of science",
+    "slug": "_-poetry-of-science",
+    "date": "2019-01-07T21:18:25+00:00",
+    "modified": "2019-01-07T21:18:25+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; H. Abraham, T., 2012. ‘The Materials of Science, the Ideas of Science, and the Poetry of Science’: Warren McCulloch and Jerry Lettvin. Interdisciplinary Science Reviews, 37(3), pp.269-286. Summary Response Further reading &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1393-_-poetry-of-science.html",
+    "protected": false
+  },
+  {
+    "ID": 1378,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-whats-it-like-to-be-a-bat/",
+    "title": "What&#8217;s it like to be a bat?",
+    "slug": "_-whats-it-like-to-be-a-bat",
+    "date": "2019-01-07T20:56:13+00:00",
+    "modified": "2025-01-30T08:15:41-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Without consciousness the mind-body problem would be much less interesting. With consciousness it seems hopeless. &#8212;Thomas Nagel Preparation Required reading: &nbsp;Nagel, T., 1974. What is it like to be a bat?. The philosophical review, 83(4), pp.435-450.&nbsp; (90 mins). If you find this reading difficult to understand, please watch the video&nbsp;Tips For Reading Philosophy by Ellie [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1378-_-whats-it-like-to-be-a-bat.html",
+    "protected": false
+  },
+  {
+    "ID": 1374,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/theory-of-mind/",
+    "title": "Theory of mind",
+    "slug": "theory-of-mind",
+    "date": "2019-01-07T20:50:31+00:00",
+    "modified": "2025-04-16T13:27:22-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Materials for class discussion are below. You do not need to read/watch anything before class. &#8220;Mind Reading: Human Origins and Theory of Mind&#8221; by Juliane Kaminski Discussion The Heider-Simmel illusion Tell the story of the movie in a few sentences. From: Heider, F., &amp; Simmel, M. (1944) An experimental study in apparent behavior. The American Journal [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1374-theory-of-mind.html",
+    "protected": false
+  },
+  {
+    "ID": 1372,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-bursting-in-sensory-systems/",
+    "title": "_  Bursting in sensory systems",
+    "slug": "_-bursting-in-sensory-systems",
+    "date": "2019-01-07T20:37:34+00:00",
+    "modified": "2019-01-07T20:37:34+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; Krahe, R. and Gabbiani, F., 2004. Burst firing in sensory systems. Nature Reviews Neuroscience, 5(1), p.13. &nbsp; Summary Response Further reading &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1372-_-bursting-in-sensory-systems.html",
+    "protected": false
+  },
+  {
+    "ID": 1355,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-cortical-microcircuits/",
+    "title": "_  Cortical microcircuits",
+    "slug": "_-cortical-microcircuits",
+    "date": "2019-01-07T20:17:44+00:00",
+    "modified": "2019-01-07T21:08:06+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; Shepherd, G.M., 1978. Microcircuits in the nervous system. Scientific American, 238(2), pp.92-103. Schüz, A. and Wullimann, R.M., 2001. What can the cerebral cortex do better than other parts of the brain?  In Brain evolution and cognition (pp. 491-500). &nbsp; Grillner, S., Markram, H., De Schutter, E., Silberberg, G. and [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1355-_-cortical-microcircuits.html",
+    "protected": false
+  },
+  {
+    "ID": 1328,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/future-of-ai/",
+    "title": "History of AI and story understanding",
+    "slug": "future-of-ai",
+    "date": "2019-01-07T19:19:46+00:00",
+    "modified": "2023-04-25T20:17:18-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Preparation Watch this video on Artificial Intelligence in the 1960s (4 min). And this one on the early history of Artificial Intelligence (5 min). Read this viewpoint article by AI leader Patrick Henry Winston ..OR.. Watch his talk about story understanding (60 min). Winston, P.H., 2012. The next 50 years: a personal view. Biologically Inspired Cognitive Architectures, [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1328-future-of-ai.html",
+    "protected": false
+  },
+  {
+    "ID": 1320,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-chomsky/",
+    "title": "Language is not learned &#8211; linguistics turned computational with Chomsky",
+    "slug": "_-chomsky",
+    "date": "2019-01-07T19:07:15+00:00",
+    "modified": "2025-04-12T11:56:59-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>The dispute between rationalism and empiricism concerns the extent to which we are dependent upon sense experience in our effort to gain knowledge. Rationalists claim that there are significant ways in which our concepts and knowledge are gained independently of sense experience. Empiricists claim that sense experience is the ultimate source of all our concepts [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1320-_-chomsky.html",
+    "protected": false
+  },
+  {
+    "ID": 1284,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-conclusion-the-challenge-of-understanding-the-brain/",
+    "title": "_ Conclusion : the challenge of understanding the brain",
+    "slug": "_-conclusion-the-challenge-of-understanding-the-brain",
+    "date": "2019-01-07T18:17:49+00:00",
+    "modified": "2019-01-07T18:24:48+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; Lisman, J., 2015. The challenge of understanding the brain: where we stand in 2015. Neuron, 86(4), pp.864-882. &nbsp; Eliasmith, C. and Trujillo, O., 2014. The use and abuse of large-scale brain models. Current opinion in neurobiology, 25, pp.1-6. &nbsp; &nbsp; Summary Response Further reading &nbsp; Albright, T.D., Jessell, T.M., [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1284-_-conclusion-the-challenge-of-understanding-the-brain.html",
+    "protected": false
+  },
+  {
+    "ID": 1282,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-computational-psychiatry/",
+    "title": "_ Computational psychiatry",
+    "slug": "_-computational-psychiatry",
+    "date": "2019-01-07T18:12:04+00:00",
+    "modified": "2019-01-07T18:12:04+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; &nbsp; Hauser, T.U., Fiore, V.G., Moutoussis, M. and Dolan, R.J., 2016. Computational psychiatry of ADHD: neural gain impairments across Marrian levels of analysis. Trends in neurosciences, 39(2), pp.63-73. &nbsp; Summary Response Further reading &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1282-_-computational-psychiatry.html",
+    "protected": false
+  },
+  {
+    "ID": 1276,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-reinforcement-learning/",
+    "title": "_ Reinforcement learning",
+    "slug": "_-reinforcement-learning",
+    "date": "2019-01-07T18:09:43+00:00",
+    "modified": "2019-01-10T14:05:44+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; &nbsp; Montague, P.R., Hyman, S.E. and Cohen, J.D., 2004. Computational roles for dopamine in behavioural control. Nature, 431(7010), p.760. &nbsp; Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A.A., Veness, J., Bellemare, M.G., Graves, A., Riedmiller, M., Fidjeland, A.K., Ostrovski, G. and Petersen, S., 2015. Human-level control through deep reinforcement [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1276-_-reinforcement-learning.html",
+    "protected": false
+  },
+  {
+    "ID": 1267,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/learning/",
+    "title": "Learning",
+    "slug": "learning",
+    "date": "2019-01-07T17:59:11+00:00",
+    "modified": "2019-01-07T17:59:11+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1267-learning.html",
+    "protected": false
+  },
+  {
+    "ID": 1256,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-spike-timing-dependent-plasticity/",
+    "title": "Hebbian synapses and spike-timing-dependent plasticity",
+    "slug": "_-spike-timing-dependent-plasticity",
+    "date": "2019-01-07T17:49:43+00:00",
+    "modified": "2025-03-20T09:36:04-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Assignment Watch the short video on Synaptic Plasticity (see below). Read this 1-page viewpoint on the &#8220;basic computational unit&#8221; of the brain.  Zador, A. M. (2000). The basic unit of computation. Nature neuroscience, 3(11), 1167-1167.   [PDF] Our main reading is &#8220;Hebbian Learning and Plasticity&#8221; by Wulfram Gerstner. The mathematical formulation of Hebbian plasticity in terms [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1256-_-spike-timing-dependent-plasticity.html",
+    "protected": false
+  },
+  {
+    "ID": 1247,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-spikes-vs-rates/",
+    "title": "_ Spikes vs. Rates",
+    "slug": "_-spikes-vs-rates",
+    "date": "2019-01-07T17:41:14+00:00",
+    "modified": "2019-01-08T16:52:45+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; Mainen, Z.F. and Sejnowski, T.J., 1995. Reliability of spike timing in neocortical neurons. Science, 268(5216), pp.1503-1506. Brette, R., 2015. Philosophy of the spike: rate-based vs. spike-based theories of the brain. Frontiers in systems neuroscience, 9, p.151. Tiesinga, P., Fellous, J.M. and Sejnowski, T.J., 2008. Regulation of spike timing in [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1247-_-spikes-vs-rates.html",
+    "protected": false
+  },
+  {
+    "ID": 1232,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-sparse-representation/",
+    "title": "_ Sparse Representation",
+    "slug": "_-sparse-representation",
+    "date": "2019-01-07T17:17:22+00:00",
+    "modified": "2019-01-10T14:29:53+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; Babadi, B. and Sompolinsky, H., 2014. Sparseness and expansion in sensory representations. Neuron, 83(5), pp.1213-1226. &nbsp; Olshausen, B.A. and Field, D.J., 2004. Sparse coding of sensory inputs. Current opinion in neurobiology, 14(4), pp.481-487. &nbsp; Summary Response Further reading &nbsp; Ganguli, S. and Sompolinsky, H., 2012. Compressed sensing, sparsity, and [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1232-_-sparse-representation.html",
+    "protected": false
+  },
+  {
+    "ID": 1215,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/neural-networks/",
+    "title": "Neural networks",
+    "slug": "neural-networks",
+    "date": "2019-01-07T16:36:06+00:00",
+    "modified": "2019-01-07T16:36:06+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1215-neural-networks.html",
+    "protected": false
+  },
+  {
+    "ID": 1193,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-working-memory/",
+    "title": "_ Working memory",
+    "slug": "_-working-memory",
+    "date": "2019-01-07T16:06:53+00:00",
+    "modified": "2019-01-07T18:48:25+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; &nbsp; Durstewitz, D., Seamans, J.K. and Sejnowski, T.J., 2000. Neurocomputational models of working memory. Nature neuroscience, 3(11s), p.1184. Wang, X.J., 2001. Synaptic reverberation underlying mnemonic persistent activity. Trends in neurosciences, 24(8), pp.455-463. &nbsp; Durstewitz, D. and Seamans, J.K., 2006. Beyond bistability: biophysics and temporal dynamics of working memory. Neuroscience, [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1193-_-working-memory.html",
+    "protected": false
+  },
+  {
+    "ID": 1178,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-short-unsolved-mystery-of-vision/",
+    "title": "_ Unsolved mystery of vision",
+    "slug": "_-short-unsolved-mystery-of-vision",
+    "date": "2019-01-07T15:49:15+00:00",
+    "modified": "2019-01-07T20:33:06+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; Masland, R.H. and Martin, P.R., 2007. The unsolved mystery of vision. Current Biology, 17(15), pp.R577-R582. Summary Response Further reading Masland, R.H., 2001. Neuronal diversity in the retina. Current opinion in neurobiology, 11(4), pp.431-436. Hendry, S.H. and Calkins, D.J., 1998. Neuronal chemistry and functional organization in the primate visual system. [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1178-_-short-unsolved-mystery-of-vision.html",
+    "protected": false
+  },
+  {
+    "ID": 1164,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-template-2/",
+    "title": "Object Recognition",
+    "slug": "_-template-2",
+    "date": "2019-01-07T15:28:05+00:00",
+    "modified": "2023-03-08T09:52:35-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read and annotate a review article How does the brain solve visual object recognition? [Perusall] written by DiCarlo et al. Neuron, 73(3), pp.415-434, 2012 [Cell Press]. The assignment &#8211; due Thursday at 9am &#8211; is focused on the first half of the article (Introduction, Sections 1 and 2, i.e., pp. 415-422) and [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1164-_-template-2.html",
+    "protected": false
+  },
+  {
+    "ID": 1148,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/local/",
+    "title": "Local",
+    "slug": "local",
+    "date": "2019-01-07T15:00:43+00:00",
+    "modified": "2019-01-09T15:13:36+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>&nbsp; &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1148-local.html",
+    "protected": false
+  },
+  {
+    "ID": 1142,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/iteraural-time-difference-coding-and-sound-localization/",
+    "title": "Temporal information processing (e.g., interaural time difference coding and sound localization)",
+    "slug": "iteraural-time-difference-coding-and-sound-localization",
+    "date": "2019-01-07T14:54:54+00:00",
+    "modified": "2025-02-28T11:52:19-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Overview The mammalian medial superior olive (MSO) and the bird nucleus laminaris extract interaural time differences (ITDs) for sound localization.  The Jeffress model posits a delay line and coincidence detector mechanism for this neural computation, as illustrated in the following animation and the video below.   Preparation for class Read pp. 363-372 of Baer, Connors, and Paradiso [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1142-iteraural-time-difference-coding-and-sound-localization.html",
+    "protected": false
+  },
+  {
+    "ID": 1124,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/to-be-placed/",
+    "title": "To Be Placed",
+    "slug": "to-be-placed",
+    "date": "2019-01-06T20:28:04+00:00",
+    "modified": "2019-01-06T20:28:04+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1124-to-be-placed.html",
+    "protected": false
+  },
+  {
+    "ID": 1121,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/therecentexcitmentaboutneuralnetworks/",
+    "title": "The recent excitement about neural networks",
+    "slug": "therecentexcitmentaboutneuralnetworks",
+    "date": "2019-01-06T20:26:57+00:00",
+    "modified": "2025-03-19T10:06:21-04:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Assignment Watch &#8220;But what is a neural network?&#8221; and &#8220;Gradient descent: how neural networks learn&#8221; and &#8220;Backpropagation: Step by Step&#8221; (20 mins each). Read and annotate this classic commentary by Francis Crick entitled &#8220;The recent excitement about neural networks.&#8221; Write out three or more salient quotes from the paper and provide a worthy response (e.g., an astute observation, nuanced critique, [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1121-therecentexcitmentaboutneuralnetworks.html",
+    "protected": false
+  },
+  {
+    "ID": 1114,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/_-template/",
+    "title": "_ Braitenberg&#8217;s vehicles",
+    "slug": "_-template",
+    "date": "2019-01-06T19:59:50+00:00",
+    "modified": "2019-01-07T20:09:33+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Preparation for this class Read &#8230; Braitenberg, Valentino 1986. Vehicles: Experiments in Synthetic Psychology. A Bradford Book. [Amazon] [SWEM] Summary Response Further reading &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1114-_-template.html",
+    "protected": false
+  },
+  {
+    "ID": 1086,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/information-and-physical-computation/",
+    "title": "Information, representation, and physical computation",
+    "slug": "information-and-physical-computation",
+    "date": "2019-01-05T02:12:12+00:00",
+    "modified": "2025-02-05T16:02:08-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Assignment Read Piccinini &amp; Shagrir (2014). Foundations of computational neuroscience. Current Opinion in Neurobiology, 25, 25–30.  [PDF] There is no writing assignment on Blackboard, but the questions that appear throughout this page should help you prepare for class discussion. Summary The reading reiterates much of what we have discussed to date, but goes into more [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1086-information-and-physical-computation.html",
+    "protected": false
+  },
+  {
+    "ID": 1067,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/oculomotor-system/",
+    "title": "Neural integrators (e.g., the vestibulo-ocular reflex and head direction cells)",
+    "slug": "oculomotor-system",
+    "date": "2019-01-04T21:31:17+00:00",
+    "modified": "2025-02-14T16:12:10-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Preparation for class Thursday, February 13 Read pp. 165-172 of&nbsp;Goldman, Compte, and Wang (2009). &nbsp;Neural Integrator Models.&nbsp; This reading discusses neural integrators more generally. Focus on understanding Figures 1-5. Preparation for class Tuesday, February 18 Read pp. 376-385 of Baer, Connors, and Paradiso (The Auditory and Vestibular Systems). [PDF] Read pp. 33-38, 42-44 of Robinson [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1067-oculomotor-system.html",
+    "protected": false
+  },
+  {
+    "ID": 1066,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/foundations/",
+    "title": "Foundations",
+    "slug": "foundations",
+    "date": "2019-01-04T21:31:15+00:00",
+    "modified": "2019-01-04T21:31:15+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1066-foundations.html",
+    "protected": false
+  },
+  {
+    "ID": 1036,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/materialism-and-mechanism/",
+    "title": "Philosophy and our mental life",
+    "slug": "materialism-and-mechanism",
+    "date": "2019-01-04T14:47:15+00:00",
+    "modified": "2025-02-02T11:44:10-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Overview Neuroscientists presume &#8211; and rightly so! &#8211; that brain function does not violate the laws of nature. &nbsp;We take it for granted that our mental functioning is dependent upon &#8212; it is subserved&nbsp;by &#8212; aspects of the natural world that are studied in the sciences of neurophysiology, chemistry, and physics. Similarly, the computation performed [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1036-materialism-and-mechanism.html",
+    "protected": false
+  },
+  {
+    "ID": 1014,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/marrs-three-levels-of-inquiry/",
+    "title": "Marr&#8217;s three levels of inquiry",
+    "slug": "marrs-three-levels-of-inquiry",
+    "date": "2019-01-04T01:59:45+00:00",
+    "modified": "2025-02-11T09:13:46-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Assignment Watch &#8220;How can we study the human mind and brain: Marr&#8217;s levels of analysis&#8221; by Nancy Kanwisher. 1.2 &#8211; How Can We Study the Human Mind and Brain? Marr’s Level’s of Analysis Read the&nbsp;General Introduction (pp. 1-7) [PDF] &nbsp;and Chapter 1 The Philosophy and the Approach (pp. 24-38)&nbsp;[PDF] of Vision: A Computational Investigation into [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1014-marrs-three-levels-of-inquiry.html",
+    "protected": false
+  },
+  {
+    "ID": 1006,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/the-message-and-the-meaning-of-the-message/",
+    "title": "The message and the meaning of the message",
+    "slug": "the-message-and-the-meaning-of-the-message",
+    "date": "2019-01-03T21:25:37+00:00",
+    "modified": "2025-01-24T09:53:52-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>The following material is drawn from the appendix of More Data, More Noise:  A celebration of the 60th birthday of Jerome Y. Lettvin.  In 1973, Jerry recorded an Interactive Lecture entitled  &#8220;A View on the Function of a Neuron.&#8221;  It is an introduction to neurophysiology which at the same time gets right into the issues [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/1006-the-message-and-the-meaning-of-the-message.html",
+    "protected": false
+  },
+  {
+    "ID": 977,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/neural-integrators/",
+    "title": "Neural Computations",
+    "slug": "neural-integrators",
+    "date": "2019-01-03T02:42:01+00:00",
+    "modified": "2019-01-07T16:35:21+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>&nbsp; &nbsp;</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/977-neural-integrators.html",
+    "protected": false
+  },
+  {
+    "ID": 932,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/books-on-computational-neuroscience/",
+    "title": "Books",
+    "slug": "books-on-computational-neuroscience",
+    "date": "2019-01-02T16:28:17+00:00",
+    "modified": "2019-01-10T13:40:58+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>Abraham, T., 2016. Rebel Genius: Warren S. McCulloch&#8217;s Transdisciplinary Life in Science. MIT Press. [Amazon] Anderson, James A. and Edward Rosenfeld, eds. Talking nets: An oral history of neural networks.  MiT Press, 2000.  [Amazon]  [SWEM]  [EBSCO] Arbib, M.A. and Bonaiuto, J.J. eds., 2016. From neuron to cognition via computational neuroscience. pp.0-25. MIT Press.  [Amazon] Auxier, Randall [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/932-books-on-computational-neuroscience.html",
+    "protected": false
+  },
+  {
+    "ID": 923,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/syllabus/",
+    "title": "Syllabus",
+    "slug": "syllabus",
+    "date": "2019-01-02T15:43:14+00:00",
+    "modified": "2025-01-22T19:39:36-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Computational Neuroscience (APSC 450) Spring 2025 ISC 0280 &#8211; Tuesday &amp; Thursday &#8211; 2:00-3:20pmGreg Conradi Smith &#8211; Applied Science, Neuroscience &amp; CAMS Biomathematics What is Computational Neuroscience? Computational Neuroscience has two facets: Development of realistic computational models of neural phenomena, and Understanding how nervous systems compute and process information. Our focus is this second facet: [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/923-syllabus.html",
+    "protected": false
+  },
+  {
+    "ID": 912,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/content/",
+    "title": "Content",
+    "slug": "content",
+    "date": "2019-01-02T15:41:16+00:00",
+    "modified": "2019-01-02T15:41:16+00:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/912-content.html",
+    "protected": false
+  },
+  {
+    "ID": 578,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/resources/",
+    "title": "Resources",
+    "slug": "resources",
+    "date": "2016-03-02T00:04:58+00:00",
+    "modified": "2019-02-11T22:36:12+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "<p>A bibliography of computational neuroscience books and monographs. The Uri Alon Lab Collection of Complex Networks Nature.com / Subject / Computational Neuroscience Ross Kirsling’s Directed Graph Editor Special Issues of Journals Synthese Volume 153, Issue 3, December 2006.  John Bickle, editor.  This issue is the third annual special issue of Synthese dedicated to “Neuroscience and [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/578-resources.html",
+    "protected": false
+  },
+  {
+    "ID": 558,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/projects/",
+    "title": "Projects",
+    "slug": "projects",
+    "date": "2016-02-29T14:19:50+00:00",
+    "modified": "2016-02-29T14:19:50+00:00",
+    "type": "page",
+    "page_template": "default",
+    "parent": false,
+    "excerpt": "",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/558-projects.html",
+    "protected": false
+  }
+]

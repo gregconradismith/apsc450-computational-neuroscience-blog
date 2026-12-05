@@ -1,0 +1,64 @@
+/* Browser smoke checks in CI using Chrome's debugging pipe. No packages. */
+import {spawn} from 'node:child_process';
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1','--directory','dist'],{stdio:'ignore'});
+const chrome=spawn(process.env.CHROME_BIN||'/usr/bin/google-chrome',['--headless=new','--no-sandbox','--disable-dev-shm-usage','--remote-debugging-pipe','--user-data-dir=/tmp/compneuro-ci-browser','--no-first-run','about:blank'],{stdio:['ignore','ignore','ignore','pipe','pipe']});
+let serial=0,buffer='',sessionId;
+const pending=new Map();
+chrome.stdio[4].on('data',chunk=>{
+  buffer+=chunk.toString();
+  let n;
+  while((n=buffer.indexOf('\0'))>=0){
+    const message=buffer.slice(0,n);buffer=buffer.slice(n+1);
+    if(!message)continue;
+    const m=JSON.parse(message);
+    if(m.id){const p=pending.get(m.id);pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(m.error):p.resolve(m.result);}
+  }
+});
+function request(method,params={},session){
+  return new Promise((resolve,reject)=>{
+    const id=++serial,timer=setTimeout(()=>{pending.delete(id);reject(Error('Chrome timed out: '+method))},20000);
+    pending.set(id,{resolve,reject,timer});
+    chrome.stdio[3].write(JSON.stringify({id,method,params,...(session?{sessionId:session}:{})})+'\0');
+  });
+}
+const send=(method,params={})=>request(method,params,sessionId);
+const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+try{
+  for(let n=0;n<100;n++){try{if((await fetch('http://127.0.0.1:8765/')).ok)break}catch{}await wait(100)}
+  const target=await request('Target.createTarget',{url:'about:blank'});
+  sessionId=(await request('Target.attachToTarget',{targetId:target.targetId,flatten:true})).sessionId;
+  await send('Page.enable');await send('Runtime.enable');
+  const checks=[];
+  await fs.mkdir('dist/_qa',{recursive:true});
+  for(const [size,width,height,mobile] of [['desktop',1440,1000,false],['mobile',390,844,true]]){
+    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
+    for(const path of ['','syllabus/','oculomotor-system/','the-empty-brain/','2025/05/06/final-project-reminders/','posts/','search/?q=integrator']){
+      await send('Page.navigate',{url:'http://127.0.0.1:8765/'+path});
+      for(let n=0;n<100;n++){await wait(100);if(await evaluate('document.readyState !== "loading" && !!document.querySelector(".entry-title,.page-title")'))break}
+      await evaluate('document.fonts.ready.then(()=>true)');await wait(300);
+      const result=await evaluate('({title:document.title,heading:document.querySelector(".entry-title,.page-title")?.innerText,width:document.documentElement.scrollWidth,viewport:innerWidth})');
+      assert(result.heading,'Missing heading: '+path);
+      assert(result.width<=result.viewport+1,'Horizontal overflow: '+size+' '+path+' '+JSON.stringify(result));
+      if(path.startsWith('search/')){
+        for(let n=0;n<50;n++){if(await evaluate('document.querySelectorAll("#search-results section").length>0'))break;await wait(100)}
+        assert(await evaluate('document.querySelectorAll("#search-results section").length>0'),'Missing search results');
+        await evaluate('document.getElementById("site-search").value="hippocampal";document.getElementById("site-search").closest("form").requestSubmit()');
+        await wait(200);
+        assert((await evaluate('document.getElementById("search-status").textContent')).includes('hippocampal'),'Search submit did not update');
+      }
+      if(!path&&mobile){
+        assert(await evaluate('(()=>{const b=document.querySelector(".menu-toggle");b.click();const opened=getComputedStyle(document.getElementById("primary-menu")).display!=="none";b.click();return opened&&b.getAttribute("aria-expanded")==="false"})()'),'Mobile menu did not open and close');
+      }
+      if(!path||path==='oculomotor-system/'){
+        const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.min(6500,await evaluate('document.documentElement.scrollHeight')),scale:1}});
+        await fs.writeFile('dist/_qa/'+size+'-'+(path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
+      }
+      checks.push({size,path,...result});
+    }
+  }
+  await fs.writeFile('dist/_qa/browser-checks.json',JSON.stringify({checks,passed:true},null,2));
+  console.log(JSON.stringify({browserChecks:checks.length,passed:true}));
+}finally{chrome.kill('SIGTERM');server.kill('SIGTERM')}

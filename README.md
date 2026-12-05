@@ -1,0 +1,19 @@
+# Computational Neuroscience
+
+[Open the public course site](https://gregconradismith.github.io/computational-neuroscience-blog/)
+
+Faithful static recreation of Greg Conradi Smith's WordPress course blog: 116 public course pages, 26 posts, archives, navigation, local search, and the original theme.
+
+[Protected readings](https://github.com/gregconradismith/computational-neuroscience-blog-private) are maintained in a separate private repository. Reading PDFs and protected page contents are absent from this public repository and its history. Access to readings requires permission to the private companion. Protected roster links remain on WordPress.
+
+## Editing and publishing
+
+Edit content/pages/, content/posts/, content/catalog.json, templates/, theme/ and public media/. A push to main builds, checks, and deploys the site through GitHub Actions.
+
+```sh
+python3 scripts/build.py
+python3 scripts/check_site.py
+python3 -m http.server 8765 --directory dist
+```
+
+The build generates 165 HTML routes. Eleven historical WordPress URLs absent from the published inventory retain their original destinations and are listed in reports/build.json. External video/audio embeds retain their original services.

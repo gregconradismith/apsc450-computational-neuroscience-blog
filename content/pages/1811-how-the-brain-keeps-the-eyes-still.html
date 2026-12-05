@@ -1,0 +1,89 @@
+<h2>Preparation</h2>
+<p>Read <a title="seung1996howbrainkeepseyesstill" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/01/seung1996howbrainkeepseyesstill.pdf">Seung, H.S., 1996. How the brain keeps the eyes still. <i>PNAS </i><i>93</i>(23):13339-13344.</a></p>
+<div>
+<h2>Overview</h2>
+</div>
+<blockquote><p>The brain can hold the eyes still because it stores a memory of eye position.  The brain&#8217;s memory of horizontal eye position is stored by persistent neural activity in a network known as the &#8220;neural integrator,&#8221; which is located in the brainstem and cerebellum.  The observed persistent patterns of activity can be interpreted from the perspective of dynamical systems as an attractive line of fixed points in the neural integrator&#8217;s state space.  [Sebastian Seung, 1996; paraphrased]</p></blockquote>
+<p>Horizontal eye position is controlled by two extra ocular eye muscles (lateral and medial recti) that are innervated by motor neurons in the abducens and oculomotor nuclei, respectively.  Motor nuclei &#8220;read out&#8221; a memory of eye position that is stored in premotor areas, namely, the medical vestibular nucleus (MVN) and prepositus hyoglossi (PH).</p>
+<p>&#8220;memory network&#8221; vs. &#8220;neural integrator&#8221;:  When the head is still, the feedforward inputs to the network are constant, and the network is an autonomous dynamical system amenable to state space analysis.  This is the &#8220;how the brain keeps the eyes still&#8221; limit. During normal behavior, the network receives time-varying vestibular and visual input, and is a driven system rather than an autonomous one.  This is Robinson&#8217;s &#8220;integrating with neurons&#8221; situation.</p>
+<p>Seung discusses the state space portraits of the eye position memory network, modeled as a line attractor, while the read-out network flows toward a point attractor, the location of which is determined by the state of the memory network.</p>
+<p>As in our previous reading by Robinson, Seung discusses how positive feedback changes the time constant of persistent activity.   Seung also discusses the issue of &#8220;fine tuning&#8221; and the idea that synaptic weights could be adjusted through a learning rule.</p>
+<h2>Linear attractor networks</h2>
+<p>The simplest network models are completely linear and a natural extension of the Wilson-Cowan formalism discussed last time.  <a title="AttractorNetworks" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/02/attractornetworks.pdf">The mathematical formalism of attractor networks is summarized in this PDF</a>.</p>
+<p>When a linear network is written in terms of firing rate, the Wilson-Cowan equations are</p>
+<p><img src="https://s0.wp.com/latex.php?latex=%5Ctau+%5Cfrac%7Bd%5Cmathbf%7Bv%7D%7D%7Bdt%7D+%3D+-+%5Cmathbf%7Bv%7D+%2B+W+%5Cmathbf%7Bv%7D+%2B%C2%A0%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=4&#038;c=20201002" srcset="https://s0.wp.com/latex.php?latex=%5Ctau+%5Cfrac%7Bd%5Cmathbf%7Bv%7D%7D%7Bdt%7D+%3D+-+%5Cmathbf%7Bv%7D+%2B+W+%5Cmathbf%7Bv%7D+%2B%C2%A0%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=4&#038;c=20201002 1x, https://s0.wp.com/latex.php?latex=%5Ctau+%5Cfrac%7Bd%5Cmathbf%7Bv%7D%7D%7Bdt%7D+%3D+-+%5Cmathbf%7Bv%7D+%2B+W+%5Cmathbf%7Bv%7D+%2B%C2%A0%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=4&#038;c=20201002&#038;zoom=4.5 4x" alt="&#92;tau &#92;frac{d&#92;mathbf{v}}{dt} = - &#92;mathbf{v} + W &#92;mathbf{v} + &#92;mathbf{f}" class="latex" />.</p>
+<p>Steady states are given by solutions of the following linear algebraic system:</p>
+<p><img src="https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29+%5Cmathbf%7Bv%7D+%3D%C2%A0%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=4&#038;c=20201002" srcset="https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29+%5Cmathbf%7Bv%7D+%3D%C2%A0%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=4&#038;c=20201002 1x, https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29+%5Cmathbf%7Bv%7D+%3D%C2%A0%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=4&#038;c=20201002&#038;zoom=4.5 4x" alt=" (I-W) &#92;mathbf{v} = &#92;mathbf{f}" class="latex" /></p>
+<p>In the generic case, the matrix <img src="https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002" srcset="https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002 1x, https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002&#038;zoom=4.5 4x" alt=" (I-W)" class="latex" /> is full rank and, regardless of <img src="https://s0.wp.com/latex.php?latex=%C2%A0%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002" srcset="https://s0.wp.com/latex.php?latex=%C2%A0%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002 1x, https://s0.wp.com/latex.php?latex=%C2%A0%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002&#038;zoom=4.5 4x" alt=" &#92;mathbf{f}" class="latex" />, there is only one solution, a fixed point given by</p>
+<p><img src="https://s0.wp.com/latex.php?latex=%C2%A0+%5Cmathbf%7Bv%7D+%3D+%28I-W%29%5E%7B-1%7D%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=4&#038;c=20201002" srcset="https://s0.wp.com/latex.php?latex=%C2%A0+%5Cmathbf%7Bv%7D+%3D+%28I-W%29%5E%7B-1%7D%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=4&#038;c=20201002 1x, https://s0.wp.com/latex.php?latex=%C2%A0+%5Cmathbf%7Bv%7D+%3D+%28I-W%29%5E%7B-1%7D%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=4&#038;c=20201002&#038;zoom=4.5 4x" alt="  &#92;mathbf{v} = (I-W)^{-1}&#92;mathbf{f}" class="latex" /></p>
+<p>If the real part of the eigenvalues of <img src="https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002" srcset="https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002 1x, https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002&#038;zoom=4.5 4x" alt=" (I-W)" class="latex" />  are all negative, this is a globally asymptotically stable fixed point, i.e., the type of steady state Seung refers to as a <em>point attractor</em>.   Below is shown the firing rates of three neurons in a point attractor  network.  Regardless of initial condition, the same steady state is approached asymptotically.</p>
+<p><div data-shortcode="caption" id="attachment_1842" style="width: 570px" class="wp-caption alignnone"><img aria-describedby="caption-attachment-1842" loading="lazy" data-attachment-id="1842" data-permalink="https://apsc450computationalneuroscience.wordpress.com/how-the-brain-keeps-the-eyes-still/attractorpoint/" data-orig-file="https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/attractorpoint.png" data-orig-size="560,420" data-comments-opened="1" data-image-title="attractorpoint" data-image-description="" data-image-caption="&lt;p&gt;Dynamics of a point attractor network.&lt;/p&gt;
+" data-large-file="https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/attractorpoint.png?w=560" class="alignnone size-full wp-image-1842" src="https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/attractorpoint.png" alt="attractorpoint" width="560" height="420" srcset="https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/attractorpoint.png 560w, https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/attractorpoint.png?w=150&amp;h=113 150w, https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/attractorpoint.png?w=300&amp;h=225 300w" sizes="auto, (max-width: 560px) 100vw, 560px" /><p id="caption-attachment-1842" class="wp-caption-text">Dynamics of a point attractor network.</p></div></p>
+<p>The special case of interest to Seung is when the matrix <img src="https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002" srcset="https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002 1x, https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002&#038;zoom=4.5 4x" alt=" (I-W)" class="latex" /> has rank <img src="https://s0.wp.com/latex.php?latex=N-1&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002" srcset="https://s0.wp.com/latex.php?latex=N-1&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002 1x, https://s0.wp.com/latex.php?latex=N-1&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002&#038;zoom=4.5 4x" alt="N-1" class="latex" /> (i.e., its nullity is 1) and <img src="https://s0.wp.com/latex.php?latex=%C2%A0%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002" srcset="https://s0.wp.com/latex.php?latex=%C2%A0%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002 1x, https://s0.wp.com/latex.php?latex=%C2%A0%5Cmathbf%7Bf%7D&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002&#038;zoom=4.5 4x" alt=" &#92;mathbf{f}" class="latex" /> is in the range of <img src="https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002" srcset="https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002 1x, https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002&#038;zoom=4.5 4x" alt=" (I-W)" class="latex" />.  One eigenvalue of <img src="https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002" srcset="https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002 1x, https://s0.wp.com/latex.php?latex=%C2%A0%28I-W%29&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002&#038;zoom=4.5 4x" alt=" (I-W)" class="latex" /> is zero, while the other <img src="https://s0.wp.com/latex.php?latex=N-1&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002" srcset="https://s0.wp.com/latex.php?latex=N-1&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002 1x, https://s0.wp.com/latex.php?latex=N-1&#038;bg=ffffff&#038;fg=000&#038;s=1&#038;c=20201002&#038;zoom=4.5 4x" alt="N-1" class="latex" /> eigenvalues are negative.  In this case, there are an infinite number of stable steady states arranged as a line (a <em>line attractor</em>).   Different initial conditions limit on this line, but not necessarily to the same point.</p>
+<p><div data-shortcode="caption" id="attachment_1841" style="width: 570px" class="wp-caption alignnone"><img aria-describedby="caption-attachment-1841" loading="lazy" data-attachment-id="1841" data-permalink="https://apsc450computationalneuroscience.wordpress.com/how-the-brain-keeps-the-eyes-still/attractorline/" data-orig-file="https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/attractorline.png" data-orig-size="560,420" data-comments-opened="1" data-image-title="attractorline" data-image-description="" data-image-caption="&lt;p&gt;Dynamics of a line attractor network.&lt;/p&gt;
+" data-large-file="https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/attractorline.png?w=560" class="alignnone size-full wp-image-1841" src="https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/attractorline.png" alt="attractorline" width="560" height="420" srcset="https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/attractorline.png 560w, https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/attractorline.png?w=150&amp;h=113 150w, https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/attractorline.png?w=300&amp;h=225 300w" sizes="auto, (max-width: 560px) 100vw, 560px" /><p id="caption-attachment-1841" class="wp-caption-text">Dynamics of a line attractor network.</p></div></p>
+<p>Here is the matlab script that made the above figures.</p>
+<pre>% how the brain keeps the eyes still
+% example linear network models
+
+clear; close; clc
+
+% n is number of neurons (you can change this)
+n=4;
+
+% the deficiency of rank you want 
+% point attractors when nullity=0
+% line attractors when nullity=1
+nullity=0; 
+
+
+dt = 0.001; % time step
+tau = 1; % time constant 
+
+% construct random matrix of rank N minus nullity (this is M=-I+W)
+% and make sure real part of eigenvalus is negative<span class="Apple-converted-space"> 
+</span>M = zeros(n,n);
+while any(real(eigs(M))&gt;=0)
+   M = zeros(n,n);
+   for i=1:n-nullity
+      M = M + randn(n,1)*randn(1,n);
+   end
+end
+% this makes sure b is in range of M
+z = orth(M); b = z*randn(size(z,2),1); 
+
+for k=1:10 % number of initial conditions<span class="Apple-converted-space"> 
+</span>   x = randn(n,1);
+   for i = 1:1e5
+      x(:,i+1) = x(:,i)+dt/tau*(M*x(:,i)+b); % M=-I+W
+   end
+
+   % only the 2 or 3 first dimensions are plotted 
+   % (x1, x2) if n=2, (x1, x2, x3) if n&gt;=3 
+   if n&lt;=2
+      plot(x(1,:),x(2,:)); hold on;
+      plot(x(1,end),x(2,end),'*','MarkerSize',10);
+   else
+      plot3(x(1,:),x(2,:),x(3,:),'LineWidth',2); hold on;
+      plot3(x(1,end),x(2,end),x(3,end),'*','MarkerSize',10); hold on;
+      zlabel('x3')<span class="Apple-converted-space"> 
+</span>   end
+   xlabel('x1')
+   ylabel('x2')
+end</pre>
+<h2>Further reading</h2>
+<div>
+<div>The wikipedia page on <a href="https://en.wikipedia.org/wiki/Attractor_network">Attractor networks.</a></div>
+<div></div>
+</div>
+<div><a href="https://www.sciencedirect.com/science/article/pii/S0893608098000641">Seung, H.S., 1998. Continuous attractors and oculomotor control. <i>Neural Networks</i>, <i>11</i>(7-8), pp.1253-1258.</a></div>
+<div>
+<p><a href="https://www.sciencedirect.com/science/article/pii/S0896627300811551">Seung, H.S., Lee, D.D., Reis, B.Y. and Tank, D.W., 2000. Stability of the memory of eye position in a recurrent network of conductance-based model neurons. <i>Neuron</i>, <i>26</i>(1), pp.259-271</a>.</p>
+</div>
+<div>
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+</div>

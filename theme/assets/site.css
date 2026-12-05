@@ -1,0 +1,4 @@
+/* Preserve the original theme; constrain embedded media on small screens. */
+.entry-content iframe { max-width: 100%; }
+.entry-content video, .entry-content audio { max-width: 100%; }
+#search-results section { border-bottom: 1px solid #eee; margin-bottom: 1.7em; }

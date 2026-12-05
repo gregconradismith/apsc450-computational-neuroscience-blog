@@ -1,0 +1,809 @@
+{
+  "found": 142,
+  "posts": [
+    {
+      "ID": 3947,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/05/06/final-project-reminders/",
+      "short_URL": "https://wp.me/pazXq7-11F",
+      "slug": "final-project-reminders",
+      "title": "Final project reminders",
+      "type": "post"
+    },
+    {
+      "ID": 3939,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/24/notes-from-class-thursday-april-24/",
+      "short_URL": "https://wp.me/pazXq7-11x",
+      "slug": "notes-from-class-thursday-april-24",
+      "title": "Notes from class Thursday, April 24",
+      "type": "post"
+    },
+    {
+      "ID": 3937,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/21/preparation-for-class-tuesday-april-22/",
+      "short_URL": "https://wp.me/pazXq7-11v",
+      "slug": "preparation-for-class-tuesday-april-22",
+      "title": "Preparation for class Tuesday, April 22",
+      "type": "post"
+    },
+    {
+      "ID": 3933,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/16/preparation-for-class-thursday-april-17/",
+      "short_URL": "https://wp.me/pazXq7-11r",
+      "slug": "preparation-for-class-thursday-april-17",
+      "title": "Preparation for class Thursday, April 17",
+      "type": "post"
+    },
+    {
+      "ID": 3928,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/12/preparation-for-class-tuesday-april-15/",
+      "short_URL": "https://wp.me/pazXq7-11m",
+      "slug": "preparation-for-class-tuesday-april-15",
+      "title": "Preparation for class Tuesday, April 15",
+      "type": "post"
+    },
+    {
+      "ID": 3921,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/09/preparation-for-class-thursday-april-10/",
+      "short_URL": "https://wp.me/pazXq7-11f",
+      "slug": "preparation-for-class-thursday-april-10",
+      "title": "Preparation for class Thursday, April 10",
+      "type": "post"
+    },
+    {
+      "ID": 3909,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/04/preparation-for-class-tuesday-april-8/",
+      "short_URL": "https://wp.me/pazXq7-113",
+      "slug": "preparation-for-class-tuesday-april-8",
+      "title": "Preparation for class Tuesday, April 8",
+      "type": "post"
+    },
+    {
+      "ID": 3904,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/04/02/preparation-for-class-thursday-april-3/",
+      "short_URL": "https://wp.me/pazXq7-10Y",
+      "slug": "preparation-for-class-thursday-april-3",
+      "title": "Preparation for class Thursday, April 3",
+      "type": "post"
+    },
+    {
+      "ID": 3900,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/03/28/preparation-for-class-tuesday-april-1/",
+      "short_URL": "https://wp.me/pazXq7-10U",
+      "slug": "preparation-for-class-tuesday-april-1",
+      "title": "Preparation for class Tuesday, April 1",
+      "type": "post"
+    },
+    {
+      "ID": 3893,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/thalamus-firing-mode-and-synaptic-interactions/",
+      "short_URL": "https://wp.me/PazXq7-10N",
+      "slug": "thalamus-firing-mode-and-synaptic-interactions",
+      "title": "Thalamus: Firing Mode and Synaptic interactions",
+      "type": "page"
+    },
+    {
+      "ID": 3886,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/03/25/reading-for-thursday-february-27-3/",
+      "short_URL": "https://wp.me/pazXq7-10G",
+      "slug": "reading-for-thursday-february-27-3",
+      "title": "Reading for Thursday, February 27",
+      "type": "post"
+    },
+    {
+      "ID": 3877,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2025/",
+      "short_URL": "https://wp.me/PazXq7-10x",
+      "slug": "spring-2025",
+      "title": "Spring 2025",
+      "type": "page"
+    },
+    {
+      "ID": 3870,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/03/20/preparation-for-class-tuesday-march-25/",
+      "short_URL": "https://wp.me/pazXq7-10q",
+      "slug": "preparation-for-class-tuesday-march-25",
+      "title": "Preparation for class Tuesday, March 25",
+      "type": "post"
+    },
+    {
+      "ID": 3874,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2025-final-project-statement/",
+      "short_URL": "https://wp.me/PazXq7-10u",
+      "slug": "spring-2025-final-project-statement",
+      "title": "Spring 2025 Final Project Statement",
+      "type": "page"
+    },
+    {
+      "ID": 3860,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/03/19/reading-for-thursday-february-27/",
+      "short_URL": "https://wp.me/pazXq7-10g",
+      "slug": "reading-for-thursday-february-27",
+      "title": "Reading for Thursday, February 27",
+      "type": "post"
+    },
+    {
+      "ID": 3837,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/03/07/enjoy-spring-break/",
+      "short_URL": "https://wp.me/pazXq7-ZT",
+      "slug": "enjoy-spring-break",
+      "title": "Enjoy Spring Break!",
+      "type": "post"
+    },
+    {
+      "ID": 3833,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/03/05/reading-for-thursday-march-6/",
+      "short_URL": "https://wp.me/pazXq7-ZP",
+      "slug": "reading-for-thursday-march-6",
+      "title": "Reading for Thursday, March 6",
+      "type": "post"
+    },
+    {
+      "ID": 3825,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/28/preparation-for-class-tuesday-march-4/",
+      "short_URL": "https://wp.me/pazXq7-ZH",
+      "slug": "preparation-for-class-tuesday-march-4",
+      "title": "Preparation for class Tuesday, March 4",
+      "type": "post"
+    },
+    {
+      "ID": 3818,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/26/reading-for-thursday-february-27-2/",
+      "short_URL": "https://wp.me/pazXq7-ZA",
+      "slug": "reading-for-thursday-february-27-2",
+      "title": "Reading for Thursday, February 27",
+      "type": "post"
+    },
+    {
+      "ID": 3803,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/19/preparation-for-next-class-tuesday-february-25/",
+      "short_URL": "https://wp.me/pazXq7-Zl",
+      "slug": "preparation-for-next-class-tuesday-february-25",
+      "title": "Preparation for next class Tuesday, February 25",
+      "type": "post"
+    },
+    {
+      "ID": 3796,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/14/preparation-for-class-tuesday-february-18/",
+      "short_URL": "https://wp.me/pazXq7-Ze",
+      "slug": "preparation-for-class-tuesday-february-18",
+      "title": "Preparation for class Tuesday, February 18",
+      "type": "post"
+    },
+    {
+      "ID": 3786,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/12/preparation-for-class-thursday-february-6-2/",
+      "short_URL": "https://wp.me/pazXq7-Z4",
+      "slug": "preparation-for-class-thursday-february-6-2",
+      "title": "Preparation for class Thursday, February 13",
+      "type": "post"
+    },
+    {
+      "ID": 3779,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/08/preparation-for-class-tuesday-february-11/",
+      "short_URL": "https://wp.me/pazXq7-YX",
+      "slug": "preparation-for-class-tuesday-february-11",
+      "title": "Preparation for class Tuesday, February 11",
+      "type": "post"
+    },
+    {
+      "ID": 3769,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/02/05/preparation-for-class-thursday-february-6/",
+      "short_URL": "https://wp.me/pazXq7-YN",
+      "slug": "preparation-for-class-thursday-february-6",
+      "title": "Preparation for class Thursday, February 6",
+      "type": "post"
+    },
+    {
+      "ID": 3752,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/01/31/preparation-for-class-tuesday-february-4/",
+      "short_URL": "https://wp.me/pazXq7-Yw",
+      "slug": "preparation-for-class-tuesday-february-4",
+      "title": "Preparation for class Tuesday, February 4",
+      "type": "post"
+    },
+    {
+      "ID": 3732,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/the-organization-of-the-brain/",
+      "short_URL": "https://wp.me/PazXq7-Yc",
+      "slug": "the-organization-of-the-brain",
+      "title": "The Organization of the Brain",
+      "type": "page"
+    },
+    {
+      "ID": 3723,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/01/30/bring-the-reading-to-class-today/",
+      "short_URL": "https://wp.me/pazXq7-Y3",
+      "slug": "bring-the-reading-to-class-today",
+      "title": "Bring the reading to class today.",
+      "type": "post"
+    },
+    {
+      "ID": 3718,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/01/28/slides-from-today-preparation-for-thursday/",
+      "short_URL": "https://wp.me/pazXq7-XY",
+      "slug": "slides-from-today-preparation-for-thursday",
+      "title": "Slides from today, preparation for Thursday",
+      "type": "post"
+    },
+    {
+      "ID": 3715,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/01/24/preparation-for-class-tuesday-january-28/",
+      "short_URL": "https://wp.me/pazXq7-XV",
+      "slug": "preparation-for-class-tuesday-january-28",
+      "title": "Preparation for class Tuesday, January 28",
+      "type": "post"
+    },
+    {
+      "ID": 3659,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/",
+      "short_URL": "https://wp.me/PazXq7-X1",
+      "slug": "a-kind-of-impalpability-to-this-whole-business",
+      "title": "A kind of impalpability to this whole business",
+      "type": "page"
+    },
+    {
+      "ID": 3657,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2025/01/22/welcome-to-computational-neuroscience-spring-2025/",
+      "short_URL": "https://wp.me/pazXq7-WZ",
+      "slug": "welcome-to-computational-neuroscience-spring-2025",
+      "title": "Welcome to Computational Neuroscience!",
+      "type": "post"
+    },
+    {
+      "ID": 3639,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/calendar-spring-2025/",
+      "short_URL": "https://wp.me/PazXq7-WH",
+      "slug": "calendar-spring-2025",
+      "title": "Calendar &#8211; Spring 2025",
+      "type": "page"
+    },
+    {
+      "ID": 3575,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/consciousness-without-cortex/",
+      "short_URL": "https://wp.me/PazXq7-VF",
+      "slug": "consciousness-without-cortex",
+      "title": "Consciousness without cortex",
+      "type": "page"
+    },
+    {
+      "ID": 3519,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/olfactory-network-dynamics/",
+      "short_URL": "https://wp.me/PazXq7-UL",
+      "slug": "olfactory-network-dynamics",
+      "title": "Olfactory network dynamics",
+      "type": "page"
+    },
+    {
+      "ID": 3484,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/hippocampal-place-cells-2/",
+      "short_URL": "https://wp.me/PazXq7-Uc",
+      "slug": "hippocampal-place-cells-2",
+      "title": "Hippocampal place cells",
+      "type": "page"
+    },
+    {
+      "ID": 3434,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2023/",
+      "short_URL": "https://wp.me/PazXq7-To",
+      "slug": "spring-2023",
+      "title": "Spring 2023",
+      "type": "page"
+    },
+    {
+      "ID": 3421,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2023-midterm-project/",
+      "short_URL": "https://wp.me/PazXq7-Tb",
+      "slug": "spring-2023-midterm-project",
+      "title": "Spring 2023 &#8211; Midterm Project",
+      "type": "page"
+    },
+    {
+      "ID": 3306,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/feature-detectors-what-the-frogs-eye-tells-the-frogs-brain/",
+      "short_URL": "https://wp.me/PazXq7-Rk",
+      "slug": "feature-detectors-what-the-frogs-eye-tells-the-frogs-brain",
+      "title": "Feature detectors &#8211; What the frog&#8217;s eye tells the frog&#8217;s brain",
+      "type": "page"
+    },
+    {
+      "ID": 3115,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/calendar-spring-2023/",
+      "short_URL": "https://wp.me/PazXq7-Of",
+      "slug": "calendar-spring-2023",
+      "title": "Calendar Spring 2023",
+      "type": "page"
+    },
+    {
+      "ID": 3096,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/evelyn-basham-plant-disease-recognition-with-neural-networks/",
+      "short_URL": "https://wp.me/PazXq7-NW",
+      "slug": "evelyn-basham-plant-disease-recognition-with-neural-networks",
+      "title": "Evelyn Basham &#8211; Plant Disease Recognition With Neural Networks",
+      "type": "page"
+    },
+    {
+      "ID": 3091,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2020-final-projects/",
+      "short_URL": "https://wp.me/PazXq7-NR",
+      "slug": "spring-2020-final-projects",
+      "title": "Spring 2020 Final Projects",
+      "type": "page"
+    },
+    {
+      "ID": 3073,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/links/",
+      "short_URL": "https://wp.me/PazXq7-Nz",
+      "slug": "links",
+      "title": "Links",
+      "type": "page"
+    },
+    {
+      "ID": 2996,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/electroreception/",
+      "short_URL": "https://wp.me/PazXq7-Mk",
+      "slug": "electroreception",
+      "title": "Electroreception",
+      "type": "page"
+    },
+    {
+      "ID": 2974,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/thought-beyond-words/",
+      "short_URL": "https://wp.me/PazXq7-LY",
+      "slug": "thought-beyond-words",
+      "title": "Thought beyond words",
+      "type": "page"
+    },
+    {
+      "ID": 2928,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2020-midterm-glow-and-grow/",
+      "short_URL": "https://wp.me/PazXq7-Le",
+      "slug": "spring-2020-midterm-glow-and-grow",
+      "title": "Spring 2020 Midterm Projects &#8211; Peer-to-peer discussion",
+      "type": "page"
+    },
+    {
+      "ID": 2906,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/andrew-lyubovsky-on-the-mind-on-paper-reading-consciousness-and-rationality-by-david-r-olson/",
+      "short_URL": "https://wp.me/PazXq7-KS",
+      "slug": "andrew-lyubovsky-on-the-mind-on-paper-reading-consciousness-and-rationality-by-david-r-olson",
+      "title": "Andrew Lyubovsky on &#8220;The mind on paper: reading, consciousness, and rationality&#8221; by David R. Olson",
+      "type": "page"
+    },
+    {
+      "ID": 2903,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/anna-rader-on-behave-the-biology-of-humans-at-our-best-and-worst-by-robert-m-sapolsky/",
+      "short_URL": "https://wp.me/PazXq7-KP",
+      "slug": "anna-rader-on-behave-the-biology-of-humans-at-our-best-and-worst-by-robert-m-sapolsky",
+      "title": "Anna Rader on &#8220;Behave: The Biology of Humans at Our Best and Worst&#8221; by Robert M. Sapolsky",
+      "type": "page"
+    },
+    {
+      "ID": 2900,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/kayla-davis-on-the-consciousness-instinct-unraveling-the-mystery-of-how-the-brain-makes-the-mind-by-michael-s-gazzaniga/",
+      "short_URL": "https://wp.me/PazXq7-KM",
+      "slug": "kayla-davis-on-the-consciousness-instinct-unraveling-the-mystery-of-how-the-brain-makes-the-mind-by-michael-s-gazzaniga",
+      "title": "Kayla Davis on &#8220;The Consciousness Instinct: Unraveling the Mystery of How the Brain Makes the Mind&#8221; by Michael S. Gazzaniga",
+      "type": "page"
+    },
+    {
+      "ID": 2897,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/monica-bonilla-on-are-we-smart-enough-to-know-how-smart-animals-are-by-frans-de-waal/",
+      "short_URL": "https://wp.me/PazXq7-KJ",
+      "slug": "monica-bonilla-on-are-we-smart-enough-to-know-how-smart-animals-are-by-frans-de-waal",
+      "title": "Monica Bonilla on &#8220;Are We Smart Enough to Know How Smart Animals Are?&#8221; by Frans de Waal",
+      "type": "page"
+    },
+    {
+      "ID": 2894,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/evelyn-basham-on-the-mind-of-the-horse-an-introduction-to-equine-cognition-by-michel-antoine-leblanc/",
+      "short_URL": "https://wp.me/PazXq7-KG",
+      "slug": "evelyn-basham-on-the-mind-of-the-horse-an-introduction-to-equine-cognition-by-michel-antoine-leblanc",
+      "title": "Evelyn Basham on &#8220;The Mind of the Horse: An Introduction to Equine Cognition&#8221; by Michel-Antoine Leblanc",
+      "type": "page"
+    },
+    {
+      "ID": 2890,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/lindsay-stolting-on-natural-born-cyborgs-minds-technologies-and-the-future-of-human-intelligence-by-andy-clark/",
+      "short_URL": "https://wp.me/PazXq7-KC",
+      "slug": "lindsay-stolting-on-natural-born-cyborgs-minds-technologies-and-the-future-of-human-intelligence-by-andy-clark",
+      "title": "Lindsay Stolting on &#8220;Natural-Born Cyborgs: Minds, Technologies, and the Future of Human Intelligence&#8221; by Andy Clark",
+      "type": "page"
+    },
+    {
+      "ID": 2887,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/saumya-sharman-on-the-soul-of-an-octopus-a-surprising-exploration-into-the-wonder-of-consciousness-on-sy-montgomery/",
+      "short_URL": "https://wp.me/PazXq7-Kz",
+      "slug": "saumya-sharman-on-the-soul-of-an-octopus-a-surprising-exploration-into-the-wonder-of-consciousness-on-sy-montgomery",
+      "title": "Saumya Sharman on &#8220;The Soul of an Octopus: A Surprising Exploration into the Wonder of Consciousness&#8221; on Sy Montgomery",
+      "type": "page"
+    },
+    {
+      "ID": 2884,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/mehar-nasir-on-discovering-the-human-connectome-by-olaf-sporns/",
+      "short_URL": "https://wp.me/PazXq7-Kw",
+      "slug": "mehar-nasir-on-discovering-the-human-connectome-by-olaf-sporns",
+      "title": "Mehar Nasir on &#8220;Discovering the Human Connectome&#8221; by Olaf Sporns",
+      "type": "page"
+    },
+    {
+      "ID": 2882,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/bella-salas-on-proust-and-the-squid-the-story-and-science-of-the-reading-brain-by-maryanne-wolf/",
+      "short_URL": "https://wp.me/PazXq7-Ku",
+      "slug": "bella-salas-on-proust-and-the-squid-the-story-and-science-of-the-reading-brain-by-maryanne-wolf",
+      "title": "Bella Salas on &#8220;Proust and the Squid: The Story and Science of the Reading Brain&#8221; by Maryanne Wolf",
+      "type": "page"
+    },
+    {
+      "ID": 2876,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/sejal-dhawan-on-beyond-words-what-animals-think-and-feel-by-carl-safina/",
+      "short_URL": "https://wp.me/PazXq7-Ko",
+      "slug": "sejal-dhawan-on-beyond-words-what-animals-think-and-feel-by-carl-safina",
+      "title": "Sejal Dhawan on &#8220;Beyond Words: What Animals Think and Feel&#8221; by Carl Safina",
+      "type": "page"
+    },
+    {
+      "ID": 2873,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/akshata-pisharody-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith/",
+      "short_URL": "https://wp.me/PazXq7-Kl",
+      "slug": "akshata-pisharody-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith",
+      "title": "Akshata Pisharody on &#8220;Other Minds: The Octopus, the Sea, and the Deep Origins of Consciousness&#8221; by Peter Godfrey-Smith",
+      "type": "page"
+    },
+    {
+      "ID": 2870,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/paul-marcelli-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith/",
+      "short_URL": "https://wp.me/PazXq7-Ki",
+      "slug": "paul-marcelli-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith",
+      "title": "Paul Marcelli on &#8220;Other Minds: The Octopus, the Sea, and the Deep Origins of Consciousness&#8221; by Peter Godfrey-Smith",
+      "type": "page"
+    },
+    {
+      "ID": 2867,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/nico-druck-on-metaphors-we-live-by-by-george-lakoff-and-mark-johnson/",
+      "short_URL": "https://wp.me/PazXq7-Kf",
+      "slug": "nico-druck-on-metaphors-we-live-by-by-george-lakoff-and-mark-johnson",
+      "title": "Nico Druck on &#8220;Metaphors We Live By&#8221; by George Lakoff and Mark Johnson",
+      "type": "page"
+    },
+    {
+      "ID": 2864,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/andrea-del-carpio-gomez-on-anxious-using-the-brain-to-understand-and-treat-fear-and-anxiety-by-joseph-ledoux/",
+      "short_URL": "https://wp.me/PazXq7-Kc",
+      "slug": "andrea-del-carpio-gomez-on-anxious-using-the-brain-to-understand-and-treat-fear-and-anxiety-by-joseph-ledoux",
+      "title": "Andrea Del Carpio Gomez on &#8220;Anxious: Using the Brain to Understand and Treat Fear and Anxiety&#8221; by Joseph LeDoux  ",
+      "type": "page"
+    },
+    {
+      "ID": 2862,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/alyssa-luz-ricca-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/",
+      "short_URL": "https://wp.me/PazXq7-Ka",
+      "slug": "alyssa-luz-ricca-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux",
+      "title": "Alyssa Luz-Ricca on &#8220;The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains&#8221; by Joseph LeDoux  ",
+      "type": "page"
+    },
+    {
+      "ID": 2860,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/emma-glass-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/",
+      "short_URL": "https://wp.me/PazXq7-K8",
+      "slug": "emma-glass-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux",
+      "title": "Emma Glass on &#8220;The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains&#8221; by Joseph LeDoux  ",
+      "type": "page"
+    },
+    {
+      "ID": 2856,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/",
+      "short_URL": "https://wp.me/PazXq7-K4",
+      "slug": "sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux",
+      "title": "Sarah Jo McGeady on &#8220;The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains&#8221; by Joseph LeDoux  ",
+      "type": "page"
+    },
+    {
+      "ID": 2804,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/social-intelligence/",
+      "short_URL": "https://wp.me/PazXq7-Je",
+      "slug": "social-intelligence",
+      "title": "Social Intelligence",
+      "type": "page"
+    },
+    {
+      "ID": 2802,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/evolution-of-human-cognition/",
+      "short_URL": "https://wp.me/PazXq7-Jc",
+      "slug": "evolution-of-human-cognition",
+      "title": "Evolution of human cognition",
+      "type": "page"
+    },
+    {
+      "ID": 2742,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/courses/",
+      "short_URL": "https://wp.me/PazXq7-Ie",
+      "slug": "courses",
+      "title": "Courses",
+      "type": "page"
+    },
+    {
+      "ID": 2656,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/the-evolution-of-language-systems-in-the-human-brain/",
+      "short_URL": "https://wp.me/PazXq7-GQ",
+      "slug": "the-evolution-of-language-systems-in-the-human-brain",
+      "title": "The evolution of language systems in the human brain",
+      "type": "page"
+    },
+    {
+      "ID": 2654,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/the-faculty-of-language-what-is-it-who-has-it-and-how-did-it-evolve/",
+      "short_URL": "https://wp.me/PazXq7-GO",
+      "slug": "the-faculty-of-language-what-is-it-who-has-it-and-how-did-it-evolve",
+      "title": "The faculty of language: What is it, who has it, and how did it evolve?",
+      "type": "page"
+    },
+    {
+      "ID": 2482,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/virtual-classroom/",
+      "short_URL": "https://wp.me/PazXq7-E2",
+      "slug": "virtual-classroom",
+      "title": "Virtual classroom",
+      "type": "page"
+    },
+    {
+      "ID": 2420,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2020-midterm-book-choices/",
+      "short_URL": "https://wp.me/PazXq7-D2",
+      "slug": "spring-2020-midterm-book-choices",
+      "title": "Spring 2020 Midterm Book Choices",
+      "type": "page"
+    },
+    {
+      "ID": 2394,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2020-projects/",
+      "short_URL": "https://wp.me/PazXq7-CC",
+      "slug": "spring-2020-projects",
+      "title": "Spring 2020",
+      "type": "page"
+    },
+    {
+      "ID": 2389,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2018-projects/",
+      "short_URL": "https://wp.me/PazXq7-Cx",
+      "slug": "spring-2018-projects",
+      "title": "Spring 2018",
+      "type": "page"
+    },
+    {
+      "ID": 2383,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/2019-midterm-project-octopus/",
+      "short_URL": "https://wp.me/PazXq7-Cr",
+      "slug": "2019-midterm-project-octopus",
+      "title": "Spring 2020 Midterm Project Statement",
+      "type": "page"
+    },
+    {
+      "ID": 2329,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/assignment-1/",
+      "short_URL": "https://wp.me/PazXq7-Bz",
+      "slug": "assignment-1",
+      "title": "Assignment 1",
+      "type": "page"
+    },
+    {
+      "ID": 2314,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/definitions/",
+      "short_URL": "https://wp.me/PazXq7-Bk",
+      "slug": "definitions",
+      "title": "Definitions",
+      "type": "page"
+    },
+    {
+      "ID": 2290,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/the-problem-of-qualia/",
+      "short_URL": "https://wp.me/PazXq7-AW",
+      "slug": "the-problem-of-qualia",
+      "title": "The problem of qualia",
+      "type": "page"
+    },
+    {
+      "ID": 2227,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/the-empty-brain/",
+      "short_URL": "https://wp.me/PazXq7-zV",
+      "slug": "the-empty-brain",
+      "title": "Is the brain a computer?",
+      "type": "page"
+    },
+    {
+      "ID": 2194,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/calendar-2/",
+      "short_URL": "https://wp.me/PazXq7-zo",
+      "slug": "calendar-2",
+      "title": "Calendar Spring 2020",
+      "type": "page"
+    },
+    {
+      "ID": 2135,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/chomsky-without-language/",
+      "short_URL": "https://wp.me/PazXq7-yr",
+      "slug": "chomsky-without-language",
+      "title": "Chomsky without language:  Are there perceptual-cognitive universals?",
+      "type": "page"
+    },
+    {
+      "ID": 2091,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/breathing-the-prebotc-eupnea-and-sighs/",
+      "short_URL": "https://wp.me/PazXq7-xJ",
+      "slug": "breathing-the-prebotc-eupnea-and-sighs",
+      "title": "Breathing, the preBötC, eupnea, and sighs",
+      "type": "page"
+    },
+    {
+      "ID": 2082,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/synaptic-scaling-and-redistribution/",
+      "short_URL": "https://wp.me/PazXq7-xA",
+      "slug": "synaptic-scaling-and-redistribution",
+      "title": "Synaptic scaling and synaptic computation",
+      "type": "page"
+    },
+    {
+      "ID": 2063,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/scraps/",
+      "short_URL": "https://wp.me/PazXq7-xh",
+      "slug": "scraps",
+      "title": "Scraps",
+      "type": "page"
+    },
+    {
+      "ID": 2058,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/themes/",
+      "short_URL": "https://wp.me/PazXq7-xc",
+      "slug": "themes",
+      "title": "Themes",
+      "type": "page"
+    },
+    {
+      "ID": 2015,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/projects-3/midterm-project-octopus-gallery/",
+      "short_URL": "https://wp.me/PazXq7-wv",
+      "slug": "midterm-project-octopus-gallery",
+      "title": "Example Midterm Projects",
+      "type": "page"
+    },
+    {
+      "ID": 1992,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/biosonar/",
+      "short_URL": "https://wp.me/PazXq7-w8",
+      "slug": "biosonar",
+      "title": "Biosonar",
+      "type": "page"
+    },
+    {
+      "ID": 1978,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/cephalopod-brains/",
+      "short_URL": "https://wp.me/PazXq7-vU",
+      "slug": "cephalopod-brains",
+      "title": "Cephalopod brains and behavior",
+      "type": "page"
+    },
+    {
+      "ID": 1970,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/olfactory-coding/",
+      "short_URL": "https://wp.me/PazXq7-vM",
+      "slug": "olfactory-coding",
+      "title": "Olfactory coding",
+      "type": "page"
+    },
+    {
+      "ID": 1912,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/movies/",
+      "short_URL": "https://wp.me/PazXq7-uQ",
+      "slug": "movies",
+      "title": "Movies",
+      "type": "page"
+    },
+    {
+      "ID": 1903,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/final-project-tbd/",
+      "short_URL": "https://wp.me/PazXq7-uH",
+      "slug": "final-project-tbd",
+      "title": "Spring 2020 Final Project Statement",
+      "type": "page"
+    },
+    {
+      "ID": 1899,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/projects-3/",
+      "short_URL": "https://wp.me/PazXq7-uD",
+      "slug": "projects-3",
+      "title": "Projects",
+      "type": "page"
+    },
+    {
+      "ID": 1886,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/evolutionary-trends-in-directional-hearing/",
+      "short_URL": "https://wp.me/PazXq7-uq",
+      "slug": "evolutionary-trends-in-directional-hearing",
+      "title": "Evolutionary trends in directional hearing",
+      "type": "page"
+    },
+    {
+      "ID": 1811,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/how-the-brain-keeps-the-eyes-still/",
+      "short_URL": "https://wp.me/PazXq7-td",
+      "slug": "how-the-brain-keeps-the-eyes-still",
+      "title": "Line attractor networks (or how the brain keeps the eyes still)",
+      "type": "page"
+    },
+    {
+      "ID": 1795,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/book-review/",
+      "short_URL": "https://wp.me/PazXq7-sX",
+      "slug": "book-review",
+      "title": "Books",
+      "type": "page"
+    },
+    {
+      "ID": 1761,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-basal-ganglia-and-action-selection/",
+      "short_URL": "https://wp.me/PazXq7-sp",
+      "slug": "_-basal-ganglia-and-action-selection",
+      "title": "Basal ganglia and action selection",
+      "type": "page"
+    },
+    {
+      "ID": 1731,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/neuroscience-story-and-reading/",
+      "short_URL": "https://wp.me/PazXq7-rV",
+      "slug": "neuroscience-story-and-reading",
+      "title": "Neuroscience, Story and Reading",
+      "type": "page"
+    },
+    {
+      "ID": 1660,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/en-soi-and-pour-soi/",
+      "short_URL": "https://wp.me/PazXq7-qM",
+      "slug": "en-soi-and-pour-soi",
+      "title": "En-Soi and Pour-Soi",
+      "type": "page"
+    },
+    {
+      "ID": 1629,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-random/",
+      "short_URL": "https://wp.me/PazXq7-qh",
+      "slug": "_-random",
+      "title": "_ Random Scraps",
+      "type": "page"
+    },
+    {
+      "ID": 1604,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/calendar/",
+      "short_URL": "https://wp.me/PazXq7-pS",
+      "slug": "calendar",
+      "title": "Calendar",
+      "type": "page"
+    },
+    {
+      "ID": 1597,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/grading-scheme/",
+      "short_URL": "https://wp.me/PazXq7-pL",
+      "slug": "grading-scheme",
+      "title": "Grading scheme",
+      "type": "page"
+    },
+    {
+      "ID": 1591,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/ada-accommadation/",
+      "short_URL": "https://wp.me/PazXq7-pF",
+      "slug": "ada-accommadation",
+      "title": "ADA Accommodation",
+      "type": "page"
+    },
+    {
+      "ID": 1569,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/projects-2/",
+      "short_URL": "https://wp.me/PazXq7-pj",
+      "slug": "projects-2",
+      "title": "Example Term Projects",
+      "type": "page"
+    }
+  ],
+  "meta": {
+    "next_page": "value=2019-01-10T14%3A16%3A49%2B00%3A00&id=1569",
+    "wpcom": true
+  }
+}

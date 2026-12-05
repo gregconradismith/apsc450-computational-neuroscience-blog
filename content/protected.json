@@ -1,0 +1,26 @@
+[
+  {
+    "ID": 1482,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/roster/",
+    "title": "Spring 2019 Roster",
+    "protected": true,
+    "type": "page",
+    "page_template": "nosidebar-page.php"
+  },
+  {
+    "ID": 1506,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/readings/",
+    "title": "Readings",
+    "protected": true,
+    "type": "page",
+    "page_template": "nosidebar-page.php"
+  },
+  {
+    "ID": 2267,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2020-roster/",
+    "title": "Spring 2020 Roster",
+    "protected": true,
+    "type": "page",
+    "page_template": "nosidebar-page.php"
+  }
+]

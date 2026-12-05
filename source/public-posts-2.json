@@ -1,0 +1,344 @@
+{
+  "found": 142,
+  "posts": [
+    {
+      "ID": 1550,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-neural-fields/",
+      "short_URL": "https://wp.me/PazXq7-p0",
+      "slug": "_-neural-fields",
+      "title": "_ Neural fields",
+      "type": "page"
+    },
+    {
+      "ID": 1513,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/other/",
+      "short_URL": "https://wp.me/PazXq7-op",
+      "slug": "other",
+      "title": "Other",
+      "type": "page"
+    },
+    {
+      "ID": 1436,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-cerebellum/",
+      "short_URL": "https://wp.me/PazXq7-na",
+      "slug": "_-cerebellum",
+      "title": "Synaptic Learning Rules &#8211; Cerebellum",
+      "type": "page"
+    },
+    {
+      "ID": 1428,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-semiotics/",
+      "short_URL": "https://wp.me/PazXq7-n2",
+      "slug": "_-semiotics",
+      "title": "_  Semiotics",
+      "type": "page"
+    },
+    {
+      "ID": 1424,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-dendritic-computation/",
+      "short_URL": "https://wp.me/PazXq7-mY",
+      "slug": "_-dendritic-computation",
+      "title": "_  Dendritic computation",
+      "type": "page"
+    },
+    {
+      "ID": 1410,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-consciousness/",
+      "short_URL": "https://wp.me/PazXq7-mK",
+      "slug": "_-consciousness",
+      "title": "_  Consciousness",
+      "type": "page"
+    },
+    {
+      "ID": 1404,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-deep-learning/",
+      "short_URL": "https://wp.me/PazXq7-mE",
+      "slug": "_-deep-learning",
+      "title": "_  Deep learning",
+      "type": "page"
+    },
+    {
+      "ID": 1393,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-poetry-of-science/",
+      "short_URL": "https://wp.me/PazXq7-mt",
+      "slug": "_-poetry-of-science",
+      "title": "_  Poetry of science",
+      "type": "page"
+    },
+    {
+      "ID": 1378,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-whats-it-like-to-be-a-bat/",
+      "short_URL": "https://wp.me/PazXq7-me",
+      "slug": "_-whats-it-like-to-be-a-bat",
+      "title": "What&#8217;s it like to be a bat?",
+      "type": "page"
+    },
+    {
+      "ID": 1374,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/theory-of-mind/",
+      "short_URL": "https://wp.me/PazXq7-ma",
+      "slug": "theory-of-mind",
+      "title": "Theory of mind",
+      "type": "page"
+    },
+    {
+      "ID": 1372,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-bursting-in-sensory-systems/",
+      "short_URL": "https://wp.me/PazXq7-m8",
+      "slug": "_-bursting-in-sensory-systems",
+      "title": "_  Bursting in sensory systems",
+      "type": "page"
+    },
+    {
+      "ID": 1355,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-cortical-microcircuits/",
+      "short_URL": "https://wp.me/PazXq7-lR",
+      "slug": "_-cortical-microcircuits",
+      "title": "_  Cortical microcircuits",
+      "type": "page"
+    },
+    {
+      "ID": 1328,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/future-of-ai/",
+      "short_URL": "https://wp.me/PazXq7-lq",
+      "slug": "future-of-ai",
+      "title": "History of AI and story understanding",
+      "type": "page"
+    },
+    {
+      "ID": 1320,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-chomsky/",
+      "short_URL": "https://wp.me/PazXq7-li",
+      "slug": "_-chomsky",
+      "title": "Language is not learned &#8211; linguistics turned computational with Chomsky",
+      "type": "page"
+    },
+    {
+      "ID": 1284,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-conclusion-the-challenge-of-understanding-the-brain/",
+      "short_URL": "https://wp.me/PazXq7-kI",
+      "slug": "_-conclusion-the-challenge-of-understanding-the-brain",
+      "title": "_ Conclusion : the challenge of understanding the brain",
+      "type": "page"
+    },
+    {
+      "ID": 1282,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-computational-psychiatry/",
+      "short_URL": "https://wp.me/PazXq7-kG",
+      "slug": "_-computational-psychiatry",
+      "title": "_ Computational psychiatry",
+      "type": "page"
+    },
+    {
+      "ID": 1276,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-reinforcement-learning/",
+      "short_URL": "https://wp.me/PazXq7-kA",
+      "slug": "_-reinforcement-learning",
+      "title": "_ Reinforcement learning",
+      "type": "page"
+    },
+    {
+      "ID": 1267,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/learning/",
+      "short_URL": "https://wp.me/PazXq7-kr",
+      "slug": "learning",
+      "title": "Learning",
+      "type": "page"
+    },
+    {
+      "ID": 1256,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-spike-timing-dependent-plasticity/",
+      "short_URL": "https://wp.me/PazXq7-kg",
+      "slug": "_-spike-timing-dependent-plasticity",
+      "title": "Hebbian synapses and spike-timing-dependent plasticity",
+      "type": "page"
+    },
+    {
+      "ID": 1247,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-spikes-vs-rates/",
+      "short_URL": "https://wp.me/PazXq7-k7",
+      "slug": "_-spikes-vs-rates",
+      "title": "_ Spikes vs. Rates",
+      "type": "page"
+    },
+    {
+      "ID": 1232,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-sparse-representation/",
+      "short_URL": "https://wp.me/PazXq7-jS",
+      "slug": "_-sparse-representation",
+      "title": "_ Sparse Representation",
+      "type": "page"
+    },
+    {
+      "ID": 1215,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/neural-networks/",
+      "short_URL": "https://wp.me/PazXq7-jB",
+      "slug": "neural-networks",
+      "title": "Neural networks",
+      "type": "page"
+    },
+    {
+      "ID": 1193,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-working-memory/",
+      "short_URL": "https://wp.me/PazXq7-jf",
+      "slug": "_-working-memory",
+      "title": "_ Working memory",
+      "type": "page"
+    },
+    {
+      "ID": 1178,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-short-unsolved-mystery-of-vision/",
+      "short_URL": "https://wp.me/PazXq7-j0",
+      "slug": "_-short-unsolved-mystery-of-vision",
+      "title": "_ Unsolved mystery of vision",
+      "type": "page"
+    },
+    {
+      "ID": 1164,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-template-2/",
+      "short_URL": "https://wp.me/PazXq7-iM",
+      "slug": "_-template-2",
+      "title": "Object Recognition",
+      "type": "page"
+    },
+    {
+      "ID": 1148,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/local/",
+      "short_URL": "https://wp.me/PazXq7-iw",
+      "slug": "local",
+      "title": "Local",
+      "type": "page"
+    },
+    {
+      "ID": 1142,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/iteraural-time-difference-coding-and-sound-localization/",
+      "short_URL": "https://wp.me/PazXq7-iq",
+      "slug": "iteraural-time-difference-coding-and-sound-localization",
+      "title": "Temporal information processing (e.g., interaural time difference coding and sound localization)",
+      "type": "page"
+    },
+    {
+      "ID": 1124,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/to-be-placed/",
+      "short_URL": "https://wp.me/PazXq7-i8",
+      "slug": "to-be-placed",
+      "title": "To Be Placed",
+      "type": "page"
+    },
+    {
+      "ID": 1121,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/therecentexcitmentaboutneuralnetworks/",
+      "short_URL": "https://wp.me/PazXq7-i5",
+      "slug": "therecentexcitmentaboutneuralnetworks",
+      "title": "The recent excitement about neural networks",
+      "type": "page"
+    },
+    {
+      "ID": 1114,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/_-template/",
+      "short_URL": "https://wp.me/PazXq7-hY",
+      "slug": "_-template",
+      "title": "_ Braitenberg&#8217;s vehicles",
+      "type": "page"
+    },
+    {
+      "ID": 1086,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/information-and-physical-computation/",
+      "short_URL": "https://wp.me/PazXq7-hw",
+      "slug": "information-and-physical-computation",
+      "title": "Information, representation, and physical computation",
+      "type": "page"
+    },
+    {
+      "ID": 1067,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/oculomotor-system/",
+      "short_URL": "https://wp.me/PazXq7-hd",
+      "slug": "oculomotor-system",
+      "title": "Neural integrators (e.g., the vestibulo-ocular reflex and head direction cells)",
+      "type": "page"
+    },
+    {
+      "ID": 1066,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/foundations/",
+      "short_URL": "https://wp.me/PazXq7-hc",
+      "slug": "foundations",
+      "title": "Foundations",
+      "type": "page"
+    },
+    {
+      "ID": 1036,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/materialism-and-mechanism/",
+      "short_URL": "https://wp.me/PazXq7-gI",
+      "slug": "materialism-and-mechanism",
+      "title": "Philosophy and our mental life",
+      "type": "page"
+    },
+    {
+      "ID": 1014,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/marrs-three-levels-of-inquiry/",
+      "short_URL": "https://wp.me/PazXq7-gm",
+      "slug": "marrs-three-levels-of-inquiry",
+      "title": "Marr&#8217;s three levels of inquiry",
+      "type": "page"
+    },
+    {
+      "ID": 1006,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/the-message-and-the-meaning-of-the-message/",
+      "short_URL": "https://wp.me/PazXq7-ge",
+      "slug": "the-message-and-the-meaning-of-the-message",
+      "title": "The message and the meaning of the message",
+      "type": "page"
+    },
+    {
+      "ID": 977,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/neural-integrators/",
+      "short_URL": "https://wp.me/PazXq7-fL",
+      "slug": "neural-integrators",
+      "title": "Neural Computations",
+      "type": "page"
+    },
+    {
+      "ID": 932,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/books-on-computational-neuroscience/",
+      "short_URL": "https://wp.me/PazXq7-f2",
+      "slug": "books-on-computational-neuroscience",
+      "title": "Books",
+      "type": "page"
+    },
+    {
+      "ID": 923,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/syllabus/",
+      "short_URL": "https://wp.me/PazXq7-eT",
+      "slug": "syllabus",
+      "title": "Syllabus",
+      "type": "page"
+    },
+    {
+      "ID": 912,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/content/",
+      "short_URL": "https://wp.me/PazXq7-eI",
+      "slug": "content",
+      "title": "Content",
+      "type": "page"
+    },
+    {
+      "ID": 578,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/resources/",
+      "short_URL": "https://wp.me/PazXq7-9k",
+      "slug": "resources",
+      "title": "Resources",
+      "type": "page"
+    },
+    {
+      "ID": 558,
+      "URL": "https://apsc450computationalneuroscience.wordpress.com/projects/",
+      "short_URL": "https://wp.me/PazXq7-90",
+      "slug": "projects",
+      "title": "Projects",
+      "type": "page"
+    }
+  ],
+  "meta": {
+    "wpcom": true
+  }
+}

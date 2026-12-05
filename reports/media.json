@@ -1,0 +1,240 @@
+{
+  "files": [
+    {
+      "file": "wp-content/uploads/2016/05/bc25k20play25-1.jpg",
+      "bytes": 45870,
+      "sha256": "7440f4ece08a48b9df9cb101d5cb97b0d0a45cbaa1f3b6698d0ff83d914b446b",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2016/05/bc4k20play25-1.jpg",
+      "bytes": 44635,
+      "sha256": "457ba59db3244c285e7612caf4d4581b13f414074783248137ed3f295ea2b254",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2016/05/im3.jpg",
+      "bytes": 44762,
+      "sha256": "6ae46d3c5c4952e12fd2bab46b34351da32881fd0b8d2417c8ae971a70625dfb",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2016/05/im5.jpg",
+      "bytes": 26360,
+      "sha256": "f95a2d57f355d64da401bd4f018d504f6dd12cccb8faab9cd95aad5648b17c13",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2016/05/rplot_1.jpg",
+      "bytes": 157929,
+      "sha256": "bda616e21b207488c44ae127ad974c338bfd582c04ccdbe07f8aff5233952da1",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2016/05/rplot_updated.jpg",
+      "bytes": 153496,
+      "sha256": "3d30638166af611a3a20cb5b998cd27d22c2a3949066c45fc0607809f590e58c",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/01/graphisomorphism.png",
+      "bytes": 59229,
+      "sha256": "741cc062157303f9244a8376d013de64207c0570b2106c750d28868f7b3087f3",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/01/marr3.png",
+      "bytes": 135691,
+      "sha256": "2ae6dafd1f1883ede5f970bdaa7d00fc87db65af60208ac72c6d8c0c6a53f3dc",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/02/attractorline.png",
+      "bytes": 11630,
+      "sha256": "5ff3063821d04b2de3c3121fc9de42fde8490d22d20f5211ddd42193e4ae7b26",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/02/attractorpoint.png",
+      "bytes": 10344,
+      "sha256": "b53caf723ae1415d5d63467859968fec4b7428584d5c4179b9d85788860cea5b",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/02/coincidencedetection.png",
+      "bytes": 85426,
+      "sha256": "1a770d242d43ed390e156eda9b66399212d07f9c17f96ed35113d12a53b0e0dc",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/02/image-1.png",
+      "bytes": 107784,
+      "sha256": "a54975c44fbd0e36caae20be164a01556cbd2a42646ee4bc53cb84f0e1aadbbb",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/02/image-2-e1550803775163.png",
+      "bytes": 1511334,
+      "sha256": "76a3ca2ce4e66b21da676c93fd2b43c6633756433c7e783d8381eec994aa072a",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/02/image.png",
+      "bytes": 98361,
+      "sha256": "04ae4dd14648d69bbf438df733a0d9ddf986693bac557c57d36960ff78f864c3",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/03/heisenbergmushroombodycircuitmodelodor.png",
+      "bytes": 621723,
+      "sha256": "435540a015bd30988c151665a000ab5615674bf30b766c10d4341caf01b25ad2",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/03/jessica-seidenberg_the-real-aliens-live-under-the-sea.png",
+      "bytes": 67035030,
+      "sha256": "042967e536d5749d49c5158a7949f21658e2662fbfc8586439e00a690313887e",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/03/jessica-seidenberg_the-real-aliens-live-under-the-sea1-1.png",
+      "bytes": 14151095,
+      "sha256": "4f09236d6b21dd3c7d007224330a9a53077ee7b808c56ffbfe89744228cf3397",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/03/jessica-seidenberg_the-real-aliens-live-under-the-sea1.png",
+      "bytes": 67035030,
+      "sha256": "042967e536d5749d49c5158a7949f21658e2662fbfc8586439e00a690313887e",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/03/jessica-seidenberg_the-real-aliens-live-under-the-sea2.png",
+      "bytes": 17841803,
+      "sha256": "62f75b2f15577e1d80b3f01d21b2283fca8c3c538ecfdfe3e215a14f4b396855",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/03/jessica-seidenberg_the-real-aliens-live-under-the-sea3.png",
+      "bytes": 28929508,
+      "sha256": "ae5ef2f2ee1416db0b052dd4b27c2a14558c2a4f0ff10609ea171d0d50ce89a7",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2019/03/sonia-jindal-midterm-project-infographic.png",
+      "bytes": 2115113,
+      "sha256": "fdee460a697c46dfe1b8c69047b9c5978a15bf4107a70281a2b46aa5712ba499",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2020/03/fig2abbottnelson.png",
+      "bytes": 203432,
+      "sha256": "d82e0aaac1d09f6d2498a22708eff70dc09742c4173592a01451a360ca0751da",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2020/03/fig2abbottnelsoncaption.png",
+      "bytes": 205296,
+      "sha256": "0e08aab710ff89ac091f9492ee45b9ef67e860e61eb76790381183e3f9954e57",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2020/04/evolutionarycomparativeneurosciencepathwaycladistics-extract-2.jpg",
+      "bytes": 1308168,
+      "sha256": "5dbd6168cbb0f0b9e3720990c1f19063452a28059deb8072a4588e72e802f4b7",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2020/04/evolutionarycomparativeneurosciencepathwaycladistics-extract.001.jpeg",
+      "bytes": 689219,
+      "sha256": "9170f0cc4edca53006c019b9e84aa63417a13b82a5ef54f0d4bbbab0d692b83a",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2020/05/picture1.png",
+      "bytes": 33757,
+      "sha256": "af87ed6ce8c95b9ef26daeabb9ca149fbf6ca1b1197ecb42d7322fc0f502c874",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2023/02/dallc2b7e-2023-02-24-10.08.23-what-the-frogs-eye-tells-the-frogs-brain.png",
+      "bytes": 1758719,
+      "sha256": "98106bb95c78c309777fd74be0a9ee3665336b82c283ce9150e5de5c5b2fa004",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2023/02/dallc2b7e-2023-02-24-10.08.32-what-the-frogs-eye-tells-the-frogs-brain.png",
+      "bytes": 1667836,
+      "sha256": "96447d531e9d36455ebf6650c6b6620da38617de38c7aef94c76d1d2056071b8",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2023/02/dallc2b7e-2023-02-24-10.08.38-what-the-frogs-eye-tells-the-frogs-brain.png",
+      "bytes": 1556680,
+      "sha256": "4d2a3c0e1d0ef92c43b622d64fd555d65453b306c8f9650b56481197baf7e374",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2023/02/dallc2b7e-2023-02-24-10.08.43-what-the-frogs-eye-tells-the-frogs-brain.png",
+      "bytes": 1720472,
+      "sha256": "a4145355ac02c33f854a7e14d57965139f51564e8a791dc25a4eb6c303d98c7b",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2023/02/three_pulse_fig1.png",
+      "bytes": 28823,
+      "sha256": "42fce789cb5bddb4559496e380d2b2c34b701c9ca89b05e14c4e19d05e5a6e65",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2023/03/image-3-2-23-at-1.52-pm.jpg",
+      "bytes": 262399,
+      "sha256": "cd504442ef12cfd08cbfb0fa8b2456ebddd26531501ce208500857d02bd96f93",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2023/03/image-3-2-23-at-3.33-pm.jpg",
+      "bytes": 260505,
+      "sha256": "d60e242d4572686180834e0ba7691477d6cb633adc202e2c67bb8b085325befa",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2023/03/image-3-2-23-at-5.27-pm.jpg",
+      "bytes": 1878823,
+      "sha256": "6ba9c46e7ea99abdb76fce86096dff30673f8940c4c8111334cef01b90ef9432",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2025/01/figbrainorganization.png",
+      "bytes": 1160402,
+      "sha256": "4978fb6a699c7637065f329caae84900bac51d4a20b02ae302b59600fc4fc0d8",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2025/02/9781421424248.jpg",
+      "bytes": 69140,
+      "sha256": "be2e4c2ff0fa6c4a3e921d152d298d4b0c5ceaba352605c9d04bffe2f5569a20",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2025/03/img_1979.jpeg",
+      "bytes": 4669016,
+      "sha256": "5a47c3a11c9dad40ca91801f8ff420a8083438172343a0f503ab6f2c66809def",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2025/04/20250424_1513_ai-stand-up-comedy_simple_compose_01jsmkgdscfh18epg5eq1eaz24.gif",
+      "bytes": 14079434,
+      "sha256": "1a7f789e3007e2fbca8adc8a04a14148a48db260ad671535da27c86108c7134d",
+      "source": "local WordPress media export"
+    },
+    {
+      "file": "wp-content/uploads/2025/04/chatgpt-image-apr-24-2025-at-03_38_17-pm.png",
+      "bytes": 2290127,
+      "sha256": "d2b4aa24058ccbdc75e69f2e04d9a24995b92eb78ae96e078f65152ec12108d2",
+      "source": "local WordPress media export"
+    }
+  ],
+  "missing": [],
+  "total_bytes": 234064401
+}
