@@ -14,6 +14,7 @@ OUT=ROOT/args.output
 OUT.mkdir(parents=True,exist_ok=True)
 catalog=json.loads((ROOT/'content/catalog.json').read_text())
 protected=json.loads((ROOT/'content/protected.json').read_text())
+legacy_aliases=json.loads((ROOT/'content/legacy-link-aliases.json').read_text())
 external=json.loads((ROOT/'content/external-images.json').read_text())
 media=json.loads((ROOT/'reports/media.json').read_text())
 media_files={f['file']:f for f in media['files']}
@@ -84,6 +85,10 @@ def rewrite_url(value,current,tag='',attribute=''):
             key=(query.get('p') or query.get('page_id'))[0]
             path=by_id.get(key)
         else:path=norm(unquote(parsed.path))
+        # Resolve reviewed historical slugs without changing the archived source inventory.
+        path=legacy_aliases.get(path,path)
+        if path and urlsplit(path).scheme:
+            return path+('#'+parsed.fragment if parsed.fragment else '')
         if path == '/readings/':return PRIVATE_READINGS
         if path in protected_paths:return absolute
         if path in routes:

@@ -23,3 +23,7 @@ python3 -m http.server 8765 --directory dist
 The build retains the original 165 HTML routes and adds the Spring 2027 calendar, archived Spring 2025 syllabus, and Connections index and notes (169 routes with the first note). Eleven historical WordPress URLs absent from the published inventory retain their original destinations and are listed in reports/build.json. External video/audio embeds retain their original services.
 
 The current [syllabus](https://gregconradismith.github.io/computational-neuroscience-blog/syllabus/) and [calendar](https://gregconradismith.github.io/computational-neuroscience-blog/calendar-spring-2027/) cover Spring 2027. The 2025 calendar and syllabus remain available as archives. `content/original-public-inventory.json` protects the original 142 page/post identifiers and routes during validation.
+
+## Reviewed legacy links
+
+`content/legacy-link-aliases.json` records verified replacements applied during the build. Archived source URLs remain intact. Protected WordPress gates and external citations are retained for separate editorial review. The published footer links to the current academic website; obsolete WordPress subscription promotions are not used.

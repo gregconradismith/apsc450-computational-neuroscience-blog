@@ -7,6 +7,7 @@ from connections import load_connections
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'dist'
 errors=[];links=0;external_images=set();missing_fragments=[]
 private_targets=set(json.loads((ROOT/'content/private-materials.json').read_text()).values())
+legacy_aliases=json.loads((ROOT/'content/legacy-link-aliases.json').read_text())
 private_file_prefix='https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/'
 class Document(HTMLParser):
     def __init__(self,path):super().__init__(convert_charrefs=True);self.path=path;self.refs=[];self.ids=set();self.content=[];self.level=0;self.content_level=None;self.li_stack=[];self.connections_menu=[];self.section_level=0;self.course_fit_level=None;self.course_refs=[]
@@ -52,6 +53,11 @@ for f,d in docs.items():
         errors.append({'page':str(f.relative_to(OUT)),'error':'Connections must appear once under Resources'})
     for tag,key,value in d.refs:
         u=urlsplit(value)
+        if tag=='a' and key=='href':
+            if u.hostname=='apsc450computationalneuroscience.wordpress.com' and '/'+u.path.strip('/')+'/' in legacy_aliases:
+                errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'reviewed legacy course link was not migrated'})
+            if u.hostname=='subscribe.wordpress.com' or (u.hostname=='wordpress.com' and 'footer_custom_svg' in u.query):
+                errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'obsolete WordPress interface link'})
         if value.startswith(private_file_prefix) and value not in private_targets:
             errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'unknown private document target'})
         if u.scheme or u.netloc:
