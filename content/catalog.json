@@ -1160,30 +1160,6 @@
     "protected": false
   },
   {
-    "ID": 3639,
-    "URL": "https://apsc450computationalneuroscience.wordpress.com/calendar-spring-2025/",
-    "title": "Calendar &#8211; Spring 2025",
-    "slug": "calendar-spring-2025",
-    "date": "2025-01-02T12:00:15-05:00",
-    "modified": "2025-05-06T09:57:16-04:00",
-    "type": "page",
-    "page_template": "nosidebar-page.php",
-    "parent": false,
-    "excerpt": "<p>Thursday January 23 &#8211;&nbsp;First Day of Classes &#8211;&nbsp;A kind of impalpability to this whole business Tuesday January 28 &#8211;&nbsp;Is your brain a computer? Thursday January 30 &#8211; What&#8217;s it like to be a bat? Friday January 31 &#8211; Last day to add/drop Tuesday February 4 &#8211; Philosophy and our mental life, The problem of&nbsp;qualia,&nbsp;and The [&hellip;]</p>\n",
-    "categories": {},
-    "tags": {},
-    "discussion": {
-      "comments_open": false,
-      "comment_status": "closed",
-      "pings_open": false,
-      "ping_status": "closed",
-      "comment_count": 0
-    },
-    "author": "Greg@WM",
-    "source": "content/pages/3639-calendar-spring-2025.html",
-    "protected": false
-  },
-  {
     "ID": 3575,
     "URL": "https://apsc450computationalneuroscience.wordpress.com/consciousness-without-cortex/",
     "title": "Consciousness without cortex",
@@ -1325,30 +1301,6 @@
     },
     "author": "Greg@WM",
     "source": "content/pages/3306-feature-detectors-what-the-frogs-eye-tells-the-frogs-brain.html",
-    "protected": false
-  },
-  {
-    "ID": 3115,
-    "URL": "https://apsc450computationalneuroscience.wordpress.com/calendar-spring-2023/",
-    "title": "Calendar Spring 2023",
-    "slug": "calendar-spring-2023",
-    "date": "2023-01-16T10:10:39-05:00",
-    "modified": "2023-04-25T20:25:20-04:00",
-    "type": "page",
-    "page_template": "nosidebar-page.php",
-    "parent": false,
-    "excerpt": "<p>Thursday January 26 &#8211;&nbsp;First Day of Classes &#8211;&nbsp;A kind of impalpability to this whole business Tuesday January 31 &#8211;&nbsp;Is your brain a computer? Thursday February 2 &#8211; What&#8217;s it like to be a bat? Friday February 3 &#8211; Last day to add/drop Tuesday February 7 &#8211; Philosophy and our mental life and The problem of&nbsp;qualia&nbsp; [&hellip;]</p>\n",
-    "categories": {},
-    "tags": {},
-    "discussion": {
-      "comments_open": false,
-      "comment_status": "closed",
-      "pings_open": false,
-      "ping_status": "closed",
-      "comment_count": 0
-    },
-    "author": "Greg@WM",
-    "source": "content/pages/3115-calendar-spring-2023.html",
     "protected": false
   },
   {
@@ -2245,30 +2197,6 @@
     "protected": false
   },
   {
-    "ID": 2194,
-    "URL": "https://apsc450computationalneuroscience.wordpress.com/calendar-2/",
-    "title": "Calendar Spring 2020",
-    "slug": "calendar-2",
-    "date": "2019-12-27T22:00:10+00:00",
-    "modified": "2023-01-16T09:48:17-05:00",
-    "type": "page",
-    "page_template": "default",
-    "parent": false,
-    "excerpt": "<p>Wednesday January 22 &#8211;&nbsp;First Day of Classes &#8211;&nbsp;A kind of impalpability to this whole business Friday January 24 &#8211;&nbsp;Is your brain a computer? Monday January 27 &#8211; What&#8217;s it like to be a bat? Wednesday January 29 &#8211; The problem of&nbsp;qualia&nbsp; Friday January 31 &#8211;&nbsp;Add/Drop Deadline&nbsp;&#8211; Philosophy and our mental life Monday February 3 &#8211; [&hellip;]</p>\n",
-    "categories": {},
-    "tags": {},
-    "discussion": {
-      "comments_open": false,
-      "comment_status": "closed",
-      "pings_open": false,
-      "ping_status": "closed",
-      "comment_count": 0
-    },
-    "author": "Greg@WM",
-    "source": "content/pages/2194-calendar-2.html",
-    "protected": false
-  },
-  {
     "ID": 2135,
     "URL": "https://apsc450computationalneuroscience.wordpress.com/chomsky-without-language/",
     "title": "Chomsky without language:  Are there perceptual-cognitive universals?",
@@ -2727,30 +2655,6 @@
     },
     "author": "Greg@WM",
     "source": "content/pages/1629-_-random.html",
-    "protected": false
-  },
-  {
-    "ID": 1604,
-    "URL": "https://apsc450computationalneuroscience.wordpress.com/calendar/",
-    "title": "Calendar",
-    "slug": "calendar",
-    "date": "2019-01-15T17:28:03+00:00",
-    "modified": "2023-02-02T15:53:33-05:00",
-    "type": "page",
-    "page_template": "nosidebar-page.php",
-    "parent": false,
-    "excerpt": "<p>&nbsp; Thursday January 17 First Day of Classes A kind of impalpability to this whole business Tuesday January 22 What&#8217;s It Like to Be a Bat? Thursday January 24 No Class &nbsp; Tuesday January 29 Philosophy and Our Mental Life Thursday January 31 Marr&#8217;s Three Levels of Inquiry Tuesday February 5 Marr&#8217;s Computational&nbsp;Vision Thursday February [&hellip;]</p>\n",
-    "categories": {},
-    "tags": {},
-    "discussion": {
-      "comments_open": false,
-      "comment_status": "closed",
-      "pings_open": false,
-      "ping_status": "closed",
-      "comment_count": 0
-    },
-    "author": "Greg@WM",
-    "source": "content/pages/1604-calendar.html",
     "protected": false
   },
   {

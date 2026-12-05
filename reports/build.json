@@ -1,14 +1,13 @@
 {
   "preview": false,
-  "public_pages": 118,
+  "public_pages": 114,
   "posts": 26,
   "connections_pages": 2,
-  "protected_shells": 3,
+  "protected_shells": 1,
   "archive_pages": 17,
-  "total_html_routes": 169,
+  "retired_calendar_redirects": 4,
+  "total_html_routes": 167,
   "copied_media": 39,
   "oversize_preview_links": [],
-  "unresolved_original_links": [
-    "https://apsc450computationalneuroscience.wordpress.com/_-grandmother-cells/"
-  ]
+  "unresolved_original_links": []
 }

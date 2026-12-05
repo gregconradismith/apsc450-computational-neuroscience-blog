@@ -1,0 +1,25 @@
+{
+  "current": "/calendar-spring-2027/",
+  "retired": [
+    {
+      "path": "/calendar-spring-2025/",
+      "ID": 3639,
+      "title": "Calendar &#8211; Spring 2025"
+    },
+    {
+      "path": "/calendar-spring-2023/",
+      "ID": 3115,
+      "title": "Calendar Spring 2023"
+    },
+    {
+      "path": "/calendar-2/",
+      "ID": 2194,
+      "title": "Calendar Spring 2020"
+    },
+    {
+      "path": "/calendar/",
+      "ID": 1604,
+      "title": "Calendar"
+    }
+  ]
+}

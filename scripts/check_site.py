@@ -8,12 +8,16 @@ ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'dist'
 errors=[];links=0;external_images=set();missing_fragments=[]
 private_targets=set(json.loads((ROOT/'content/private-materials.json').read_text()).values())
 legacy_aliases=json.loads((ROOT/'content/legacy-link-aliases.json').read_text())
+calendar_policy=json.loads((ROOT/'content/calendar-policy.json').read_text())
+retired_calendar_outputs={(OUT/entry['path'].strip('/')/'index.html').resolve() for entry in calendar_policy['retired']}
 private_file_prefix='https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/'
 class Document(HTMLParser):
-    def __init__(self,path):super().__init__(convert_charrefs=True);self.path=path;self.refs=[];self.ids=set();self.content=[];self.level=0;self.content_level=None;self.li_stack=[];self.connections_menu=[];self.section_level=0;self.course_fit_level=None;self.course_refs=[]
+    def __init__(self,path):super().__init__(convert_charrefs=True);self.path=path;self.refs=[];self.ids=set();self.content=[];self.level=0;self.content_level=None;self.li_stack=[];self.connections_menu=[];self.section_level=0;self.course_fit_level=None;self.course_refs=[];self.refresh=None;self.noindex=False
     def handle_starttag(self,tag,attrs):
         global links
         a=dict(attrs)
+        if tag=='meta' and a.get('http-equiv','').lower()=='refresh':self.refresh=a.get('content')
+        if tag=='meta' and a.get('name')=='robots':self.noindex='noindex' in a.get('content','')
         if a.get('id'):self.ids.add(a['id'])
         if a.get('name'):self.ids.add(a['name'])
         if tag=='li':self.li_stack.append(a.get('id',''))
@@ -49,11 +53,13 @@ docs={}
 for f in OUT.rglob('*.html'):
     d=Document(f);d.feed(f.read_text());docs[f.resolve()]=d
 for f,d in docs.items():
-    if len(d.connections_menu)!=1 or not d.connections_menu[0][1]:
+    if f not in retired_calendar_outputs and (len(d.connections_menu)!=1 or not d.connections_menu[0][1]):
         errors.append({'page':str(f.relative_to(OUT)),'error':'Connections must appear once under Resources'})
     for tag,key,value in d.refs:
         u=urlsplit(value)
         if tag=='a' and key=='href':
+            if 'roster' in u.path.lower():
+                errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'roster links must not be published'})
             if u.hostname=='apsc450computationalneuroscience.wordpress.com' and '/'+u.path.strip('/')+'/' in legacy_aliases:
                 errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'reviewed legacy course link was not migrated'})
             if u.hostname=='subscribe.wordpress.com' or (u.hostname=='wordpress.com' and 'footer_custom_svg' in u.query):
@@ -84,16 +90,29 @@ base='https://apsc450computationalneuroscience.wordpress.com/'
 connections=load_connections(ROOT,{urlsplit(p['URL']).path for p in catalog+protected},base)
 original_inventory=json.loads((ROOT/'content/original-public-inventory.json').read_text())
 assert len(original_inventory)==142
-assert all(any(p['ID']==old['ID'] and p['URL']==old['URL'] and p['type']==old['type'] for p in catalog) for old in original_inventory), 'Original public inventory must be retained'
+# Greg explicitly retired the four older calendars; every other original remains.
+retired_by_id={entry['ID']:entry for entry in calendar_policy['retired']}
+assert len(retired_by_id)==4
+assert all(any(old['ID']==key and old['type']=='page' and urlsplit(old['URL']).path==entry['path'] for old in original_inventory) for key,entry in retired_by_id.items())
+assert all(any(p['ID']==old['ID'] and p['URL']==old['URL'] and p['type']==old['type'] for p in catalog) for old in original_inventory if old['ID'] not in retired_by_id), 'Non-calendar original content must be retained'
+assert {urlsplit(p['URL']).path for p in catalog if 'calendar' in p['title'].lower()}=={calendar_policy['current']}, 'Publish only the latest calendar'
+assert not any(entry['path'].lstrip('/') in {p['path'] for p in index} for entry in calendar_policy['retired']), 'Retired calendars must not appear in search'
+for f in retired_calendar_outputs:
+    assert f in docs, f'Missing calendar redirect: {f}'
+    expected='../'+calendar_policy['current'].lstrip('/')
+    assert docs[f].noindex and docs[f].refresh=='0; url='+expected, f'Incorrect calendar redirect: {f}'
+    assert ('a','href',expected) in docs[f].refs
+    assert '<table' not in f.read_text(), 'Do not publish the old schedule in a redirect'
 assert len({p['ID'] for p in catalog})==len(catalog)
-assert len(index)==len(catalog)+len(connections) and len(protected)==3
+assert len(index)==len(catalog)+len(connections) and {p['ID'] for p in protected}=={1506}
+assert not list(OUT.rglob('*roster*')), 'Roster pages must not be published'
 assert {p['type'] for p in catalog}=={'page','post'}
 assert sum(p['type']=='page' for p in original_inventory)==116
 assert sum(p['type']=='post' for p in catalog)==26
 expected_search={urlsplit(p['URL']).path.strip('/')+'/' for p in catalog}|{route.lstrip('/') for route in connections}
 expected_search.discard('/');expected_search.add('')
 if {p['path'] for p in index}!=expected_search:
-    errors.append({'error':'Search must include every original page, post, and Connections page exactly once'})
+    errors.append({'error':'Search must include every active page, post, and Connections page exactly once'})
 course_targets={(OUT/urlsplit(p['URL']).path.strip('/')/'index.html').resolve() for p in catalog if p['type']=='page'}
 def local_target(page,value):
     path=urlsplit(value).path
@@ -132,7 +151,7 @@ for f in OUT.rglob('*.css'):
         if not target.exists():errors.append({'file':str(f.relative_to(OUT)),'reference':value,'error':'missing stylesheet asset'})
 assert not list(OUT.rglob('*.pdf')), 'Reading PDFs must not be in the public site'
 assert not list((ROOT/'media').rglob('*.pdf')), 'Reading PDFs must not be in public source'
-result={'html_files':len(docs),'public_pages':sum(p['type']=='page' for p in catalog),'posts':sum(p['type']=='post' for p in catalog),'connections_pages':len(connections),'protected_shells':3,'search_entries':len(index),'checked_html_references':links,'external_images':sorted(external_images),'historical_missing_fragments':missing_fragments,'errors':errors}
+result={'html_files':len(docs),'public_pages':sum(p['type']=='page' for p in catalog),'posts':sum(p['type']=='post' for p in catalog),'connections_pages':len(connections),'protected_shells':len(protected),'retired_calendar_redirects':len(retired_calendar_outputs),'search_entries':len(index),'checked_html_references':links,'external_images':sorted(external_images),'historical_missing_fragments':missing_fragments,'errors':errors}
 (ROOT/'reports/validation.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({**result,'historical_missing_fragments':len(missing_fragments)},indent=2))
 if not errors and __import__('os').environ.get('GITHUB_ACTIONS') == 'true':

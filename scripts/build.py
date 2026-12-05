@@ -12,7 +12,13 @@ HOSTS={'apsc450computationalneuroscience.wordpress.com','apsc450computationalneu
 parser=argparse.ArgumentParser();parser.add_argument('--preview',action='store_true');parser.add_argument('--output',default='dist');args=parser.parse_args()
 OUT=ROOT/args.output
 OUT.mkdir(parents=True,exist_ok=True)
+# Roster pages are excluded, including stale files from incremental builds.
+for name in ('roster','spring-2020-roster'):
+    stale=OUT/name
+    if stale.is_dir():shutil.rmtree(stale)
 catalog=json.loads((ROOT/'content/catalog.json').read_text())
+calendar_policy=json.loads((ROOT/'content/calendar-policy.json').read_text())
+retired_calendar_paths={entry['path'] for entry in calendar_policy['retired']}
 protected=json.loads((ROOT/'content/protected.json').read_text())
 legacy_aliases=json.loads((ROOT/'content/legacy-link-aliases.json').read_text())
 external=json.loads((ROOT/'content/external-images.json').read_text())
@@ -25,6 +31,7 @@ def path_for(url):return unquote(urlsplit(url).path)
 def norm(path):return '/'+path.strip('/')+'/' if path.strip('/') else '/'
 by_path={norm(path_for(p['URL'])):p for p in catalog+protected}
 by_id={str(p['ID']):norm(path_for(p['URL'])) for p in catalog+protected}
+by_id.update({str(entry['ID']):calendar_policy['current'] for entry in calendar_policy['retired']})
 protected_paths={norm(path_for(p['URL'])) for p in protected}
 posts=sorted([p for p in catalog if p['type']=='post'],key=lambda p:p['date'],reverse=True)
 archives={'/posts/':('Announcements',posts),'/author/wmgreg/':('Author: Greg@WM',posts)}
@@ -42,7 +49,7 @@ for route,(title,items) in archives.items():
         current=route if i==0 else route+f'page/{i//10+1}/'
         archive_pages[current]=(title,items[i:i+10],route,i//10+1,(len(items)+9)//10)
 connections=load_connections(ROOT,set(by_path)|set(archive_pages),BASE)
-routes=set(by_path)|set(archive_pages)|set(connections)|{'/search/','/site-index/','/404.html'}
+routes=set(by_path)|set(archive_pages)|set(connections)|retired_calendar_paths|{'/search/','/site-index/','/404.html'}
 # WordPress short URLs and old ?page_id / ?p links resolve to copied pages.
 shorts={}
 for f in (ROOT/'source').glob('public-posts-*.json'):
@@ -209,6 +216,14 @@ index+='<h2>Connections</h2><ul>'+''.join('<li><a href="'+BASE+route.lstrip('/')
 index+='<h2>Protected pages</h2><ul>'+''.join('<li><a href="'+p['URL']+'">'+p['title']+'</a></li>' for p in protected)+'</ul></div></article>'
 render('/site-index/','Site index',index,True,'page')
 render('/404.html','Page not found','<article class="page hentry"><h1>Page not found</h1><p><a href="'+BASE+'site-index/">Browse all pages</a> or <a href="'+BASE+'search/">search this site</a>.</p></article>',True,'error404')
+# Publish no historical schedules; old bookmarks lead only to the current calendar.
+for route in retired_calendar_paths:
+    target=relative(calendar_policy['current'],route)
+    canonical='https://gregconradismith.github.io/computational-neuroscience-blog'+calendar_policy['current']
+    redirect='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url='+target+'"><link rel="canonical" href="'+canonical+'"><title>Current course calendar</title></head><body><p>Only the current calendar is maintained. <a href="'+target+'">Open the Spring 2027 calendar</a>.</p></body></html>'
+    output=OUT/route.strip('/')/'index.html'
+    output.parent.mkdir(parents=True,exist_ok=True);output.write_text(redirect)
+
 class Text(HTMLParser):
     def __init__(self):super().__init__();self.text=[]
     def handle_data(self,data):self.text.append(data)
@@ -219,5 +234,5 @@ for route,note in connections.items():
     t=Text();t.feed(note['body']);search_index.append({'title':note['title'],'path':route.lstrip('/'),'text':' '.join(' '.join(t.text).split()),'type':'page'})
 (OUT/'search-index.json').write_text(json.dumps(search_index,ensure_ascii=False))
 (OUT/'.nojekyll').write_text('')
-(ROOT/'reports/build.json').write_text(json.dumps({'preview':args.preview,'public_pages':sum(p['type']=='page' for p in catalog),'posts':len(posts),'connections_pages':len(connections),'protected_shells':len(protected),'archive_pages':len(archive_pages),'total_html_routes':len(routes),'copied_media':len(media_files)-len(preview_external),'oversize_preview_links':sorted(preview_external),'unresolved_original_links':sorted(missing_internal)},indent=2)+'\n')
+(ROOT/'reports/build.json').write_text(json.dumps({'preview':args.preview,'public_pages':sum(p['type']=='page' for p in catalog),'posts':len(posts),'connections_pages':len(connections),'protected_shells':len(protected),'archive_pages':len(archive_pages),'retired_calendar_redirects':len(retired_calendar_paths),'total_html_routes':len(routes),'copied_media':len(media_files)-len(preview_external),'oversize_preview_links':sorted(preview_external),'unresolved_original_links':sorted(missing_internal)},indent=2)+'\n')
 print(json.dumps({'html_routes':len(routes),'public_pages':sum(p['type']=='page' for p in catalog),'posts':len(posts),'protected_shells':len(protected),'archives':len(archive_pages),'media_files':len(media_files),'preview':args.preview,'oversize_preview_links':len(preview_external),'unresolved_original_links':len(missing_internal)},indent=2))
