@@ -4,6 +4,7 @@ from urllib.parse import urlsplit, urljoin, unquote, parse_qs, quote
 from html.parser import HTMLParser
 from datetime import datetime
 import argparse, collections, html, json, os, posixpath, re, shutil
+from connections import load_connections
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://apsc450computationalneuroscience.wordpress.com/'
@@ -39,7 +40,8 @@ for route,(title,items) in archives.items():
     for i in range(0,len(items),10):
         current=route if i==0 else route+f'page/{i//10+1}/'
         archive_pages[current]=(title,items[i:i+10],route,i//10+1,(len(items)+9)//10)
-routes=set(by_path)|set(archive_pages)|{'/search/','/site-index/','/404.html'}
+connections=load_connections(ROOT,set(by_path)|set(archive_pages),BASE)
+routes=set(by_path)|set(archive_pages)|set(connections)|{'/search/','/site-index/','/404.html'}
 # WordPress short URLs and old ?page_id / ?p links resolve to copied pages.
 shorts={}
 for f in (ROOT/'source').glob('public-posts-*.json'):
@@ -129,6 +131,10 @@ def nav_for(route):
         def current(m):
             return m.group(0).replace('class="','class="current-menu-item ',1) if norm(path_for(m.group(2)))==route else m.group(0)
         nav=re.sub(r'(<li\b[^>]*>\s*<a\b[^>]*href=")([^"]+)("[^>]*>)',current,nav)
+    if route.startswith('/connections/'):
+        nav=nav.replace('id="menu-item-915" class="','id="menu-item-915" class="current-menu-ancestor ')
+        if route!='/connections/':
+            nav=nav.replace('id="menu-item-connections" class="','id="menu-item-connections" class="current-menu-ancestor current-menu-parent ')
     return nav
 
 def metadata(post):
@@ -180,6 +186,10 @@ for route,post in by_path.items():
         full=post['page_template']=='nosidebar-page.php'
         body='wp-singular page page-template-default page-id-'+str(post['ID']) if post['type']=='page' else 'wp-singular single single-post postid-'+str(post['ID'])
         render(route,post['title'],article(post),full,body,post_navigation(post) if post['type']=='post' else '')
+for route,note in connections.items():
+    title=html.escape(note['title'])
+    content='<article class="page type-page status-publish hentry"><header class="entry-header"><h1 class="entry-title">'+title+'</h1></header><div class="entry-content">'+note['body']+'</div></article>'
+    render(route,title,content,False,'wp-singular page page-template-default')
 for route,(title,items,base,page,count) in archive_pages.items():
     links=[]
     for n in range(1,count+1):links.append('<a href="'+BASE+(base if n==1 else base+'page/'+str(n)+'/').lstrip('/')+'">'+str(n)+'</a>')
@@ -190,6 +200,7 @@ render('/search/','Search',search,True,'page')
 index='<article class="page hentry"><header class="entry-header"><h1 class="entry-title">Site index</h1></header><div class="entry-content">'
 for kind,label in [('page','Course pages'),('post','Announcements')]:
     index+='<h2>'+label+'</h2><ul>'+''.join('<li><a href="'+p['URL']+'">'+p['title']+'</a></li>' for p in sorted(catalog,key=lambda p:html.unescape(p['title']).casefold()) if p['type']==kind)+'</ul>'
+index+='<h2>Connections</h2><ul>'+''.join('<li><a href="'+BASE+route.lstrip('/')+'">'+html.escape(note['title'])+'</a></li>' for route,note in connections.items())+'</ul>'
 index+='<h2>Protected pages</h2><ul>'+''.join('<li><a href="'+p['URL']+'">'+p['title']+'</a></li>' for p in protected)+'</ul></div></article>'
 render('/site-index/','Site index',index,True,'page')
 render('/404.html','Page not found','<article class="page hentry"><h1>Page not found</h1><p><a href="'+BASE+'site-index/">Browse all pages</a> or <a href="'+BASE+'search/">search this site</a>.</p></article>',True,'error404')
@@ -199,7 +210,9 @@ class Text(HTMLParser):
 search_index=[]
 for p in catalog:
     t=Text();t.feed((ROOT/p['source']).read_text());search_index.append({'title':html.unescape(p['title']),'path':norm(path_for(p['URL'])).lstrip('/'),'text':' '.join(' '.join(t.text).split()),'type':p['type']})
+for route,note in connections.items():
+    t=Text();t.feed(note['body']);search_index.append({'title':note['title'],'path':route.lstrip('/'),'text':' '.join(' '.join(t.text).split()),'type':'page'})
 (OUT/'search-index.json').write_text(json.dumps(search_index,ensure_ascii=False))
 (OUT/'.nojekyll').write_text('')
-(ROOT/'reports/build.json').write_text(json.dumps({'preview':args.preview,'public_pages':116,'posts':26,'protected_shells':len(protected),'archive_pages':len(archive_pages),'total_html_routes':len(routes),'copied_media':len(media_files)-len(preview_external),'oversize_preview_links':sorted(preview_external),'unresolved_original_links':sorted(missing_internal)},indent=2)+'\n')
+(ROOT/'reports/build.json').write_text(json.dumps({'preview':args.preview,'public_pages':116,'posts':26,'connections_pages':len(connections),'protected_shells':len(protected),'archive_pages':len(archive_pages),'total_html_routes':len(routes),'copied_media':len(media_files)-len(preview_external),'oversize_preview_links':sorted(preview_external),'unresolved_original_links':sorted(missing_internal)},indent=2)+'\n')
 print(json.dumps({'html_routes':len(routes),'public_pages':116,'posts':26,'protected_shells':len(protected),'archives':len(archive_pages),'media_files':len(media_files),'preview':args.preview,'oversize_preview_links':len(preview_external),'unresolved_original_links':len(missing_internal)},indent=2))

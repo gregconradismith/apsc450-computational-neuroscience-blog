@@ -1,10 +1,11 @@
 {
-  "html_files": 165,
+  "html_files": 167,
   "public_pages": 116,
   "posts": 26,
+  "connections_pages": 2,
   "protected_shells": 3,
-  "search_entries": 142,
-  "checked_html_references": 14817,
+  "search_entries": 144,
+  "checked_html_references": 15156,
   "external_images": [],
   "historical_missing_fragments": [],
   "errors": []

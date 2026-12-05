@@ -8,9 +8,11 @@ Faithful static recreation of Greg Conradi Smith's WordPress course blog: 116 pu
 
 The [private reading bibliography](https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/READINGS.md) displays full citations, verified DOI links and separate PDF links. PDF filenames follow the author/year/full-title convention. Public reading references use the renamed private files and include bracketed DOI links where verified.
 
+[Connections](https://gregconradismith.github.io/computational-neuroscience-blog/connections/), under Resources, links to recent readings with summaries, course placement, and discussion questions. See [CONNECTIONS.md](CONNECTIONS.md) to add a reviewed daily recommendation.
+
 ## Editing and publishing
 
-Edit content/pages/, content/posts/, content/catalog.json, templates/, theme/ and public media/. A push to main builds, checks, and deploys the site through GitHub Actions.
+Edit content/pages/, content/posts/, content/connections/, content/catalog.json, templates/, theme/ and public media/. A push to main builds, checks, and deploys the site through GitHub Actions.
 
 ```sh
 python3 scripts/build.py
@@ -18,4 +20,4 @@ python3 scripts/check_site.py
 python3 -m http.server 8765 --directory dist
 ```
 
-The build generates 165 HTML routes. Eleven historical WordPress URLs absent from the published inventory retain their original destinations and are listed in reports/build.json. External video/audio embeds retain their original services.
+The build generates the original 165 HTML routes plus the Connections index and its notes. Eleven historical WordPress URLs absent from the published inventory retain their original destinations and are listed in reports/build.json. External video/audio embeds retain their original services.
