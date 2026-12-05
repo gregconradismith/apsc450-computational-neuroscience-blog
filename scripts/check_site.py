@@ -5,6 +5,8 @@ from html.parser import HTMLParser
 import json,re,sys,hashlib
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'dist'
 errors=[];links=0;external_images=set();missing_fragments=[]
+private_targets=set(json.loads((ROOT/'content/private-materials.json').read_text()).values())
+private_file_prefix='https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/'
 class Document(HTMLParser):
     def __init__(self,path):super().__init__(convert_charrefs=True);self.path=path;self.refs=[];self.ids=set();self.content=[];self.level=0;self.content_level=None
     def handle_starttag(self,tag,attrs):
@@ -36,6 +38,8 @@ for f in OUT.rglob('*.html'):
 for f,d in docs.items():
     for tag,key,value in d.refs:
         u=urlsplit(value)
+        if value.startswith(private_file_prefix) and value not in private_targets:
+            errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'unknown private document target'})
         if u.scheme or u.netloc:
             if tag=='img' and key=='src' and u.scheme in ['http','https']:external_images.add(value)
             continue

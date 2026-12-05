@@ -6,6 +6,8 @@ Faithful static recreation of Greg Conradi Smith's WordPress course blog: 116 pu
 
 [Protected readings](https://github.com/gregconradismith/computational-neuroscience-blog-private) are maintained in a separate private repository. Reading PDFs and protected page contents are absent from this public repository and its history. Access to readings requires permission to the private companion. Protected roster links remain on WordPress.
 
+The [private reading bibliography](https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/READINGS.md) displays full citations, verified DOI links and separate PDF links. PDF filenames follow the author/year/full-title convention. Public reading references use the renamed private files and include bracketed DOI links where verified.
+
 ## Editing and publishing
 
 Edit content/pages/, content/posts/, content/catalog.json, templates/, theme/ and public media/. A push to main builds, checks, and deploys the site through GitHub Actions.

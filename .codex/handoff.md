@@ -17,3 +17,9 @@ Public materials include 116 pages, 26 posts and original theme/media; private r
 - Both repositories were verified synchronized; private companion visibility remains private.
 - Public main pushes now build, check and deploy automatically. The previous ChatGPT Sites front-page preview is superseded by the public GitHub Pages address.
 - reports/publication.json records the publication evidence.
+
+## 2026-12-05 Reading citation links
+
+- Updated 83 public links to the private companion’s author/year/title PDF filenames and all 253 legacy URL mappings. Added 60 verified DOI links in square brackets beside public PDF references. Protected files remain private.
+- The private READINGS.md/DOCUMENTS.md indexes now contain full citations, DOI links where verified and separate PDF links. The private catalog distinguishes 252 readable PDFs from one retained macOS bookmark.
+- Local build and complete route/content checks pass (165 routes); no reading PDFs exist in public source or output.
