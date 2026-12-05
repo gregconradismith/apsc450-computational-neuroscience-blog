@@ -1,0 +1,27 @@
+{
+  "verified_at": "2026-12-05T12:25:02.547202+00:00",
+  "public_url": "https://gregconradismith.github.io/computational-neuroscience-blog/",
+  "public_repository": "https://github.com/gregconradismith/computational-neuroscience-blog",
+  "private_readings_repository": "https://github.com/gregconradismith/computational-neuroscience-blog-private",
+  "deployed_source_sha": "5399fbbc889b35d51a48f019badee80ebf7fae28",
+  "private_readings_sha": "9660c125e9aa1ad6f7fe6a856ee524735d01d47a",
+  "workflow_run": "https://github.com/gregconradismith/computational-neuroscience-blog/actions/runs/47519210094",
+  "deployment_status": "success",
+  "html_routes": 165,
+  "public_pages": 116,
+  "posts": 26,
+  "private_pdfs": 253,
+  "public_pdf_files": 0,
+  "public_pdf_history_entries": 0,
+  "private_reading_index_local_links_verified": 150,
+  "live_search_results": {
+    "integrator": 11,
+    "hippocampal": 8
+  },
+  "live_browser_verified": [
+    "home appearance",
+    "search form",
+    "neural integrator page",
+    "reading PDF links to private repository"
+  ]
+}

@@ -8,3 +8,12 @@ Private readings: gregconradismith/computational-neuroscience-blog-private
 
 Current working copy: /Users/greg/Library/CloudStorage/Dropbox/My Mac (ip-128-239-128-248.v4.wm.edu)/Documents/Codex/2026-12-04/can-you-make-a-webpage-that/public-site
 Public materials include 116 pages, 26 posts and original theme/media; private reading links are routed to the companion. Protected roster contents are excluded and their links remain on WordPress. Deployment and live verification are recorded below after completion.
+
+## Published and live-verified
+
+- Public GitHub Pages publication succeeded in Actions run 47519210094 for source 5399fbbc889b35d51a48f019badee80ebf7fae28.
+- Browser verified the live front page, working search (11 integrator results and 8 hippocampal results), and private reading PDF links on the neural-integrator page.
+- Public source/history audit found zero PDF files or PDF history entries; private companion contains 253 PDFs and 150 validated links in the archived reading index.
+- Both repositories were verified synchronized; private companion visibility remains private.
+- Public main pushes now build, check and deploy automatically. The previous ChatGPT Sites front-page preview is superseded by the public GitHub Pages address.
+- reports/publication.json records the publication evidence.
