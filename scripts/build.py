@@ -12,12 +12,15 @@ HOSTS={'apsc450computationalneuroscience.wordpress.com','apsc450computationalneu
 parser=argparse.ArgumentParser();parser.add_argument('--preview',action='store_true');parser.add_argument('--output',default='dist');args=parser.parse_args()
 OUT=ROOT/args.output
 OUT.mkdir(parents=True,exist_ok=True)
+# Rebuild HTML from the active inventory so deleted posts and archives cannot linger.
+for stale in OUT.rglob('*.html'):stale.unlink()
 # Roster pages are excluded, including stale files from incremental builds.
 for name in ('roster','spring-2020-roster'):
     stale=OUT/name
     if stale.is_dir():shutil.rmtree(stale)
 catalog=json.loads((ROOT/'content/catalog.json').read_text())
 calendar_policy=json.loads((ROOT/'content/calendar-policy.json').read_text())
+post_policy=json.loads((ROOT/'content/post-policy.json').read_text())
 retired_calendar_paths={entry['path'] for entry in calendar_policy['retired']}
 protected=json.loads((ROOT/'content/protected.json').read_text())
 legacy_aliases=json.loads((ROOT/'content/legacy-link-aliases.json').read_text())
@@ -32,6 +35,7 @@ def norm(path):return '/'+path.strip('/')+'/' if path.strip('/') else '/'
 by_path={norm(path_for(p['URL'])):p for p in catalog+protected}
 by_id={str(p['ID']):norm(path_for(p['URL'])) for p in catalog+protected}
 by_id.update({str(entry['ID']):calendar_policy['current'] for entry in calendar_policy['retired']})
+by_id.update({str(entry['ID']):post_policy['announcement_index'] for entry in post_policy['retired_posts']})
 protected_paths={norm(path_for(p['URL'])) for p in protected}
 posts=sorted([p for p in catalog if p['type']=='post'],key=lambda p:p['date'],reverse=True)
 archives={'/posts/':('Announcements',posts),'/author/wmgreg/':('Author: Greg@WM',posts)}
@@ -67,7 +71,7 @@ def relative(target,current):
 def rewrite_url(value,current,tag='',attribute=''):
     value=html.unescape(value)
     if not value or value.startswith(('#','data:','mailto:','tel:','javascript:')):return value
-    if value in shorts:return relative(shorts[value],current)
+    if value in shorts:return relative(legacy_aliases.get(shorts[value],shorts[value]),current)
     if value.startswith(('assets/','favicon.png')):return relative('/'+value,current)
     absolute=urljoin(BASE,value)
     parsed=urlsplit(absolute)
@@ -176,7 +180,8 @@ def render(route,title,articles,full=False,body_class='',after=''):
     classes='wp-theme-pubhemingway-rewritten customizer-styles-applied '+body_class
     if full:classes+=' page-template-nosidebar-page page-template-nosidebar-page-php'
     if route=='/':classes+=' home'
-    sidebar='' if full else template('sidebar.html')
+    recent=''.join('<li><a href="'+p['URL']+'">'+p['title']+'</a></li>' for p in posts[:5])
+    sidebar='' if full else template('sidebar.html').replace('{{RECENT_ANNOUNCEMENTS}}',recent)
     page='<!DOCTYPE html><html lang="en">'+head+'<body class="'+classes+'"><div id="page" class="hfeed site">'+header+nav_for(route)+'<div id="content" class="site-content"><div id="primary" class="content-area"><main id="main" class="site-main" role="main">'+articles+after+'</main></div>'+sidebar+'</div>'+template('footer.html')+'</div><script src="assets/theme.js" defer></script><script src="assets/navigation.js" defer></script><script src="assets/site.js" defer></script></body></html>'
     target=OUT/route.strip('/')/ 'index.html' if route.endswith('/') else OUT/route.lstrip('/')
     target.parent.mkdir(parents=True,exist_ok=True);target.write_text(rewrite(page,route))

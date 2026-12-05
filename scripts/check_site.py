@@ -9,6 +9,7 @@ errors=[];links=0;external_images=set();missing_fragments=[]
 private_targets=set(json.loads((ROOT/'content/private-materials.json').read_text()).values())
 legacy_aliases=json.loads((ROOT/'content/legacy-link-aliases.json').read_text())
 calendar_policy=json.loads((ROOT/'content/calendar-policy.json').read_text())
+post_policy=json.loads((ROOT/'content/post-policy.json').read_text())
 retired_calendar_outputs={(OUT/entry['path'].strip('/')/'index.html').resolve() for entry in calendar_policy['retired']}
 private_file_prefix='https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/'
 class Document(HTMLParser):
@@ -94,7 +95,9 @@ assert len(original_inventory)==142
 retired_by_id={entry['ID']:entry for entry in calendar_policy['retired']}
 assert len(retired_by_id)==4
 assert all(any(old['ID']==key and old['type']=='page' and urlsplit(old['URL']).path==entry['path'] for old in original_inventory) for key,entry in retired_by_id.items())
-assert all(any(p['ID']==old['ID'] and p['URL']==old['URL'] and p['type']==old['type'] for p in catalog) for old in original_inventory if old['ID'] not in retired_by_id), 'Non-calendar original content must be retained'
+retired_post_ids={entry['ID'] for entry in post_policy['retired_posts']}
+assert retired_post_ids=={old['ID'] for old in original_inventory if old['type']=='post'}
+assert all(any(p['ID']==old['ID'] and p['URL']==old['URL'] and p['type']==old['type'] for p in catalog) for old in original_inventory if old['ID'] not in set(retired_by_id)|retired_post_ids), 'Every original course page except an explicitly retired calendar must be retained'
 assert {urlsplit(p['URL']).path for p in catalog if 'calendar' in p['title'].lower()}=={calendar_policy['current']}, 'Publish only the latest calendar'
 assert not any(entry['path'].lstrip('/') in {p['path'] for p in index} for entry in calendar_policy['retired']), 'Retired calendars must not appear in search'
 for f in retired_calendar_outputs:
@@ -108,7 +111,13 @@ assert len(index)==len(catalog)+len(connections) and {p['ID'] for p in protected
 assert not list(OUT.rglob('*roster*')), 'Roster pages must not be published'
 assert {p['type'] for p in catalog}=={'page','post'}
 assert sum(p['type']=='page' for p in original_inventory)==116
-assert sum(p['type']=='post' for p in catalog)==26
+assert {p['ID'] for p in catalog if p['type']=='post'}=={post_policy['active']['ID']}, 'Publish only the current welcome announcement'
+for entry in post_policy['retired_posts']:
+    assert not (OUT/entry['path'].strip('/')/'index.html').exists(), 'Retired post output remains'
+    assert not (ROOT/entry['source']).exists(), 'Retired post source remains'
+    assert entry['path'].lstrip('/') not in {p['path'] for p in index}
+for route in post_policy['retired_archives']:
+    assert not (OUT/route.strip('/')/'index.html').exists(), 'Retired archive output remains'
 expected_search={urlsplit(p['URL']).path.strip('/')+'/' for p in catalog}|{route.lstrip('/') for route in connections}
 expected_search.discard('/');expected_search.add('')
 if {p['path'] for p in index}!=expected_search:

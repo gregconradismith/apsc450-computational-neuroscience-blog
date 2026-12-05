@@ -1,0 +1,183 @@
+{
+  "active": {
+    "ID": 2027002,
+    "path": "/2026/12/05/welcome-to-computational-neuroscience/",
+    "title": "Welcome to Computational Neuroscience!"
+  },
+  "announcement_index": "/posts/",
+  "retired_posts": [
+    {
+      "ID": 3947,
+      "path": "/2025/05/06/final-project-reminders/",
+      "source": "content/posts/3947-final-project-reminders.html",
+      "title": "Final project reminders"
+    },
+    {
+      "ID": 3939,
+      "path": "/2025/04/24/notes-from-class-thursday-april-24/",
+      "source": "content/posts/3939-notes-from-class-thursday-april-24.html",
+      "title": "Notes from class Thursday, April 24"
+    },
+    {
+      "ID": 3937,
+      "path": "/2025/04/21/preparation-for-class-tuesday-april-22/",
+      "source": "content/posts/3937-preparation-for-class-tuesday-april-22.html",
+      "title": "Preparation for class Tuesday, April 22"
+    },
+    {
+      "ID": 3933,
+      "path": "/2025/04/16/preparation-for-class-thursday-april-17/",
+      "source": "content/posts/3933-preparation-for-class-thursday-april-17.html",
+      "title": "Preparation for class Thursday, April 17"
+    },
+    {
+      "ID": 3928,
+      "path": "/2025/04/12/preparation-for-class-tuesday-april-15/",
+      "source": "content/posts/3928-preparation-for-class-tuesday-april-15.html",
+      "title": "Preparation for class Tuesday, April 15"
+    },
+    {
+      "ID": 3921,
+      "path": "/2025/04/09/preparation-for-class-thursday-april-10/",
+      "source": "content/posts/3921-preparation-for-class-thursday-april-10.html",
+      "title": "Preparation for class Thursday, April 10"
+    },
+    {
+      "ID": 3909,
+      "path": "/2025/04/04/preparation-for-class-tuesday-april-8/",
+      "source": "content/posts/3909-preparation-for-class-tuesday-april-8.html",
+      "title": "Preparation for class Tuesday, April 8"
+    },
+    {
+      "ID": 3904,
+      "path": "/2025/04/02/preparation-for-class-thursday-april-3/",
+      "source": "content/posts/3904-preparation-for-class-thursday-april-3.html",
+      "title": "Preparation for class Thursday, April 3"
+    },
+    {
+      "ID": 3900,
+      "path": "/2025/03/28/preparation-for-class-tuesday-april-1/",
+      "source": "content/posts/3900-preparation-for-class-tuesday-april-1.html",
+      "title": "Preparation for class Tuesday, April 1"
+    },
+    {
+      "ID": 3886,
+      "path": "/2025/03/25/reading-for-thursday-february-27-3/",
+      "source": "content/posts/3886-reading-for-thursday-february-27-3.html",
+      "title": "Reading for Thursday, February 27"
+    },
+    {
+      "ID": 3870,
+      "path": "/2025/03/20/preparation-for-class-tuesday-march-25/",
+      "source": "content/posts/3870-preparation-for-class-tuesday-march-25.html",
+      "title": "Preparation for class Tuesday, March 25"
+    },
+    {
+      "ID": 3860,
+      "path": "/2025/03/19/reading-for-thursday-february-27/",
+      "source": "content/posts/3860-reading-for-thursday-february-27.html",
+      "title": "Reading for Thursday, February 27"
+    },
+    {
+      "ID": 3837,
+      "path": "/2025/03/07/enjoy-spring-break/",
+      "source": "content/posts/3837-enjoy-spring-break.html",
+      "title": "Enjoy Spring Break!"
+    },
+    {
+      "ID": 3833,
+      "path": "/2025/03/05/reading-for-thursday-march-6/",
+      "source": "content/posts/3833-reading-for-thursday-march-6.html",
+      "title": "Reading for Thursday, March 6"
+    },
+    {
+      "ID": 3825,
+      "path": "/2025/02/28/preparation-for-class-tuesday-march-4/",
+      "source": "content/posts/3825-preparation-for-class-tuesday-march-4.html",
+      "title": "Preparation for class Tuesday, March 4"
+    },
+    {
+      "ID": 3818,
+      "path": "/2025/02/26/reading-for-thursday-february-27-2/",
+      "source": "content/posts/3818-reading-for-thursday-february-27-2.html",
+      "title": "Reading for Thursday, February 27"
+    },
+    {
+      "ID": 3803,
+      "path": "/2025/02/19/preparation-for-next-class-tuesday-february-25/",
+      "source": "content/posts/3803-preparation-for-next-class-tuesday-february-25.html",
+      "title": "Preparation for next class Tuesday, February 25"
+    },
+    {
+      "ID": 3796,
+      "path": "/2025/02/14/preparation-for-class-tuesday-february-18/",
+      "source": "content/posts/3796-preparation-for-class-tuesday-february-18.html",
+      "title": "Preparation for class Tuesday, February 18"
+    },
+    {
+      "ID": 3786,
+      "path": "/2025/02/12/preparation-for-class-thursday-february-6-2/",
+      "source": "content/posts/3786-preparation-for-class-thursday-february-6-2.html",
+      "title": "Preparation for class Thursday, February 13"
+    },
+    {
+      "ID": 3779,
+      "path": "/2025/02/08/preparation-for-class-tuesday-february-11/",
+      "source": "content/posts/3779-preparation-for-class-tuesday-february-11.html",
+      "title": "Preparation for class Tuesday, February 11"
+    },
+    {
+      "ID": 3769,
+      "path": "/2025/02/05/preparation-for-class-thursday-february-6/",
+      "source": "content/posts/3769-preparation-for-class-thursday-february-6.html",
+      "title": "Preparation for class Thursday, February 6"
+    },
+    {
+      "ID": 3752,
+      "path": "/2025/01/31/preparation-for-class-tuesday-february-4/",
+      "source": "content/posts/3752-preparation-for-class-tuesday-february-4.html",
+      "title": "Preparation for class Tuesday, February 4"
+    },
+    {
+      "ID": 3723,
+      "path": "/2025/01/30/bring-the-reading-to-class-today/",
+      "source": "content/posts/3723-bring-the-reading-to-class-today.html",
+      "title": "Bring the reading to class today."
+    },
+    {
+      "ID": 3718,
+      "path": "/2025/01/28/slides-from-today-preparation-for-thursday/",
+      "source": "content/posts/3718-slides-from-today-preparation-for-thursday.html",
+      "title": "Slides from today, preparation for Thursday"
+    },
+    {
+      "ID": 3715,
+      "path": "/2025/01/24/preparation-for-class-tuesday-january-28/",
+      "source": "content/posts/3715-preparation-for-class-tuesday-january-28.html",
+      "title": "Preparation for class Tuesday, January 28"
+    },
+    {
+      "ID": 3657,
+      "path": "/2025/01/22/welcome-to-computational-neuroscience-spring-2025/",
+      "source": "content/posts/3657-welcome-to-computational-neuroscience-spring-2025.html",
+      "title": "Welcome to Computational Neuroscience!"
+    }
+  ],
+  "retired_archives": [
+    "/2025/",
+    "/2025/01/",
+    "/2025/02/",
+    "/2025/03/",
+    "/2025/04/",
+    "/2025/05/",
+    "/2025/page/2/",
+    "/2025/page/3/",
+    "/author/wmgreg/page/2/",
+    "/author/wmgreg/page/3/",
+    "/category/announcement/page/2/",
+    "/category/announcement/page/3/",
+    "/posts/page/2/",
+    "/posts/page/3/"
+  ],
+  "reason": "Greg requested one current welcome announcement and removal of every historical post on December 5, 2026."
+}
