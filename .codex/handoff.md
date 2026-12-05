@@ -30,3 +30,5 @@ Public materials include 116 pages, 26 posts and original theme/media; private r
 - Corrected Nauta–Feirtag author spelling and linked the verified original article DOI 10.1038/scientificamerican0979-88 on the brain-organization page.
 - The private bibliography now has 73 improved entries, chapter-specific DOI/page details and explicit date-role labels. No protected documents were copied into this public checkout.
 - Local build and validation passed for all 165 routes and 142 source entries.
+
+- Greg confirmed authorship of seven course PDFs; public links now use their ConradiSmith-prefixed filenames. This confirmation is documented in the private companion.
