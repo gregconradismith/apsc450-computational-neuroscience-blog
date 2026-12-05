@@ -3743,11 +3743,11 @@
     "title": "Syllabus",
     "slug": "syllabus",
     "date": "2019-01-02T15:43:14+00:00",
-    "modified": "2025-01-22T19:39:36-05:00",
+    "modified": "2026-12-05T12:00:00-05:00",
     "type": "page",
     "page_template": "nosidebar-page.php",
     "parent": false,
-    "excerpt": "<p>Computational Neuroscience (APSC 450) Spring 2025 ISC 0280 &#8211; Tuesday &amp; Thursday &#8211; 2:00-3:20pmGreg Conradi Smith &#8211; Applied Science, Neuroscience &amp; CAMS Biomathematics What is Computational Neuroscience? Computational Neuroscience has two facets: Development of realistic computational models of neural phenomena, and Understanding how nervous systems compute and process information. Our focus is this second facet: [&hellip;]</p>\n",
+    "excerpt": "<p>Computational Neuroscience, APSC 450-01, Spring 2027. Tuesdays and Thursdays, 2:00–3:20 p.m. Eastern, ISC 0280.</p>",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -3831,6 +3831,54 @@
     },
     "author": "Greg@WM",
     "source": "content/pages/558-projects.html",
+    "protected": false
+  },
+  {
+    "ID": 2025001,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/syllabus-spring-2025/",
+    "title": "Syllabus — Spring 2025 (archive)",
+    "slug": "syllabus-spring-2025",
+    "date": "2019-01-02T15:43:14+00:00",
+    "modified": "2025-01-22T19:39:36-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Computational Neuroscience (APSC 450) Spring 2025 ISC 0280 &#8211; Tuesday &amp; Thursday &#8211; 2:00-3:20pmGreg Conradi Smith &#8211; Applied Science, Neuroscience &amp; CAMS Biomathematics What is Computational Neuroscience? Computational Neuroscience has two facets: Development of realistic computational models of neural phenomena, and Understanding how nervous systems compute and process information. Our focus is this second facet: [&hellip;]</p>\n",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2025001-syllabus-spring-2025.html",
+    "protected": false
+  },
+  {
+    "ID": 2027001,
+    "URL": "https://apsc450computationalneuroscience.wordpress.com/calendar-spring-2027/",
+    "title": "Calendar — Spring 2027",
+    "slug": "calendar-spring-2027",
+    "date": "2026-12-05T12:00:00-05:00",
+    "modified": "2026-12-05T12:00:00-05:00",
+    "type": "page",
+    "page_template": "nosidebar-page.php",
+    "parent": false,
+    "excerpt": "<p>Spring 2027 class topics, readings, university dates, and coursework deadlines.</p>",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/pages/2027001-calendar-spring-2027.html",
     "protected": false
   }
 ]

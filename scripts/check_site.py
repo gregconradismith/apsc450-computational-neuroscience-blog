@@ -76,9 +76,14 @@ for p in catalog:
 index=json.loads((OUT/'search-index.json').read_text())
 base='https://apsc450computationalneuroscience.wordpress.com/'
 connections=load_connections(ROOT,{urlsplit(p['URL']).path for p in catalog+protected},base)
-assert len(catalog)==142 and len(index)==142+len(connections) and len(protected)==3
+original_inventory=json.loads((ROOT/'content/original-public-inventory.json').read_text())
+assert len(original_inventory)==142
+assert all(any(p['ID']==old['ID'] and p['URL']==old['URL'] and p['type']==old['type'] for p in catalog) for old in original_inventory), 'Original public inventory must be retained'
+assert len({p['ID'] for p in catalog})==len(catalog)
+assert len(index)==len(catalog)+len(connections) and len(protected)==3
 assert {p['type'] for p in catalog}=={'page','post'}
-assert len([p for p in catalog if p['type']=='page'])==116
+assert sum(p['type']=='page' for p in original_inventory)==116
+assert sum(p['type']=='post' for p in catalog)==26
 expected_search={urlsplit(p['URL']).path.strip('/')+'/' for p in catalog}|{route.lstrip('/') for route in connections}
 expected_search.discard('/');expected_search.add('')
 if {p['path'] for p in index}!=expected_search:
@@ -121,7 +126,7 @@ for f in OUT.rglob('*.css'):
         if not target.exists():errors.append({'file':str(f.relative_to(OUT)),'reference':value,'error':'missing stylesheet asset'})
 assert not list(OUT.rglob('*.pdf')), 'Reading PDFs must not be in the public site'
 assert not list((ROOT/'media').rglob('*.pdf')), 'Reading PDFs must not be in public source'
-result={'html_files':len(docs),'public_pages':116,'posts':26,'connections_pages':len(connections),'protected_shells':3,'search_entries':len(index),'checked_html_references':links,'external_images':sorted(external_images),'historical_missing_fragments':missing_fragments,'errors':errors}
+result={'html_files':len(docs),'public_pages':sum(p['type']=='page' for p in catalog),'posts':sum(p['type']=='post' for p in catalog),'connections_pages':len(connections),'protected_shells':3,'search_entries':len(index),'checked_html_references':links,'external_images':sorted(external_images),'historical_missing_fragments':missing_fragments,'errors':errors}
 (ROOT/'reports/validation.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({**result,'historical_missing_fragments':len(missing_fragments)},indent=2))
 if not errors and __import__('os').environ.get('GITHUB_ACTIONS') == 'true':
