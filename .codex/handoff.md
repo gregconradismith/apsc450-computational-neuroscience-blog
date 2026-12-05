@@ -23,3 +23,10 @@ Public materials include 116 pages, 26 posts and original theme/media; private r
 - Updated 83 public links to the private companion’s author/year/title PDF filenames and all 253 legacy URL mappings. Added 60 verified DOI links in square brackets beside public PDF references. Protected files remain private.
 - The private READINGS.md/DOCUMENTS.md indexes now contain full citations, DOI links where verified and separate PDF links. The private catalog distinguishes 252 readable PDFs from one retained macOS bookmark.
 - Local build and complete route/content checks pass (165 routes); no reading PDFs exist in public source or output.
+
+## 2026-12-05 Missing citation metadata follow-up
+
+- Updated public reading destinations for 31 citation-driven PDF filename changes in the private companion. Verified all 83 direct reading links and all 253 legacy mappings against its catalog.
+- Corrected Nauta–Feirtag author spelling and linked the verified original article DOI 10.1038/scientificamerican0979-88 on the brain-organization page.
+- The private bibliography now has 73 improved entries, chapter-specific DOI/page details and explicit date-role labels. No protected documents were copied into this public checkout.
+- Local build and validation passed for all 165 routes and 142 source entries.
