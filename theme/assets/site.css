@@ -31,9 +31,12 @@
 }
 
 /* Darker green keeps reading links clear on white and quotation panels. */
-.entry-content a { color: #08735f; }
+.entry-content a,
+.connection-lesson-navigation a { color: #08735f; }
 .entry-content a:hover,
-.entry-content a:focus { color: #054f42; }
+.entry-content a:focus,
+.connection-lesson-navigation a:hover,
+.connection-lesson-navigation a:focus { color: #054f42; }
 
 /* Direct viewing links remain outside embedded-player sizing containers. */
 .video-fallback { display: block; margin: .5em 0 1.25em; }

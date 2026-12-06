@@ -26,7 +26,7 @@ The current [syllabus](https://gregconradismith.github.io/computational-neurosci
 
 ## Gallery
 
-[Gallery](https://gregconradismith.github.io/computational-neuroscience-blog/gallery/) collects 35 past student project entries on one page. Edit `content/pages/2027003-gallery.html`; project titles expand to show the original work. `content/gallery-policy.json` records 25 retired routes: 23 past-project/index routes and the two empty Projects landing pages retired on December 6, 2026. Their redirects lead into Gallery, and the policy preserves the consolidated work’s media and links. The blank Projects pages are excluded from site search. The immutable original inventory remains the baseline for every course page outside these explicit retirements.
+[Gallery](https://gregconradismith.github.io/computational-neuroscience-blog/gallery/) collects 35 past student project entries on one page. Edit `content/pages/2027003-gallery.html`; project titles expand to show the original work. `content/gallery-policy.json` records 29 retired routes: 23 past-project/index routes and six empty project/semester landing pages retired on December 6, 2026. Their redirects lead into Gallery, and the policy preserves the consolidated work’s media and links. The blank Projects pages are excluded from site search. The immutable original inventory remains the baseline for every course page outside these explicit retirements.
 
 ## Reviewed legacy links
 
@@ -37,3 +37,5 @@ The current [syllabus](https://gregconradismith.github.io/computational-neurosci
 Only the current Spring 2027 welcome announcement is published. Greg retired all historical posts on December 5, 2026; `content/post-policy.json` records the removed sources and archive routes. Sidebar and archive listings use the active catalog. The Spring 2027 calendar is tentative.
 
 Three empty draft pages (Scraps, To Be Placed, and Content) were retired with Greg’s approval on December 6, 2026. `content/page-policy.json` records their redirects to this course’s homepage; they are excluded from search and the site index. Empty lesson headings were removed while all populated sections and reading references were retained.
+
+Sixteen underscored lessons belong to Connections as Course explorations. Their existing URLs, titles, and full content remain intact; editable fragments are in `content/connections/lessons/`, registered by `content/connections/lessons.json`. They remain searchable once each and are grouped under Connections in the site index.

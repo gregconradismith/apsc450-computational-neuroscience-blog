@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from html.parser import HTMLParser
 import json,re,sys,hashlib,posixpath
-from connections import load_connections
+from connections import load_connections, load_connection_lessons
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'dist'
 errors=[];links=0;external_images=set();missing_fragments=[]
 private_targets=set(json.loads((ROOT/'content/private-materials.json').read_text()).values())
@@ -119,8 +119,8 @@ for entry in page_policy['retired']:
     assert ('a','href',expected) in docs[f].refs
     assert entry['path'].lstrip('/') not in {p['path'] for p in index}
 retired_gallery_ids={entry['ID'] for entry in gallery_policy['retired']}
-assert len(retired_gallery_ids)==25
-assert {entry['ID'] for entry in gallery_policy['retired'] if not entry['anchor']}=={558,1899}, 'Only the two approved blank Projects indexes redirect to the Gallery root'
+assert len(retired_gallery_ids)==29
+assert {entry['ID'] for entry in gallery_policy['retired'] if not entry['anchor']}=={558,1899,3877,3434,2394,2389}, 'Only the six approved blank project/semester indexes redirect to the Gallery root'
 assert all(any(old['ID']==entry['ID'] and old['type']=='page' and urlsplit(old['URL']).path==entry['path'] for old in original_inventory) for entry in gallery_policy['retired'])
 assert not retired_gallery_ids & {p['ID'] for p in catalog}, 'Publish past work only in Gallery'
 assert all(any(p['ID']==old['ID'] and p['URL']==old['URL'] and p['type']==old['type'] for p in catalog) for old in original_inventory if old['ID'] not in set(retired_by_id)|retired_post_ids|retired_gallery_ids|retired_page_ids), 'Every original course page outside the explicit retirement policies must be retained'
@@ -199,6 +199,7 @@ def local_target(page,value):
     target=OUT/unquote(path.lstrip('/')) if path.startswith('/') else page.parent/unquote(path)
     return (target/'index.html' if target.is_dir() else target).resolve()
 connections_index=(OUT/'connections/index.html').resolve()
+connection_lessons=load_connection_lessons(ROOT)
 for route,note in connections.items():
     f=(OUT/route.strip('/')/'index.html').resolve()
     if f not in docs:
@@ -215,6 +216,19 @@ for route,note in connections.items():
         errors.append({'page':route,'error':'Connections index must link to every note'})
     if not any(local_target(f,value)==connections_index for tag,key,value in docs[f].refs if tag=='a' and key=='href'):
         errors.append({'page':route,'error':'missing link back to Connections'})
+# Existing explorations retain their content and URLs and are listed only in the
+# Connections section of the site index, without duplicate search records.
+site_index=(OUT/'site-index/index.html').resolve()
+course_group=re.search(r'<h2>Course pages</h2><ul>(.*?)</ul>',site_index.read_text(),re.S).group(1)
+connection_group=re.search(r'<h2>Connections</h2><ul>(.*?)</ul>',site_index.read_text(),re.S).group(1)
+for lesson in connection_lessons:
+    f=(OUT/urlsplit(lesson['URL']).path.strip('/')/'index.html').resolve()
+    assert any(local_target(connections_index,value)==f for tag,key,value in docs[connections_index].refs if tag=='a' and key=='href')
+    assert any(local_target(f,value)==connections_index for tag,key,value in docs[f].refs if tag=='a' and key=='href')
+    assert len([p for p in index if p['path']==urlsplit(lesson['URL']).path.lstrip('/')])==1
+    relative_path=urlsplit(lesson['URL']).path.strip('/')+'/'
+    assert 'href="../'+relative_path+'"' in connection_group
+    assert 'href="../'+relative_path+'"' not in course_group
 for p in protected:
     f=OUT/unquote(urlsplit(p['URL']).path).strip('/')/'index.html'
     text=f.read_text()
@@ -230,7 +244,7 @@ for f in OUT.rglob('*.css'):
         if not target.exists():errors.append({'file':str(f.relative_to(OUT)),'reference':value,'error':'missing stylesheet asset'})
 assert not list(OUT.rglob('*.pdf')), 'Reading PDFs must not be in the public site'
 assert not list((ROOT/'media').rglob('*.pdf')), 'Reading PDFs must not be in public source'
-result={'html_files':len(docs),'public_pages':sum(p['type']=='page' for p in catalog),'posts':sum(p['type']=='post' for p in catalog),'connections_pages':len(connections),'protected_shells':len(protected),'retired_calendar_redirects':len(retired_calendar_outputs),'gallery_redirects':len(retired_gallery_outputs),'page_redirects':len(retired_page_outputs),'search_entries':len(index),'checked_html_references':links,'external_images':sorted(external_images),'historical_missing_fragments':missing_fragments,'errors':errors}
+result={'html_files':len(docs),'public_pages':sum(p['type']=='page' for p in catalog),'posts':sum(p['type']=='post' for p in catalog),'connections_pages':len(connections),'connection_lessons':len(connection_lessons),'protected_shells':len(protected),'retired_calendar_redirects':len(retired_calendar_outputs),'gallery_redirects':len(retired_gallery_outputs),'page_redirects':len(retired_page_outputs),'search_entries':len(index),'checked_html_references':links,'external_images':sorted(external_images),'historical_missing_fragments':missing_fragments,'errors':errors}
 (ROOT/'reports/validation.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({**result,'historical_missing_fragments':len(missing_fragments)},indent=2))
 if not errors and __import__('os').environ.get('GITHUB_ACTIONS') == 'true':

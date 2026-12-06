@@ -1,7 +1,7 @@
 {
   "current": "/gallery/",
   "ID": 2027003,
-  "reason": "Greg requested all past student work on one page called Gallery on December 5, 2026. Duplicate indexes and obsolete peer-review instructions are replaced by section links. On December 6, 2026, Greg approved redirecting the two empty Projects landing pages to Gallery and excluding them from search.",
+  "reason": "Greg requested all past student work on one page called Gallery on December 5, 2026. Duplicate indexes and obsolete peer-review instructions are replaced by section links. On December 6, 2026, Greg approved redirecting the two empty Projects landing pages to Gallery and excluding them from search. Greg approved retirement of the four empty Spring 2018, 2020, 2023, and 2025 index pages on December 6, 2026. Their old addresses lead to the existing CN Gallery; no student work or project descriptions are removed.",
   "retired": [
     {
       "ID": 3096,
@@ -176,6 +176,34 @@
       "title": "Projects",
       "source": "content/pages/558-projects.html",
       "path": "/projects/",
+      "anchor": ""
+    },
+    {
+      "ID": 3877,
+      "title": "Spring 2025",
+      "source": "content/pages/3877-spring-2025.html",
+      "path": "/spring-2025/",
+      "anchor": ""
+    },
+    {
+      "ID": 3434,
+      "title": "Spring 2023",
+      "source": "content/pages/3434-spring-2023.html",
+      "path": "/spring-2023/",
+      "anchor": ""
+    },
+    {
+      "ID": 2394,
+      "title": "Spring 2020",
+      "source": "content/pages/2394-spring-2020-projects.html",
+      "path": "/spring-2020-projects/",
+      "anchor": ""
+    },
+    {
+      "ID": 2389,
+      "title": "Spring 2018",
+      "source": "content/pages/2389-spring-2018-projects.html",
+      "path": "/spring-2018-projects/",
       "anchor": ""
     }
   ],

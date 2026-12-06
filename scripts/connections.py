@@ -1,7 +1,7 @@
 """Prepare Connections pages for the site's existing template renderer."""
 
 from datetime import date
-from html import escape
+from html import escape, unescape
 import json
 from pathlib import Path
 import re
@@ -24,6 +24,26 @@ def _date(value):
 def _display_date(value):
     day = _date(value)
     return f"{day:%B} {day.day}, {day.year}"
+
+
+def load_connection_lessons(root):
+    """Resolve curated existing lessons without treating them as dated reading notes."""
+    root = Path(root)
+    collection = json.loads((root / "content/connections/lessons.json").read_text())
+    catalog = {page["ID"]: page for page in json.loads((root / "content/catalog.json").read_text())}
+    directory = (root / "content/connections/lessons").resolve()
+    lessons, seen = [], set()
+    for member in collection["lessons"]:
+        page = catalog[member["ID"]]
+        source = (root / page["source"]).resolve()
+        if (member["ID"] in seen or page["type"] != "page"
+                or page["source"] != member["source"] or page["title"] != member["title"]
+                or urlsplit(page["URL"]).path != member["path"]
+                or source.parent != directory or not source.is_file()):
+            raise ValueError(f"Invalid Connections lesson: {member!r}")
+        seen.add(member["ID"])
+        lessons.append(page)
+    return sorted(lessons, key=lambda page: unescape(page["title"]).lstrip("_ ").casefold())
 
 
 def load_connections(root, existing_routes, base):
@@ -68,12 +88,11 @@ def load_connections(root, existing_routes, base):
 
     notes.sort(key=lambda note: (note[0]["date"], note[0]["slug"]), reverse=True)
     introduction = (
-        "Recent readings connected to neural computation, brain dynamics, "
-        "and the interpretation of computational models. Each note links to "
-        "its source, explains where it fits in the course, and offers a "
-        "question for discussion."
+        "Readings and course explorations connected to neural computation, "
+        "brain dynamics, and the interpretation of computational models. "
+        "Recent reading notes link to their sources and offer questions for discussion."
     )
-    index_body = [f"<p>{introduction}</p>"]
+    index_body = [f'<p>{introduction}</p><section id="recent-readings"><h2>Recent readings</h2>']
     pages = {}
     for entry, route, fragment in notes:
         text = {key: escape(value) for key, value in entry.items() if isinstance(value, str)}
@@ -85,7 +104,7 @@ def load_connections(root, existing_routes, base):
         )
         index_body.append(
             '<section class="connection-summary">'
-            f'<h2><a href="{base}{route.lstrip("/")}">{text["title"]}</a></h2>'
+            f'<h3><a href="{base}{route.lstrip("/")}">{text["title"]}</a></h3>'
             f'<p>{citation}</p><p>{text["summary"]}</p></section>'
         )
         body = (
@@ -98,4 +117,13 @@ def load_connections(root, existing_routes, base):
         pages[route] = {"title": entry["title"], "body": body, "entry": entry}
     if not notes:
         index_body.append("<p>New connections will be collected here as they are added.</p>")
+    index_body.append("</section>")
+    lessons = load_connection_lessons(root)
+    if lessons:
+        index_body.append('<section id="course-explorations"><h2>Course explorations</h2><ul>')
+        for page in lessons:
+            path = urlsplit(page["URL"]).path.lstrip("/")
+            title = escape(unescape(page["title"]))
+            index_body.append(f'<li><a href="{base}{path}">{title}</a></li>')
+        index_body.append("</ul></section>")
     return {INDEX_ROUTE: {"title": "Connections", "body": "\n".join(index_body)}, **pages}

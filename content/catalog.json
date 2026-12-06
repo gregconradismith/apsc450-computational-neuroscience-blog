@@ -24,30 +24,6 @@
     "protected": false
   },
   {
-    "ID": 3877,
-    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2025/",
-    "title": "Spring 2025",
-    "slug": "spring-2025",
-    "date": "2025-03-20T16:43:58-04:00",
-    "modified": "2025-03-20T16:43:58-04:00",
-    "type": "page",
-    "page_template": "",
-    "parent": false,
-    "excerpt": "",
-    "categories": {},
-    "tags": {},
-    "discussion": {
-      "comments_open": false,
-      "comment_status": "closed",
-      "pings_open": false,
-      "ping_status": "closed",
-      "comment_count": 0
-    },
-    "author": "Greg@WM",
-    "source": "content/pages/3877-spring-2025.html",
-    "protected": false
-  },
-  {
     "ID": 3874,
     "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2025-final-project-statement/",
     "title": "Spring 2025 Final Project Statement",
@@ -189,30 +165,6 @@
     },
     "author": "Greg@WM",
     "source": "content/pages/3484-hippocampal-place-cells-2.html",
-    "protected": false
-  },
-  {
-    "ID": 3434,
-    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2023/",
-    "title": "Spring 2023",
-    "slug": "spring-2023",
-    "date": "2023-03-18T17:05:56-04:00",
-    "modified": "2023-03-18T17:05:56-04:00",
-    "type": "page",
-    "page_template": "",
-    "parent": false,
-    "excerpt": "",
-    "categories": {},
-    "tags": {},
-    "discussion": {
-      "comments_open": false,
-      "comment_status": "closed",
-      "pings_open": false,
-      "ping_status": "closed",
-      "comment_count": 0
-    },
-    "author": "Greg@WM",
-    "source": "content/pages/3434-spring-2023.html",
     "protected": false
   },
   {
@@ -477,54 +429,6 @@
     },
     "author": "Greg@WM",
     "source": "content/pages/2482-virtual-classroom.html",
-    "protected": false
-  },
-  {
-    "ID": 2394,
-    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2020-projects/",
-    "title": "Spring 2020",
-    "slug": "spring-2020-projects",
-    "date": "2020-03-03T13:46:38+00:00",
-    "modified": "2020-03-03T14:23:39+00:00",
-    "type": "page",
-    "page_template": "",
-    "parent": false,
-    "excerpt": "",
-    "categories": {},
-    "tags": {},
-    "discussion": {
-      "comments_open": false,
-      "comment_status": "closed",
-      "pings_open": false,
-      "ping_status": "closed",
-      "comment_count": 0
-    },
-    "author": "Greg@WM",
-    "source": "content/pages/2394-spring-2020-projects.html",
-    "protected": false
-  },
-  {
-    "ID": 2389,
-    "URL": "https://apsc450computationalneuroscience.wordpress.com/spring-2018-projects/",
-    "title": "Spring 2018",
-    "slug": "spring-2018-projects",
-    "date": "2020-03-03T13:44:35+00:00",
-    "modified": "2020-03-03T14:23:54+00:00",
-    "type": "page",
-    "page_template": "",
-    "parent": false,
-    "excerpt": "",
-    "categories": {},
-    "tags": {},
-    "discussion": {
-      "comments_open": false,
-      "comment_status": "closed",
-      "pings_open": false,
-      "ping_status": "closed",
-      "comment_count": 0
-    },
-    "author": "Greg@WM",
-    "source": "content/pages/2389-spring-2018-projects.html",
     "protected": false
   },
   {
@@ -1100,7 +1004,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1550-_-neural-fields.html",
+    "source": "content/connections/lessons/1550-_-neural-fields.html",
     "protected": false
   },
   {
@@ -1172,7 +1076,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1428-_-semiotics.html",
+    "source": "content/connections/lessons/1428-_-semiotics.html",
     "protected": false
   },
   {
@@ -1196,7 +1100,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1424-_-dendritic-computation.html",
+    "source": "content/connections/lessons/1424-_-dendritic-computation.html",
     "protected": false
   },
   {
@@ -1220,7 +1124,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1410-_-consciousness.html",
+    "source": "content/connections/lessons/1410-_-consciousness.html",
     "protected": false
   },
   {
@@ -1244,7 +1148,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1404-_-deep-learning.html",
+    "source": "content/connections/lessons/1404-_-deep-learning.html",
     "protected": false
   },
   {
@@ -1268,7 +1172,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1393-_-poetry-of-science.html",
+    "source": "content/connections/lessons/1393-_-poetry-of-science.html",
     "protected": false
   },
   {
@@ -1340,7 +1244,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1372-_-bursting-in-sensory-systems.html",
+    "source": "content/connections/lessons/1372-_-bursting-in-sensory-systems.html",
     "protected": false
   },
   {
@@ -1364,7 +1268,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1355-_-cortical-microcircuits.html",
+    "source": "content/connections/lessons/1355-_-cortical-microcircuits.html",
     "protected": false
   },
   {
@@ -1436,7 +1340,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1284-_-conclusion-the-challenge-of-understanding-the-brain.html",
+    "source": "content/connections/lessons/1284-_-conclusion-the-challenge-of-understanding-the-brain.html",
     "protected": false
   },
   {
@@ -1460,7 +1364,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1282-_-computational-psychiatry.html",
+    "source": "content/connections/lessons/1282-_-computational-psychiatry.html",
     "protected": false
   },
   {
@@ -1484,7 +1388,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1276-_-reinforcement-learning.html",
+    "source": "content/connections/lessons/1276-_-reinforcement-learning.html",
     "protected": false
   },
   {
@@ -1556,7 +1460,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1247-_-spikes-vs-rates.html",
+    "source": "content/connections/lessons/1247-_-spikes-vs-rates.html",
     "protected": false
   },
   {
@@ -1580,7 +1484,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1232-_-sparse-representation.html",
+    "source": "content/connections/lessons/1232-_-sparse-representation.html",
     "protected": false
   },
   {
@@ -1628,7 +1532,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1193-_-working-memory.html",
+    "source": "content/connections/lessons/1193-_-working-memory.html",
     "protected": false
   },
   {
@@ -1652,7 +1556,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1178-_-short-unsolved-mystery-of-vision.html",
+    "source": "content/connections/lessons/1178-_-short-unsolved-mystery-of-vision.html",
     "protected": false
   },
   {
@@ -1772,7 +1676,7 @@
       "comment_count": 0
     },
     "author": "Greg@WM",
-    "source": "content/pages/1114-_-template.html",
+    "source": "content/connections/lessons/1114-_-template.html",
     "protected": false
   },
   {

@@ -1,0 +1,134 @@
+{
+  "title": "Course explorations",
+  "reason": "Greg requested these 16 underscored lessons in Connections on December 6, 2026. Existing titles and URLs stay unchanged; Random Scraps is excluded.",
+  "lessons": [
+    {
+      "ID": 1550,
+      "title": "_ Neural fields",
+      "path": "/_-neural-fields/",
+      "original_source": "content/pages/1550-_-neural-fields.html",
+      "source": "content/connections/lessons/1550-_-neural-fields.html",
+      "sha256": "f61632ceebe8263f16c6d353822ba27c5e64fd11495173051ee0a5ba46d6125f"
+    },
+    {
+      "ID": 1428,
+      "title": "_  Semiotics",
+      "path": "/_-semiotics/",
+      "original_source": "content/pages/1428-_-semiotics.html",
+      "source": "content/connections/lessons/1428-_-semiotics.html",
+      "sha256": "374e15c8809e7f3fbae7e8950b1edac267c44a2f41c4e8e6027f7d311bd86d0b"
+    },
+    {
+      "ID": 1424,
+      "title": "_  Dendritic computation",
+      "path": "/_-dendritic-computation/",
+      "original_source": "content/pages/1424-_-dendritic-computation.html",
+      "source": "content/connections/lessons/1424-_-dendritic-computation.html",
+      "sha256": "4a059bcb596c3e6498717817d33ffb25fbc072b68cc7b2194499a23c8e6610e9"
+    },
+    {
+      "ID": 1410,
+      "title": "_  Consciousness",
+      "path": "/_-consciousness/",
+      "original_source": "content/pages/1410-_-consciousness.html",
+      "source": "content/connections/lessons/1410-_-consciousness.html",
+      "sha256": "4c1ee4dc2d5af40b63ca51d01c5e81c835d98f55e9707a044446737a2aa75583"
+    },
+    {
+      "ID": 1404,
+      "title": "_  Deep learning",
+      "path": "/_-deep-learning/",
+      "original_source": "content/pages/1404-_-deep-learning.html",
+      "source": "content/connections/lessons/1404-_-deep-learning.html",
+      "sha256": "01dbee4685c22e04a436fa169e64e09d1b3a068df68624ec77e7297cdf2e6ad5"
+    },
+    {
+      "ID": 1393,
+      "title": "_  Poetry of science",
+      "path": "/_-poetry-of-science/",
+      "original_source": "content/pages/1393-_-poetry-of-science.html",
+      "source": "content/connections/lessons/1393-_-poetry-of-science.html",
+      "sha256": "0d81a1d32da5ec912def1aa29e5da8be6ab31458867075de026731995c87a5cc"
+    },
+    {
+      "ID": 1372,
+      "title": "_  Bursting in sensory systems",
+      "path": "/_-bursting-in-sensory-systems/",
+      "original_source": "content/pages/1372-_-bursting-in-sensory-systems.html",
+      "source": "content/connections/lessons/1372-_-bursting-in-sensory-systems.html",
+      "sha256": "cf6e8736646db602a20cf14087074806303b40aca1c0a70f5b612c97811f2a66"
+    },
+    {
+      "ID": 1355,
+      "title": "_  Cortical microcircuits",
+      "path": "/_-cortical-microcircuits/",
+      "original_source": "content/pages/1355-_-cortical-microcircuits.html",
+      "source": "content/connections/lessons/1355-_-cortical-microcircuits.html",
+      "sha256": "cde19a775c39c331a73aebb760f85506f9d2c66a68d532f2b382303f50c36169"
+    },
+    {
+      "ID": 1284,
+      "title": "_ Conclusion : the challenge of understanding the brain",
+      "path": "/_-conclusion-the-challenge-of-understanding-the-brain/",
+      "original_source": "content/pages/1284-_-conclusion-the-challenge-of-understanding-the-brain.html",
+      "source": "content/connections/lessons/1284-_-conclusion-the-challenge-of-understanding-the-brain.html",
+      "sha256": "c8260c12f2865914975908beabee51791f582a91ed082bb2c53a113426cf87f6"
+    },
+    {
+      "ID": 1282,
+      "title": "_ Computational psychiatry",
+      "path": "/_-computational-psychiatry/",
+      "original_source": "content/pages/1282-_-computational-psychiatry.html",
+      "source": "content/connections/lessons/1282-_-computational-psychiatry.html",
+      "sha256": "3da3b58fe5883eade57d08614280c4958444f91266b6228eb9ddfd8637e9a4c3"
+    },
+    {
+      "ID": 1276,
+      "title": "_ Reinforcement learning",
+      "path": "/_-reinforcement-learning/",
+      "original_source": "content/pages/1276-_-reinforcement-learning.html",
+      "source": "content/connections/lessons/1276-_-reinforcement-learning.html",
+      "sha256": "43416fd90f81ebccc0780fc10ce7e09208178aab0472ca717605fd3f74a25757"
+    },
+    {
+      "ID": 1247,
+      "title": "_ Spikes vs. Rates",
+      "path": "/_-spikes-vs-rates/",
+      "original_source": "content/pages/1247-_-spikes-vs-rates.html",
+      "source": "content/connections/lessons/1247-_-spikes-vs-rates.html",
+      "sha256": "01f5ae589bb5efbad01fd8982bb418771a6ede739b8a289344016a0eb1c6a421"
+    },
+    {
+      "ID": 1232,
+      "title": "_ Sparse Representation",
+      "path": "/_-sparse-representation/",
+      "original_source": "content/pages/1232-_-sparse-representation.html",
+      "source": "content/connections/lessons/1232-_-sparse-representation.html",
+      "sha256": "c2920915ceee6265afd2b5ca050a210fa5eb535e68570e3851b62d2220a4f694"
+    },
+    {
+      "ID": 1193,
+      "title": "_ Working memory",
+      "path": "/_-working-memory/",
+      "original_source": "content/pages/1193-_-working-memory.html",
+      "source": "content/connections/lessons/1193-_-working-memory.html",
+      "sha256": "34b30aef85fe3b089d3cfa9ec4152ff964ac4628e8a0180deffd801e721ede40"
+    },
+    {
+      "ID": 1178,
+      "title": "_ Unsolved mystery of vision",
+      "path": "/_-short-unsolved-mystery-of-vision/",
+      "original_source": "content/pages/1178-_-short-unsolved-mystery-of-vision.html",
+      "source": "content/connections/lessons/1178-_-short-unsolved-mystery-of-vision.html",
+      "sha256": "60b4aa5310dabd3981f49ff552513a7496d059fe0d27afe30521763bde022645"
+    },
+    {
+      "ID": 1114,
+      "title": "_ Braitenberg&#8217;s vehicles",
+      "path": "/_-template/",
+      "original_source": "content/pages/1114-_-template.html",
+      "source": "content/connections/lessons/1114-_-template.html",
+      "sha256": "67d88fb191e670e135f649e3932b82d27193e0037460de322a1ea82aed5ea57b"
+    }
+  ]
+}
