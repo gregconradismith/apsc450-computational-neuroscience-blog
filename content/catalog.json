@@ -369,7 +369,7 @@
     "type": "page",
     "page_template": "nosidebar-page.php",
     "parent": false,
-    "excerpt": "<p>[under construction] Preparation Read&nbsp;and annotate Heyes, C. (2012). New thinking: the evolution of human cognition.Phil. Trans. R. Soc. B 367, 2091-2096. &nbsp;&nbsp;[PDF]&nbsp;&nbsp; Further reading Heyes, C. (2012). New thinking: the evolution of human cognition. Phil. Trans. R. Soc. B 367, 2091-2096.   [PDF] Confer, Jaime C., [&hellip;]</p>\n",
+    "excerpt": "<p>Preparation Read&nbsp;and annotate Heyes, C. (2012). New thinking: the evolution of human cognition.Phil. Trans. R. Soc. B 367, 2091-2096. &nbsp;&nbsp;[PDF]&nbsp;&nbsp; Further reading Heyes, C. (2012). New thinking: the evolution of human cognition. Phil. Trans. R. Soc. B 367, 2091-2096.   [PDF] Confer, Jaime C., [&hellip;]</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -753,7 +753,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "",
+    "excerpt": "<p>Select a topic to explore this section.</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1905,7 +1905,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "",
+    "excerpt": "<p>Select a topic to explore this section.</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -2001,7 +2001,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>&nbsp; &nbsp;</p>\n",
+    "excerpt": "<p>Select a topic to explore this section.</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
