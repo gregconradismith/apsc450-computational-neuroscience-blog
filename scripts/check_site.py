@@ -2,7 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from html.parser import HTMLParser
-import json,re,sys,hashlib
+import json,re,sys,hashlib,posixpath
 from connections import load_connections
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'dist'
 errors=[];links=0;external_images=set();missing_fragments=[]
@@ -10,6 +10,8 @@ private_targets=set(json.loads((ROOT/'content/private-materials.json').read_text
 legacy_aliases=json.loads((ROOT/'content/legacy-link-aliases.json').read_text())
 calendar_policy=json.loads((ROOT/'content/calendar-policy.json').read_text())
 post_policy=json.loads((ROOT/'content/post-policy.json').read_text())
+gallery_policy=json.loads((ROOT/'content/gallery-policy.json').read_text())
+retired_gallery_outputs={(OUT/entry['path'].strip('/')/'index.html').resolve() for entry in gallery_policy['retired']}
 retired_calendar_outputs={(OUT/entry['path'].strip('/')/'index.html').resolve() for entry in calendar_policy['retired']}
 private_file_prefix='https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/'
 class Document(HTMLParser):
@@ -54,7 +56,7 @@ docs={}
 for f in OUT.rglob('*.html'):
     d=Document(f);d.feed(f.read_text());docs[f.resolve()]=d
 for f,d in docs.items():
-    if f not in retired_calendar_outputs and (len(d.connections_menu)!=1 or not d.connections_menu[0][1]):
+    if f not in retired_calendar_outputs|retired_gallery_outputs and (len(d.connections_menu)!=1 or not d.connections_menu[0][1]):
         errors.append({'page':str(f.relative_to(OUT)),'error':'Connections must appear once under Resources'})
     for tag,key,value in d.refs:
         u=urlsplit(value)
@@ -91,13 +93,48 @@ base='https://apsc450computationalneuroscience.wordpress.com/'
 connections=load_connections(ROOT,{urlsplit(p['URL']).path for p in catalog+protected},base)
 original_inventory=json.loads((ROOT/'content/original-public-inventory.json').read_text())
 assert len(original_inventory)==142
-# Greg explicitly retired the four older calendars; every other original remains.
+# Explicit calendar, post, and Gallery retirements leave every other original page intact.
 retired_by_id={entry['ID']:entry for entry in calendar_policy['retired']}
 assert len(retired_by_id)==4
 assert all(any(old['ID']==key and old['type']=='page' and urlsplit(old['URL']).path==entry['path'] for old in original_inventory) for key,entry in retired_by_id.items())
 retired_post_ids={entry['ID'] for entry in post_policy['retired_posts']}
 assert retired_post_ids=={old['ID'] for old in original_inventory if old['type']=='post'}
-assert all(any(p['ID']==old['ID'] and p['URL']==old['URL'] and p['type']==old['type'] for p in catalog) for old in original_inventory if old['ID'] not in set(retired_by_id)|retired_post_ids), 'Every original course page except an explicitly retired calendar must be retained'
+retired_gallery_ids={entry['ID'] for entry in gallery_policy['retired']}
+assert len(retired_gallery_ids)==23
+assert all(any(old['ID']==entry['ID'] and old['type']=='page' and urlsplit(old['URL']).path==entry['path'] for old in original_inventory) for entry in gallery_policy['retired'])
+assert not retired_gallery_ids & {p['ID'] for p in catalog}, 'Publish past work only in Gallery'
+assert all(any(p['ID']==old['ID'] and p['URL']==old['URL'] and p['type']==old['type'] for p in catalog) for old in original_inventory if old['ID'] not in set(retired_by_id)|retired_post_ids|retired_gallery_ids), 'Every original course page outside the explicit retirement policies must be retained'
+gallery_page=next(p for p in catalog if p['ID']==gallery_policy['ID'])
+assert gallery_page['title']=='Gallery' and urlsplit(gallery_page['URL']).path==gallery_policy['current']
+gallery_output=(OUT/gallery_policy['current'].strip('/')/'index.html').resolve()
+gallery_doc=docs[gallery_output]
+gallery_source=(ROOT/gallery_page['source']).read_text()
+projects=gallery_policy['projects']
+assert len(projects)==35 and len({p['anchor'] for p in projects})==35
+assert set(re.findall(r'<details class="gallery-project" id="([^"]+)"',gallery_source))=={p['anchor'] for p in projects}, 'Preserve every project entry exactly once'
+assert 'This page is under construction' not in gallery_source
+assert '<object' not in gallery_source, 'Keep existing private document links without a public PDF viewer'
+source_refs=Document(ROOT/gallery_page['source']);source_refs.feed(gallery_source)
+assert set(gallery_policy['preserved_references']) <= {value for tag,key,value in source_refs.refs}, 'Gallery must retain the original work and media links'
+gallery_ids=re.findall(r'\bid="([^"]+)"',gallery_output.read_text())
+assert len(gallery_ids)==len(set(gallery_ids)), 'Gallery IDs must be unique'
+for entry in gallery_policy['retired']:
+    f=(OUT/entry['path'].strip('/')/'index.html').resolve()
+    expected=posixpath.relpath(gallery_policy['current'].strip('/'),entry['path'].strip('/'))+'/#'+entry['anchor']
+    assert docs[f].noindex and docs[f].refresh=='0; url='+expected, f'Incorrect Gallery redirect: {f}'
+    assert ('a','href',expected) in docs[f].refs and entry['anchor'] in gallery_doc.ids
+    assert entry['path'].lstrip('/') not in {p['path'] for p in index}
+    assert not (ROOT/entry['source']).exists(), 'Edit past student work only in the consolidated Gallery source'
+for f,d in docs.items():
+    if f in retired_calendar_outputs|retired_gallery_outputs:continue
+    assert f.read_text().count('id="menu-item-gallery"')==1, 'Gallery must appear once in the main navigation'
+    for tag,key,value in d.refs:
+        u=urlsplit(value)
+        if u.scheme or u.netloc or not u.path:continue
+        target=(OUT/u.path.lstrip('/') if u.path.startswith('/') else f.parent/u.path).resolve()
+        if target.is_dir():target=target/'index.html'
+        assert target not in retired_gallery_outputs, 'Active links must go directly to Gallery'
+
 assert {urlsplit(p['URL']).path for p in catalog if 'calendar' in p['title'].lower()}=={calendar_policy['current']}, 'Publish only the latest calendar'
 assert not any(entry['path'].lstrip('/') in {p['path'] for p in index} for entry in calendar_policy['retired']), 'Retired calendars must not appear in search'
 for f in retired_calendar_outputs:
@@ -160,7 +197,7 @@ for f in OUT.rglob('*.css'):
         if not target.exists():errors.append({'file':str(f.relative_to(OUT)),'reference':value,'error':'missing stylesheet asset'})
 assert not list(OUT.rglob('*.pdf')), 'Reading PDFs must not be in the public site'
 assert not list((ROOT/'media').rglob('*.pdf')), 'Reading PDFs must not be in public source'
-result={'html_files':len(docs),'public_pages':sum(p['type']=='page' for p in catalog),'posts':sum(p['type']=='post' for p in catalog),'connections_pages':len(connections),'protected_shells':len(protected),'retired_calendar_redirects':len(retired_calendar_outputs),'search_entries':len(index),'checked_html_references':links,'external_images':sorted(external_images),'historical_missing_fragments':missing_fragments,'errors':errors}
+result={'html_files':len(docs),'public_pages':sum(p['type']=='page' for p in catalog),'posts':sum(p['type']=='post' for p in catalog),'connections_pages':len(connections),'protected_shells':len(protected),'retired_calendar_redirects':len(retired_calendar_outputs),'gallery_redirects':len(retired_gallery_outputs),'search_entries':len(index),'checked_html_references':links,'external_images':sorted(external_images),'historical_missing_fragments':missing_fragments,'errors':errors}
 (ROOT/'reports/validation.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({**result,'historical_missing_fragments':len(missing_fragments)},indent=2))
 if not errors and __import__('os').environ.get('GITHUB_ACTIONS') == 'true':

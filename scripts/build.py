@@ -21,6 +21,8 @@ for name in ('roster','spring-2020-roster'):
 catalog=json.loads((ROOT/'content/catalog.json').read_text())
 calendar_policy=json.loads((ROOT/'content/calendar-policy.json').read_text())
 post_policy=json.loads((ROOT/'content/post-policy.json').read_text())
+gallery_policy=json.loads((ROOT/'content/gallery-policy.json').read_text())
+gallery_targets={entry['path']:gallery_policy['current']+'#'+entry['anchor'] for entry in gallery_policy['retired']}
 retired_calendar_paths={entry['path'] for entry in calendar_policy['retired']}
 protected=json.loads((ROOT/'content/protected.json').read_text())
 legacy_aliases=json.loads((ROOT/'content/legacy-link-aliases.json').read_text())
@@ -36,6 +38,7 @@ by_path={norm(path_for(p['URL'])):p for p in catalog+protected}
 by_id={str(p['ID']):norm(path_for(p['URL'])) for p in catalog+protected}
 by_id.update({str(entry['ID']):calendar_policy['current'] for entry in calendar_policy['retired']})
 by_id.update({str(entry['ID']):post_policy['announcement_index'] for entry in post_policy['retired_posts']})
+by_id.update({str(entry['ID']):entry['path'] for entry in gallery_policy['retired']})
 protected_paths={norm(path_for(p['URL'])) for p in protected}
 posts=sorted([p for p in catalog if p['type']=='post'],key=lambda p:p['date'],reverse=True)
 archives={'/posts/':('Announcements',posts),'/author/wmgreg/':('Author: Greg@WM',posts)}
@@ -53,7 +56,7 @@ for route,(title,items) in archives.items():
         current=route if i==0 else route+f'page/{i//10+1}/'
         archive_pages[current]=(title,items[i:i+10],route,i//10+1,(len(items)+9)//10)
 connections=load_connections(ROOT,set(by_path)|set(archive_pages),BASE)
-routes=set(by_path)|set(archive_pages)|set(connections)|retired_calendar_paths|{'/search/','/site-index/','/404.html'}
+routes=set(by_path)|set(archive_pages)|set(connections)|retired_calendar_paths|set(gallery_targets)|{'/search/','/site-index/','/404.html'}
 # WordPress short URLs and old ?page_id / ?p links resolve to copied pages.
 shorts={}
 for f in (ROOT/'source').glob('public-posts-*.json'):
@@ -71,7 +74,12 @@ def relative(target,current):
 def rewrite_url(value,current,tag='',attribute=''):
     value=html.unescape(value)
     if not value or value.startswith(('#','data:','mailto:','tel:','javascript:')):return value
-    if value in shorts:return relative(legacy_aliases.get(shorts[value],shorts[value]),current)
+    if value in shorts:
+        target=legacy_aliases.get(shorts[value],shorts[value])
+        if target in gallery_targets:
+            destination=urlsplit(gallery_targets[target])
+            return relative(destination.path,current)+'#'+destination.fragment
+        return relative(target,current)
     if value.startswith(('assets/','favicon.png')):return relative('/'+value,current)
     absolute=urljoin(BASE,value)
     parsed=urlsplit(absolute)
@@ -98,6 +106,9 @@ def rewrite_url(value,current,tag='',attribute=''):
         else:path=norm(unquote(parsed.path))
         # Resolve reviewed historical slugs without changing the archived source inventory.
         path=legacy_aliases.get(path,path)
+        if path in gallery_targets:
+            destination=urlsplit(gallery_targets[path])
+            return relative(destination.path,current)+'#'+destination.fragment
         if path and urlsplit(path).scheme:
             return path+('#'+parsed.fragment if parsed.fragment else '')
         if path == '/readings/':return PRIVATE_READINGS
@@ -229,6 +240,15 @@ for route in retired_calendar_paths:
     output=OUT/route.strip('/')/'index.html'
     output.parent.mkdir(parents=True,exist_ok=True);output.write_text(redirect)
 
+# Preserve old student-project bookmarks while publishing the work only in Gallery.
+for route,destination in gallery_targets.items():
+    parsed=urlsplit(destination)
+    target=relative(parsed.path,route)+'#'+parsed.fragment
+    canonical='https://gregconradismith.github.io/computational-neuroscience-blog'+destination
+    redirect='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url='+target+'"><link rel="canonical" href="'+canonical+'"><title>Gallery</title></head><body><p>Past student work is collected in the <a href="'+target+'">Gallery</a>.</p></body></html>'
+    output=OUT/route.strip('/')/'index.html'
+    output.parent.mkdir(parents=True,exist_ok=True);output.write_text(redirect)
+
 class Text(HTMLParser):
     def __init__(self):super().__init__();self.text=[]
     def handle_data(self,data):self.text.append(data)
@@ -239,5 +259,5 @@ for route,note in connections.items():
     t=Text();t.feed(note['body']);search_index.append({'title':note['title'],'path':route.lstrip('/'),'text':' '.join(' '.join(t.text).split()),'type':'page'})
 (OUT/'search-index.json').write_text(json.dumps(search_index,ensure_ascii=False))
 (OUT/'.nojekyll').write_text('')
-(ROOT/'reports/build.json').write_text(json.dumps({'preview':args.preview,'public_pages':sum(p['type']=='page' for p in catalog),'posts':len(posts),'connections_pages':len(connections),'protected_shells':len(protected),'archive_pages':len(archive_pages),'retired_calendar_redirects':len(retired_calendar_paths),'total_html_routes':len(routes),'copied_media':len(media_files)-len(preview_external),'oversize_preview_links':sorted(preview_external),'unresolved_original_links':sorted(missing_internal)},indent=2)+'\n')
+(ROOT/'reports/build.json').write_text(json.dumps({'preview':args.preview,'public_pages':sum(p['type']=='page' for p in catalog),'posts':len(posts),'connections_pages':len(connections),'protected_shells':len(protected),'archive_pages':len(archive_pages),'retired_calendar_redirects':len(retired_calendar_paths),'gallery_redirects':len(gallery_targets),'total_html_routes':len(routes),'copied_media':len(media_files)-len(preview_external),'oversize_preview_links':sorted(preview_external),'unresolved_original_links':sorted(missing_internal)},indent=2)+'\n')
 print(json.dumps({'html_routes':len(routes),'public_pages':sum(p['type']=='page' for p in catalog),'posts':len(posts),'protected_shells':len(protected),'archives':len(archive_pages),'media_files':len(media_files),'preview':args.preview,'oversize_preview_links':len(preview_external),'unresolved_original_links':len(missing_internal)},indent=2))

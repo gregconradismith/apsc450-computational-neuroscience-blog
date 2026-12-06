@@ -48,3 +48,18 @@
   });
   search(params.get('q') || params.get('s') || '');
 })();
+
+/* Old project bookmarks open their entry within the consolidated Gallery. */
+(() => {
+  function openGalleryTarget() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    const project = target?.closest('details.gallery-project');
+    if (!project) return;
+    project.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
+  }
+  openGalleryTarget();
+  addEventListener('hashchange', openGalleryTarget);
+})();

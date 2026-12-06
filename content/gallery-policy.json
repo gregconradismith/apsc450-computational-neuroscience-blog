@@ -1,0 +1,428 @@
+{
+  "current": "/gallery/",
+  "ID": 2027003,
+  "reason": "Greg requested all past student work on one page called Gallery on December 5, 2026. Duplicate indexes and obsolete peer-review instructions are replaced by section links.",
+  "retired": [
+    {
+      "ID": 3096,
+      "title": "Evelyn Basham &#8211; Plant Disease Recognition With Neural Networks",
+      "source": "content/pages/3096-evelyn-basham-plant-disease-recognition-with-neural-networks.html",
+      "path": "/evelyn-basham-plant-disease-recognition-with-neural-networks/",
+      "anchor": "project-3096"
+    },
+    {
+      "ID": 3091,
+      "title": "Spring 2020 Final Projects",
+      "source": "content/pages/3091-spring-2020-final-projects.html",
+      "path": "/spring-2020-final-projects/",
+      "anchor": "term-projects"
+    },
+    {
+      "ID": 2928,
+      "title": "Spring 2020 Midterm Projects &#8211; Peer-to-peer discussion",
+      "source": "content/pages/2928-spring-2020-midterm-glow-and-grow.html",
+      "path": "/spring-2020-midterm-glow-and-grow/",
+      "anchor": "midterm-2020"
+    },
+    {
+      "ID": 2906,
+      "title": "Andrew Lyubovsky on &#8220;The mind on paper: reading, consciousness, and rationality&#8221; by David R. Olson",
+      "source": "content/pages/2906-andrew-lyubovsky-on-the-mind-on-paper-reading-consciousness-and-rationality-by-david-r-olson.html",
+      "path": "/andrew-lyubovsky-on-the-mind-on-paper-reading-consciousness-and-rationality-by-david-r-olson/",
+      "anchor": "project-2906"
+    },
+    {
+      "ID": 2903,
+      "title": "Anna Rader on &#8220;Behave: The Biology of Humans at Our Best and Worst&#8221; by Robert M. Sapolsky",
+      "source": "content/pages/2903-anna-rader-on-behave-the-biology-of-humans-at-our-best-and-worst-by-robert-m-sapolsky.html",
+      "path": "/anna-rader-on-behave-the-biology-of-humans-at-our-best-and-worst-by-robert-m-sapolsky/",
+      "anchor": "project-2903"
+    },
+    {
+      "ID": 2900,
+      "title": "Kayla Davis on &#8220;The Consciousness Instinct: Unraveling the Mystery of How the Brain Makes the Mind&#8221; by Michael S. Gazzaniga",
+      "source": "content/pages/2900-kayla-davis-on-the-consciousness-instinct-unraveling-the-mystery-of-how-the-brain-makes-the-mind-by-michael-s-gazzaniga.html",
+      "path": "/kayla-davis-on-the-consciousness-instinct-unraveling-the-mystery-of-how-the-brain-makes-the-mind-by-michael-s-gazzaniga/",
+      "anchor": "project-2900"
+    },
+    {
+      "ID": 2897,
+      "title": "Monica Bonilla on &#8220;Are We Smart Enough to Know How Smart Animals Are?&#8221; by Frans de Waal",
+      "source": "content/pages/2897-monica-bonilla-on-are-we-smart-enough-to-know-how-smart-animals-are-by-frans-de-waal.html",
+      "path": "/monica-bonilla-on-are-we-smart-enough-to-know-how-smart-animals-are-by-frans-de-waal/",
+      "anchor": "project-2897"
+    },
+    {
+      "ID": 2894,
+      "title": "Evelyn Basham on &#8220;The Mind of the Horse: An Introduction to Equine Cognition&#8221; by Michel-Antoine Leblanc",
+      "source": "content/pages/2894-evelyn-basham-on-the-mind-of-the-horse-an-introduction-to-equine-cognition-by-michel-antoine-leblanc.html",
+      "path": "/evelyn-basham-on-the-mind-of-the-horse-an-introduction-to-equine-cognition-by-michel-antoine-leblanc/",
+      "anchor": "project-2894"
+    },
+    {
+      "ID": 2890,
+      "title": "Lindsay Stolting on &#8220;Natural-Born Cyborgs: Minds, Technologies, and the Future of Human Intelligence&#8221; by Andy Clark",
+      "source": "content/pages/2890-lindsay-stolting-on-natural-born-cyborgs-minds-technologies-and-the-future-of-human-intelligence-by-andy-clark.html",
+      "path": "/lindsay-stolting-on-natural-born-cyborgs-minds-technologies-and-the-future-of-human-intelligence-by-andy-clark/",
+      "anchor": "project-2890"
+    },
+    {
+      "ID": 2887,
+      "title": "Saumya Sharman on &#8220;The Soul of an Octopus: A Surprising Exploration into the Wonder of Consciousness&#8221; on Sy Montgomery",
+      "source": "content/pages/2887-saumya-sharman-on-the-soul-of-an-octopus-a-surprising-exploration-into-the-wonder-of-consciousness-on-sy-montgomery.html",
+      "path": "/saumya-sharman-on-the-soul-of-an-octopus-a-surprising-exploration-into-the-wonder-of-consciousness-on-sy-montgomery/",
+      "anchor": "project-2887"
+    },
+    {
+      "ID": 2884,
+      "title": "Mehar Nasir on &#8220;Discovering the Human Connectome&#8221; by Olaf Sporns",
+      "source": "content/pages/2884-mehar-nasir-on-discovering-the-human-connectome-by-olaf-sporns.html",
+      "path": "/mehar-nasir-on-discovering-the-human-connectome-by-olaf-sporns/",
+      "anchor": "project-2884"
+    },
+    {
+      "ID": 2882,
+      "title": "Bella Salas on &#8220;Proust and the Squid: The Story and Science of the Reading Brain&#8221; by Maryanne Wolf",
+      "source": "content/pages/2882-bella-salas-on-proust-and-the-squid-the-story-and-science-of-the-reading-brain-by-maryanne-wolf.html",
+      "path": "/bella-salas-on-proust-and-the-squid-the-story-and-science-of-the-reading-brain-by-maryanne-wolf/",
+      "anchor": "project-2882"
+    },
+    {
+      "ID": 2876,
+      "title": "Sejal Dhawan on &#8220;Beyond Words: What Animals Think and Feel&#8221; by Carl Safina",
+      "source": "content/pages/2876-sejal-dhawan-on-beyond-words-what-animals-think-and-feel-by-carl-safina.html",
+      "path": "/sejal-dhawan-on-beyond-words-what-animals-think-and-feel-by-carl-safina/",
+      "anchor": "project-2876"
+    },
+    {
+      "ID": 2873,
+      "title": "Akshata Pisharody on &#8220;Other Minds: The Octopus, the Sea, and the Deep Origins of Consciousness&#8221; by Peter Godfrey-Smith",
+      "source": "content/pages/2873-akshata-pisharody-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith.html",
+      "path": "/akshata-pisharody-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith/",
+      "anchor": "project-2873"
+    },
+    {
+      "ID": 2870,
+      "title": "Paul Marcelli on &#8220;Other Minds: The Octopus, the Sea, and the Deep Origins of Consciousness&#8221; by Peter Godfrey-Smith",
+      "source": "content/pages/2870-paul-marcelli-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith.html",
+      "path": "/paul-marcelli-on-other-minds-the-octopus-the-sea-and-the-deep-origins-of-consciousness-by-peter-godfrey-smith/",
+      "anchor": "project-2870"
+    },
+    {
+      "ID": 2867,
+      "title": "Nico Druck on &#8220;Metaphors We Live By&#8221; by George Lakoff and Mark Johnson",
+      "source": "content/pages/2867-nico-druck-on-metaphors-we-live-by-by-george-lakoff-and-mark-johnson.html",
+      "path": "/nico-druck-on-metaphors-we-live-by-by-george-lakoff-and-mark-johnson/",
+      "anchor": "project-2867"
+    },
+    {
+      "ID": 2864,
+      "title": "Andrea Del Carpio Gomez on &#8220;Anxious: Using the Brain to Understand and Treat Fear and Anxiety&#8221; by Joseph LeDoux  ",
+      "source": "content/pages/2864-andrea-del-carpio-gomez-on-anxious-using-the-brain-to-understand-and-treat-fear-and-anxiety-by-joseph-ledoux.html",
+      "path": "/andrea-del-carpio-gomez-on-anxious-using-the-brain-to-understand-and-treat-fear-and-anxiety-by-joseph-ledoux/",
+      "anchor": "project-2864"
+    },
+    {
+      "ID": 2862,
+      "title": "Alyssa Luz-Ricca on &#8220;The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains&#8221; by Joseph LeDoux  ",
+      "source": "content/pages/2862-alyssa-luz-ricca-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux.html",
+      "path": "/alyssa-luz-ricca-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/",
+      "anchor": "project-2862"
+    },
+    {
+      "ID": 2860,
+      "title": "Emma Glass on &#8220;The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains&#8221; by Joseph LeDoux  ",
+      "source": "content/pages/2860-emma-glass-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux.html",
+      "path": "/emma-glass-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/",
+      "anchor": "project-2860"
+    },
+    {
+      "ID": 2856,
+      "title": "Sarah Jo McGeady on &#8220;The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains&#8221; by Joseph LeDoux  ",
+      "source": "content/pages/2856-sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux.html",
+      "path": "/spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/",
+      "anchor": "project-2856"
+    },
+    {
+      "ID": 2420,
+      "title": "Spring 2020 Midterm Book Choices",
+      "source": "content/pages/2420-spring-2020-midterm-book-choices.html",
+      "path": "/spring-2020-midterm-book-choices/",
+      "anchor": "midterm-2020"
+    },
+    {
+      "ID": 2015,
+      "title": "Example Midterm Projects",
+      "source": "content/pages/2015-midterm-project-octopus-gallery.html",
+      "path": "/projects-3/midterm-project-octopus-gallery/",
+      "anchor": "earlier-midterms"
+    },
+    {
+      "ID": 1569,
+      "title": "Example Term Projects",
+      "source": "content/pages/1569-projects-2.html",
+      "path": "/projects-2/",
+      "anchor": "term-projects"
+    }
+  ],
+  "projects": [
+    {
+      "anchor": "project-3096",
+      "title": "Plant Disease Recognition with Neural Networks — Evelyn Basham (Spring 2020)",
+      "origin_ID": 3096
+    },
+    {
+      "anchor": "project-mehar-final",
+      "title": "The Paradox of Brain Heterogeneity and Functional Stability — Mehar Nasir (Spring 2020)",
+      "origin_ID": 3091
+    },
+    {
+      "anchor": "project-term-1",
+      "title": "Coding Pain by Erin Lottes (Spring 2018)",
+      "origin_ID": 1569
+    },
+    {
+      "anchor": "project-term-2",
+      "title": "Mirror Neurons by Carrie Gudenkauf (Spring 2018)",
+      "origin_ID": 1569
+    },
+    {
+      "anchor": "project-term-3",
+      "title": "Bat Echolocation by Eleanor Johnston (Spring 2018)",
+      "origin_ID": 1569
+    },
+    {
+      "anchor": "project-term-4",
+      "title": "Something to Crow About: What Avian Brains Can Tell Us About the Evolution of Intelligence by Alyssa Luz Rica (Spring 2020)",
+      "origin_ID": 1569
+    },
+    {
+      "anchor": "project-2873",
+      "title": "Akshata Pisharody on “Other Minds: The Octopus, the Sea, and the Deep Origins of Consciousness” by Peter Godfrey-Smith",
+      "origin_ID": 2873
+    },
+    {
+      "anchor": "project-2862",
+      "title": "Alyssa Luz-Ricca on “The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains” by Joseph LeDoux",
+      "origin_ID": 2862
+    },
+    {
+      "anchor": "project-2864",
+      "title": "Andrea Del Carpio Gomez on “Anxious: Using the Brain to Understand and Treat Fear and Anxiety” by Joseph LeDoux",
+      "origin_ID": 2864
+    },
+    {
+      "anchor": "project-2906",
+      "title": "Andrew Lyubovsky on “The mind on paper: reading, consciousness, and rationality” by David R. Olson",
+      "origin_ID": 2906
+    },
+    {
+      "anchor": "project-2903",
+      "title": "Anna Rader on “Behave: The Biology of Humans at Our Best and Worst” by Robert M. Sapolsky",
+      "origin_ID": 2903
+    },
+    {
+      "anchor": "project-2882",
+      "title": "Bella Salas on “Proust and the Squid: The Story and Science of the Reading Brain” by Maryanne Wolf",
+      "origin_ID": 2882
+    },
+    {
+      "anchor": "project-2860",
+      "title": "Emma Glass on “The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains” by Joseph LeDoux",
+      "origin_ID": 2860
+    },
+    {
+      "anchor": "project-2894",
+      "title": "Evelyn Basham on “The Mind of the Horse: An Introduction to Equine Cognition” by Michel-Antoine Leblanc",
+      "origin_ID": 2894
+    },
+    {
+      "anchor": "project-2900",
+      "title": "Kayla Davis on “The Consciousness Instinct: Unraveling the Mystery of How the Brain Makes the Mind” by Michael S. Gazzaniga",
+      "origin_ID": 2900
+    },
+    {
+      "anchor": "project-2890",
+      "title": "Lindsay Stolting on “Natural-Born Cyborgs: Minds, Technologies, and the Future of Human Intelligence” by Andy Clark",
+      "origin_ID": 2890
+    },
+    {
+      "anchor": "project-2884",
+      "title": "Mehar Nasir on “Discovering the Human Connectome” by Olaf Sporns",
+      "origin_ID": 2884
+    },
+    {
+      "anchor": "project-2897",
+      "title": "Monica Bonilla on “Are We Smart Enough to Know How Smart Animals Are?” by Frans de Waal",
+      "origin_ID": 2897
+    },
+    {
+      "anchor": "project-2867",
+      "title": "Nico Druck on “Metaphors We Live By” by George Lakoff and Mark Johnson",
+      "origin_ID": 2867
+    },
+    {
+      "anchor": "project-2870",
+      "title": "Paul Marcelli on “Other Minds: The Octopus, the Sea, and the Deep Origins of Consciousness” by Peter Godfrey-Smith",
+      "origin_ID": 2870
+    },
+    {
+      "anchor": "project-2856",
+      "title": "Sarah Jo McGeady on “The Deep History of Ourselves: The Four-Billion-Year Story of How We Got Conscious Brains” by Joseph LeDoux",
+      "origin_ID": 2856
+    },
+    {
+      "anchor": "project-2887",
+      "title": "Saumya Sharman on “The Soul of an Octopus: A Surprising Exploration into the Wonder of Consciousness” on Sy Montgomery",
+      "origin_ID": 2887
+    },
+    {
+      "anchor": "project-2876",
+      "title": "Sejal Dhawan on “Beyond Words: What Animals Think and Feel” by Carl Safina",
+      "origin_ID": 2876
+    },
+    {
+      "anchor": "project-earlier-1",
+      "title": "A Tour of the Octopus’s Brain by LeAnn Lo",
+      "origin_ID": 2015
+    },
+    {
+      "anchor": "project-earlier-2",
+      "title": "The Soul of an Octopus by Savannah Gonzalez",
+      "origin_ID": 2015
+    },
+    {
+      "anchor": "project-earlier-3",
+      "title": "The 5 Facts of the Octopus Poster by Nicole Ma",
+      "origin_ID": 2015
+    },
+    {
+      "anchor": "project-earlier-4",
+      "title": "Value in Experience: a Review of Soul of the Octopus by Sy Montgomery",
+      "origin_ID": 2015
+    },
+    {
+      "anchor": "project-earlier-5",
+      "title": "The Consciousness of the Octopus by Kandall Branham",
+      "origin_ID": 2015
+    },
+    {
+      "anchor": "project-earlier-6",
+      "title": "Shakir Naji – An Alien on Earth (Khan Academy)",
+      "origin_ID": 2015
+    },
+    {
+      "anchor": "project-earlier-7",
+      "title": "Three-level discussion of Octopus consciousness by Mark Agrios",
+      "origin_ID": 2015
+    },
+    {
+      "anchor": "project-earlier-8",
+      "title": "Speculation on Language and the Octopus by Sean Rogers",
+      "origin_ID": 2015
+    },
+    {
+      "anchor": "project-earlier-9",
+      "title": "Infographic and Review of The Soul of an Octopus by Sonia Jindal",
+      "origin_ID": 2015
+    },
+    {
+      "anchor": "project-earlier-10",
+      "title": "Thoughts on Evolutionary Neuroscience by Nick LaGamma",
+      "origin_ID": 2015
+    },
+    {
+      "anchor": "project-earlier-11",
+      "title": "Octopus by Matthew Zachary",
+      "origin_ID": 2015
+    },
+    {
+      "anchor": "project-earlier-12",
+      "title": "The Real Aliens Live Under the Sea by Jessica Seidenberg",
+      "origin_ID": 2015
+    }
+  ],
+  "preserved_references": [
+    "http://downloads.hindawi.com/journals/cin/2016/3289801.pdf",
+    "http://news.mit.edu/2015/how-brain-recognizes-objects-1005",
+    "http://petergodfreysmith.com",
+    "http://symontgomery.com",
+    "https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/03/jessica-seidenberg_the-real-aliens-live-under-the-sea1-1.png",
+    "https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/03/jessica-seidenberg_the-real-aliens-live-under-the-sea2.png",
+    "https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/03/jessica-seidenberg_the-real-aliens-live-under-the-sea3.png",
+    "https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/03/sonia-jindal-midterm-project-infographic.png",
+    "https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2020/05/picture1.png",
+    "https://brainheterogeneity.wordpress.com",
+    "https://doi.org/10.1007/s10539-018-9650-2",
+    "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/02/Dennett2019-Review%20of%20Other%20Minds%20the%20octopus%2C%20the%20sea%20and%20the%20deep%20origins%20of%20consciousness%20Peter%20Godfrey-Smith%2C%20Farrar%2C%20Straus%20and%20Giroux%2C%20NY%2C%202016.pdf",
+    "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/Agrios2019-Computational%20Neuroscience%20Midterm%20Project.pdf",
+    "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/Jindal2019-Book%20Review%20The%20Soul%20of%20an%20Octopus.pdf",
+    "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/LaGamma2019-Thoughts%20on%20Evolutionary%20Neuroscience.pdf",
+    "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/Ma2019-The%205%20Facets%20of%20the%20Octopus%20An%20Introduction%20%26%20Commentary%20on%20the%20Octopus%20in%20Peter%20Godfrey-Smiths%20Book%20Other%20Minds.pdf",
+    "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/Rogers2019-Other%20Minds%20Talking%203%20Levels%20of%20Speculations%20on%20Language%20and%20the%20Octopus.pdf",
+    "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/Seidenberg2019-The%20Real%20Aliens%20Live%20Under%20the%20Sea.pdf",
+    "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/Soave2019-The%20Soul%20of%20an%20Octopus%20Review.pdf",
+    "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2023/04/Luz-Ricca2020-Something%20to%20Crow%20About%20What%20Avian%20Brains%20Can%20Tell%20Us%20About%20the%20Evolution%20of%20Intelligence.pdf",
+    "https://link.springer.com/article/10.1007/s10539-018-9650-2",
+    "https://prezi.com/view/HkbApvm7pPHHUGfchMI3/",
+    "https://spark.adobe.com/video/5rHLei2tJYBTX",
+    "https://spark.adobe.com/video/UXP1mmFpcwMVP",
+    "https://spark.adobe.com/video/a3TZuQWVm5zX3",
+    "https://spark.adobe.com/video/lGTZgrUlxtfWx",
+    "https://spark.adobe.com/video/nm3Skep4HXAYJ",
+    "https://towardsdatascience.com/a-comprehensive-guide-to-convolutional-neural-networks-the-eli5-way-3bd2b1164a53",
+    "https://us.macmillan.com/books/9780374537197",
+    "https://w.soundcloud.com/player/?visual=true&url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F794136685&show_artwork=true&maxheight=750&maxwidth=500",
+    "https://wm-primo.hosted.exlibrisgroup.com/permalink/f/3gli40/01COWM_WM_ALMA51807504370003196",
+    "https://wm-primo.hosted.exlibrisgroup.com/primo-explore/fulldisplay?docid=01COWM_WM_ALMA21560085340003196&context=L&vid=01COWM_WM_NEWUI&search_scope=01COWM_WM_ALMA&tab=01cowm_alma&lang=en_US",
+    "https://wm-primo.hosted.exlibrisgroup.com/primo-explore/fulldisplay?docid=01COWM_WM_ALMA21717243220003196&context=L&vid=01COWM_WM_NEWUI&search_scope=01COWM_WM_ALMA&tab=01cowm_alma&lang=en_US",
+    "https://wm-primo.hosted.exlibrisgroup.com/primo-explore/fulldisplay?docid=01COWM_WM_ALMA51807339320003196&context=L&vid=01COWM_WM_NEWUI&lang=en_US&tab=default_tab&query=any,contains,the%20mind%20of%20a%20horse%20leblanc&mode=basic",
+    "https://www.amazon.com/Anxious-Using-Brain-Understand-Anxiety/dp/0143109049/ref=sr_1_2?keywords=Anxious+by+Joseph+LeDoux&qid=1583932317&sr=8-2",
+    "https://www.amazon.com/Are-Smart-Enough-Know-Animals/dp/0393353664/ref=sr_1_1?crid=1PIGYUNFYCQWT&keywords=are+we+smart+enough+to+know+how+smart+animals+are+by+frans+de+waal&qid=1583932657&sprefix=are+smart+enough+to+know.%2Caps%2C131&sr=8-1",
+    "https://www.amazon.com/Behave-Biology-Humans-Best-Worst/dp/0143110918/ref=sr_1_1?keywords=Behave%3A+The+Biology+of+Humans+at+Our+Best+and+Worst&qid=1583932917&sr=8-1",
+    "https://www.amazon.com/Beyond-Words-What-Animals-Think/dp/1250094593/ref=sr_1_2?keywords=beyond+words&qid=1583932420&sr=8-2",
+    "https://www.amazon.com/Consciousness-Instinct-Unraveling-Mystery-Brain/dp/0374538158/ref=sr_1_1?keywords=The+Consciousness+Instinct%3A&qid=1583932765&sr=8-1",
+    "https://www.amazon.com/Deep-History-Ourselves-Microbes-Conscious/dp/0735223831/ref=sr_1_2?crid=9HW9DINRL3HD&keywords=the+deep+history+of+ourselves+by+joseph+ledoux&qid=1583932284&sprefix=deep+history+of+our%2Caps%2C134&sr=8-2",
+    "https://www.amazon.com/Discovering-Human-Connectome-MIT-Press/dp/0262017903/ref=sr_1_1?keywords=discovering+the+human+connectome&qid=1583932522&sr=8-1",
+    "https://www.amazon.com/Metaphors-We-Live-George-Lakoff/dp/0226468011/ref=sr_1_1?keywords=metaphors+we+live+by&qid=1583932354&sr=8-1",
+    "https://www.amazon.com/Mind-Horse-Introduction-Equine-Cognition/dp/0674724968/ref=sr_1_1?keywords=The+mind+of+the+horse+%3A+an+introduction+to+equine+cognition&qid=1583933844&sr=8-1",
+    "https://www.amazon.com/Natural-Born-Cyborgs-Technologies-Future-Intelligence/dp/0195148665/ref=sr_1_1?keywords=natural+born+cyborgs&qid=1583932590&sr=8-1",
+    "https://www.amazon.com/Other-Minds-Octopus-Origins-Consciousness/dp/0374537194/ref=sr_1_1?keywords=other+minds&qid=1583932381&sr=8-1",
+    "https://www.amazon.com/Proust-Squid-Story-Science-Reading/dp/0060933844/ref=sr_1_1?crid=26N4WODUJF8Q6&keywords=proust+and+the+squid&qid=1583932465&sprefix=proust+and%2Caps%2C256&sr=8-1",
+    "https://www.amazon.com/Soul-Octopus-Surprising-Exploration-Consciousness/dp/1451697724/ref=sr_1_1?crid=2PHZJ5TW5DKPX&keywords=soul+of+an+octopus+book&qid=1583932553&sprefix=soul+of+an+%2Caps%2C135&sr=8-1",
+    "https://www.amazon.com/dp/0374537194",
+    "https://www.amazon.com/dp/1107162890",
+    "https://www.amazon.com/dp/1451697724",
+    "https://www.npr.org/sections/13.7/2015/06/25/417043191/in-soul-of-an-octopus-an-invertebrate-steals-our-hearts",
+    "https://www.nytimes.com/2016/12/27/books/review/other-minds-peter-godfrey-smith.html",
+    "https://www.publishersweekly.com/978-0-374-22776-0",
+    "https://www.publishersweekly.com/978-1-4516-9771-1",
+    "https://www.researchgate.net/publication/273525097_2015_Plant_Leaf_Recognition_using_Texture_and_Shape_features_with_Neural_Classifiers",
+    "https://www.simonandschuster.com/books/The-Soul-of-an-Octopus/Sy-Montgomery/9781451697711",
+    "https://www.theguardian.com/books/2016/jun/05/soul-of-an-octopus-sy-montgomery-review",
+    "https://www.theguardian.com/books/2017/mar/15/other-minds-peter-godfrey-smith-review-octopus-philip-hoare",
+    "https://www.youtube.com/embed/0i5P-cUDqTs?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/DJqlZ0baLZU?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/ENprhlHj4j0?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/Erv8k5W85mE?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/IP36k0pcfBY?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/Jd5sl96AWMI?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/MFB6ekHAW_k?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/PS-GtBUb5Z4?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/QR9cNZlQ_OQ?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/QdO65ItLPb8?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/YxLbe_RbjCo?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/ZRp2-ViQaoc?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/Zde3zSD8OAE?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/ax8jJ77CdT0?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/d7ueHszwPQo?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/h5cZh9h6IW0?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/ldRwIURVzbc?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/nHEJfjR0BH0?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/uGwdBtMIBPE?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/wLFhPctwwnM?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/xxL4n4ZkqQk?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/embed/ym344Ab7MDE?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+    "https://www.youtube.com/watch?v=7HnLVYhvars"
+  ]
+}

@@ -2,7 +2,7 @@
 
 [Open the public course site](https://gregconradismith.github.io/computational-neuroscience-blog/)
 
-Faithful static recreation of Greg Conradi Smith's WordPress course blog: 114 public course pages (112 original pages, with four older calendars retired), one welcome announcement, archives, navigation, local search, and the original theme.
+Faithful static recreation of Greg Conradi Smith's WordPress course blog: 92 public course pages (with older calendars retired and past student work consolidated in Gallery), one welcome announcement, archives, navigation, local search, and the original theme.
 
 [Protected readings](https://github.com/gregconradismith/computational-neuroscience-blog-private) are maintained in a separate private repository. Reading PDFs and protected page contents are absent from this public repository and its history. Access to readings requires permission to the private companion. Roster pages and links are excluded from the public site.
 
@@ -22,7 +22,11 @@ python3 -m http.server 8765 --directory dist
 
 The build derives routes from the active catalog, with four unindexed redirects from retired calendar URLs. Historical WordPress URLs without a verified replacement retain their original destinations and are listed in reports/build.json. External video/audio embeds retain their original services.
 
-The current [syllabus](https://gregconradismith.github.io/computational-neuroscience-blog/syllabus/) and [calendar](https://gregconradismith.github.io/computational-neuroscience-blog/calendar-spring-2027/) cover Spring 2027. Only the Spring 2027 calendar is published; the 2025 syllabus remains archived. On December 5, 2026, Greg requested removal of all older calendars. `content/calendar-policy.json` records those four retirements and their redirects to the latest calendar. The original inventory remains an integrity baseline for every other course page; retired calendar sources are recoverable in Git history.
+The current [syllabus](https://gregconradismith.github.io/computational-neuroscience-blog/syllabus/) and [calendar](https://gregconradismith.github.io/computational-neuroscience-blog/calendar-spring-2027/) cover Spring 2027. Only the Spring 2027 calendar is published; the 2025 syllabus remains archived. On December 5, 2026, Greg requested removal of all older calendars. `content/calendar-policy.json` records those four retirements and their redirects to the latest calendar. The original inventory remains an integrity baseline for every other course page outside the Gallery consolidation; retired calendar sources are recoverable in Git history.
+
+## Gallery
+
+[Gallery](https://gregconradismith.github.io/computational-neuroscience-blog/gallery/) collects 35 past student project entries on one page. Edit `content/pages/2027003-gallery.html`; project titles expand to show the original work. `content/gallery-policy.json` records the 23 retired project/index routes, their redirects into Gallery, and the media and links preserved during consolidation. The immutable original inventory remains the baseline for every course page outside these explicit retirements.
 
 ## Reviewed legacy links
 

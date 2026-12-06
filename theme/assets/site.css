@@ -2,3 +2,15 @@
 .entry-content iframe { max-width: 100%; }
 .entry-content video, .entry-content audio { max-width: 100%; }
 #search-results section { border-bottom: 1px solid #eee; margin-bottom: 1.7em; }
+
+/* A single Gallery, with native keyboard-accessible expandable projects. */
+.gallery-sections ul { display: flex; flex-wrap: wrap; gap: .4em 1.6em; margin-left: 1.2em; }
+.gallery-project { border-top: 1px solid #ddd; padding: 1em 0; scroll-margin-top: 1em; }
+.gallery-project:last-child { border-bottom: 1px solid #ddd; }
+.gallery-project > summary { cursor: pointer; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.gallery-project > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.gallery-project[open] > summary { margin-bottom: 1em; }
+.gallery-project-content { overflow-wrap: anywhere; }
+.gallery-project-content h4 { margin-top: 1.4em; }
+.gallery-project-content img { max-width: 100%; height: auto; }
+.gallery-project-content iframe.youtube-player { width: 100%; max-width: 640px; height: auto; aspect-ratio: 16 / 9; }
