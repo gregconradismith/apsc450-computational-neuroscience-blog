@@ -37,3 +37,11 @@
 
 /* Direct viewing links remain outside embedded-player sizing containers. */
 .video-fallback { display: block; margin: .5em 0 1.25em; }
+
+/* Preserve each video's authored proportions when its width shrinks on phones. */
+@media screen and (max-width: 760px) {
+  .entry-content iframe.responsive-video {
+    height: auto;
+    aspect-ratio: var(--video-aspect, 16 / 9);
+  }
+}

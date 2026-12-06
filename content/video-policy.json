@@ -1,0 +1,31 @@
+{
+  "reviewed": "2026-12-06",
+  "authorization": "Greg approved reviewing and replacing or hiding unavailable players, preserving Gallery entries.",
+  "evidence": "YouTube oEmbed returned 404; no authentic replacement was found in public searches.",
+  "retired_gallery_videos": [
+    {
+      "video_id": "h5cZh9h6IW0",
+      "project_anchor": "project-2903",
+      "original_src": "https://www.youtube.com/embed/h5cZh9h6IW0?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+      "action": "Replace unavailable player with a notice; preserve the project and all other references."
+    },
+    {
+      "video_id": "wLFhPctwwnM",
+      "project_anchor": "project-2882",
+      "original_src": "https://www.youtube.com/embed/wLFhPctwwnM?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+      "action": "Replace unavailable player with a notice; preserve the project and all other references."
+    },
+    {
+      "video_id": "IP36k0pcfBY",
+      "project_anchor": "project-earlier-1",
+      "original_src": "https://www.youtube.com/embed/IP36k0pcfBY?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+      "action": "Replace unavailable player with a notice; preserve the project and all other references."
+    },
+    {
+      "video_id": "ldRwIURVzbc",
+      "project_anchor": "project-earlier-4",
+      "original_src": "https://www.youtube.com/embed/ldRwIURVzbc?version=3&rel=1&showsearch=0&showinfo=1&iv_load_policy=1&fs=1&hl=en&autohide=2&wmode=transparent",
+      "action": "Replace unavailable player with a notice; preserve the project and all other references."
+    }
+  ]
+}

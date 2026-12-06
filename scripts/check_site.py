@@ -116,7 +116,20 @@ assert set(re.findall(r'<details class="gallery-project" id="([^"]+)"',gallery_s
 assert 'This page is under construction' not in gallery_source
 assert '<object' not in gallery_source, 'Keep existing private document links without a public PDF viewer'
 source_refs=Document(ROOT/gallery_page['source']);source_refs.feed(gallery_source)
-assert set(gallery_policy['preserved_references']) <= {value for tag,key,value in source_refs.refs}, 'Gallery must retain the original work and media links'
+# Only the four explicitly reviewed unavailable players are exempt from the
+# immutable Gallery reference inventory; every project and other link remains.
+video_policy=json.loads((ROOT/'content/video-policy.json').read_text())
+retired_videos=video_policy['retired_gallery_videos']
+assert {v['video_id']:v['project_anchor'] for v in retired_videos}=={'h5cZh9h6IW0':'project-2903','wLFhPctwwnM':'project-2882','IP36k0pcfBY':'project-earlier-1','ldRwIURVzbc':'project-earlier-4'}
+assert len(retired_videos)==4
+retired_video_refs={v['original_src'] for v in retired_videos}
+assert retired_video_refs <= set(gallery_policy['preserved_references'])
+for video in retired_videos:
+    assert urlsplit(video['original_src']).path=='/embed/'+video['video_id']
+    assert video['video_id'] not in gallery_source, 'Do not publish retired players or dead watch links'
+    project=re.search(r'<details class="gallery-project" id="'+re.escape(video['project_anchor'])+r'">(.*?)</details>',gallery_source,re.S)
+    assert project and 'The original project video is currently unavailable.' in project.group(1)
+assert set(gallery_policy['preserved_references'])-retired_video_refs <= {value for tag,key,value in source_refs.refs}, 'Gallery must retain every other original work and media link'
 gallery_ids=re.findall(r'\bid="([^"]+)"',gallery_output.read_text())
 assert len(gallery_ids)==len(set(gallery_ids)), 'Gallery IDs must be unique'
 for entry in gallery_policy['retired']:
