@@ -207,8 +207,12 @@ for file,entry in media_files.items():
 for route,post in by_path.items():
     if post.get('protected'):
         title='Protected: '+post['title']
-        content='<article class="page type-page post-password-required hentry"><header class="entry-header"><h1 class="entry-title">'+title+'</h1></header><div class="entry-content"><p>This content is password-protected.</p><p><a href="'+post['URL']+'">Open the protected page on WordPress</a></p></div></article>'
-        if route == '/readings/':content=content.replace('Open the protected page on WordPress','Open the protected reading repository').replace(post['URL'],PRIVATE_READINGS)
+        if route == '/readings/':
+            title='Readings'
+            access='<p>Readings are stored in the private course repository on GitHub.</p><p>Sign in to a GitHub account that has been granted access to the course repository. If you cannot open it, contact the professor to request access.</p><p><a href="'+PRIVATE_READINGS+'">Open the course readings on GitHub</a></p>'
+        else:
+            access='<p>This content is password-protected.</p><p><a href="'+post['URL']+'">Open the protected page on WordPress</a></p>'
+        content='<article class="page type-page post-password-required hentry"><header class="entry-header"><h1 class="entry-title">'+title+'</h1></header><div class="entry-content">'+access+'</div></article>'
         render(route,title,content,True,'wp-singular page')
     else:
         full=post['page_template']=='nosidebar-page.php'

@@ -34,3 +34,6 @@
 .entry-content a { color: #08735f; }
 .entry-content a:hover,
 .entry-content a:focus { color: #054f42; }
+
+/* Direct viewing links remain outside embedded-player sizing containers. */
+.video-fallback { display: block; margin: .5em 0 1.25em; }
