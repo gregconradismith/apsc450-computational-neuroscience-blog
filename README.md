@@ -2,7 +2,7 @@
 
 [Open the public course site](https://gregconradismith.github.io/computational-neuroscience-blog/)
 
-Faithful static recreation of Greg Conradi Smith's WordPress course blog: 92 public course pages (with older calendars retired and past student work consolidated in Gallery), one welcome announcement, archives, navigation, local search, and the original theme.
+Faithful static recreation of Greg Conradi Smith's WordPress course blog: 90 public course pages (with older calendars retired and past student work consolidated in Gallery), one welcome announcement, archives, navigation, local search, and the original theme.
 
 [Protected readings](https://github.com/gregconradismith/computational-neuroscience-blog-private) are maintained in a separate private repository. Reading PDFs and protected page contents are absent from this public repository and its history. Access to readings requires permission to the private companion. Roster pages and links are excluded from the public site.
 
@@ -26,7 +26,7 @@ The current [syllabus](https://gregconradismith.github.io/computational-neurosci
 
 ## Gallery
 
-[Gallery](https://gregconradismith.github.io/computational-neuroscience-blog/gallery/) collects 35 past student project entries on one page. Edit `content/pages/2027003-gallery.html`; project titles expand to show the original work. `content/gallery-policy.json` records the 23 retired project/index routes, their redirects into Gallery, and the media and links preserved during consolidation. The immutable original inventory remains the baseline for every course page outside these explicit retirements.
+[Gallery](https://gregconradismith.github.io/computational-neuroscience-blog/gallery/) collects 35 past student project entries on one page. Edit `content/pages/2027003-gallery.html`; project titles expand to show the original work. `content/gallery-policy.json` records 25 retired routes: 23 past-project/index routes and the two empty Projects landing pages retired on December 6, 2026. Their redirects lead into Gallery, and the policy preserves the consolidated work’s media and links. The blank Projects pages are excluded from site search. The immutable original inventory remains the baseline for every course page outside these explicit retirements.
 
 ## Reviewed legacy links
 

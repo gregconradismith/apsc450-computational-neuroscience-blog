@@ -22,7 +22,7 @@ catalog=json.loads((ROOT/'content/catalog.json').read_text())
 calendar_policy=json.loads((ROOT/'content/calendar-policy.json').read_text())
 post_policy=json.loads((ROOT/'content/post-policy.json').read_text())
 gallery_policy=json.loads((ROOT/'content/gallery-policy.json').read_text())
-gallery_targets={entry['path']:gallery_policy['current']+'#'+entry['anchor'] for entry in gallery_policy['retired']}
+gallery_targets={entry['path']:gallery_policy['current']+('#'+entry['anchor'] if entry['anchor'] else '') for entry in gallery_policy['retired']}
 retired_calendar_paths={entry['path'] for entry in calendar_policy['retired']}
 protected=json.loads((ROOT/'content/protected.json').read_text())
 legacy_aliases=json.loads((ROOT/'content/legacy-link-aliases.json').read_text())
@@ -78,7 +78,7 @@ def rewrite_url(value,current,tag='',attribute=''):
         target=legacy_aliases.get(shorts[value],shorts[value])
         if target in gallery_targets:
             destination=urlsplit(gallery_targets[target])
-            return relative(destination.path,current)+'#'+destination.fragment
+            return relative(destination.path,current)+('#'+destination.fragment if destination.fragment else '')
         return relative(target,current)
     if value.startswith(('assets/','favicon.png')):return relative('/'+value,current)
     absolute=urljoin(BASE,value)
@@ -108,7 +108,7 @@ def rewrite_url(value,current,tag='',attribute=''):
         path=legacy_aliases.get(path,path)
         if path in gallery_targets:
             destination=urlsplit(gallery_targets[path])
-            return relative(destination.path,current)+'#'+destination.fragment
+            return relative(destination.path,current)+('#'+destination.fragment if destination.fragment else '')
         if path and urlsplit(path).scheme:
             return path+('#'+parsed.fragment if parsed.fragment else '')
         if path == '/readings/':return PRIVATE_READINGS
@@ -243,7 +243,7 @@ for route in retired_calendar_paths:
 # Preserve old student-project bookmarks while publishing the work only in Gallery.
 for route,destination in gallery_targets.items():
     parsed=urlsplit(destination)
-    target=relative(parsed.path,route)+'#'+parsed.fragment
+    target=relative(parsed.path,route)+('#'+parsed.fragment if parsed.fragment else '')
     canonical='https://gregconradismith.github.io/computational-neuroscience-blog'+destination
     redirect='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url='+target+'"><link rel="canonical" href="'+canonical+'"><title>Gallery</title></head><body><p>Past student work is collected in the <a href="'+target+'">Gallery</a>.</p></body></html>'
     output=OUT/route.strip('/')/'index.html'

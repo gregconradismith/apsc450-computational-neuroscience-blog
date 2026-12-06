@@ -888,30 +888,6 @@
     "protected": false
   },
   {
-    "ID": 1899,
-    "URL": "https://apsc450computationalneuroscience.wordpress.com/projects-3/",
-    "title": "Projects",
-    "slug": "projects-3",
-    "date": "2019-02-21T13:04:13+00:00",
-    "modified": "2019-02-21T13:04:13+00:00",
-    "type": "page",
-    "page_template": "",
-    "parent": false,
-    "excerpt": "",
-    "categories": {},
-    "tags": {},
-    "discussion": {
-      "comments_open": false,
-      "comment_status": "closed",
-      "pings_open": false,
-      "ping_status": "closed",
-      "comment_count": 0
-    },
-    "author": "Greg@WM",
-    "source": "content/pages/1899-projects-3.html",
-    "protected": false
-  },
-  {
     "ID": 1886,
     "URL": "https://apsc450computationalneuroscience.wordpress.com/evolutionary-trends-in-directional-hearing/",
     "title": "Evolutionary trends in directional hearing",
@@ -2109,30 +2085,6 @@
     },
     "author": "Greg@WM",
     "source": "content/pages/578-resources.html",
-    "protected": false
-  },
-  {
-    "ID": 558,
-    "URL": "https://apsc450computationalneuroscience.wordpress.com/projects/",
-    "title": "Projects",
-    "slug": "projects",
-    "date": "2016-02-29T14:19:50+00:00",
-    "modified": "2016-02-29T14:19:50+00:00",
-    "type": "page",
-    "page_template": "default",
-    "parent": false,
-    "excerpt": "",
-    "categories": {},
-    "tags": {},
-    "discussion": {
-      "comments_open": false,
-      "comment_status": "closed",
-      "pings_open": false,
-      "ping_status": "closed",
-      "comment_count": 0
-    },
-    "author": "Greg@WM",
-    "source": "content/pages/558-projects.html",
     "protected": false
   },
   {

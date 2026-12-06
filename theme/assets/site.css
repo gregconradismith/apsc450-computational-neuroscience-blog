@@ -14,3 +14,23 @@
 .gallery-project-content h4 { margin-top: 1.4em; }
 .gallery-project-content img { max-width: 100%; height: auto; }
 .gallery-project-content iframe.youtube-player { width: 100%; max-width: 640px; height: auto; aspect-ratio: 16 / 9; }
+
+/* Let long links wrap within the content column on phones. */
+@media screen and (max-width: 760px) {
+  .entry-content a { overflow-wrap: anywhere; }
+}
+
+/* Keep quotations readable on their original light-gray panels. */
+.entry-content blockquote,
+.entry-content blockquote p { color: #444; }
+
+/* Keep calendar dates together while lecture topics wrap alongside them. */
+@media screen and (max-width: 760px) {
+  .course-calendar th:first-child,
+  .course-calendar td:first-child { width: 1%; padding-right: .75em; white-space: nowrap; }
+}
+
+/* Darker green keeps reading links clear on white and quotation panels. */
+.entry-content a { color: #08735f; }
+.entry-content a:hover,
+.entry-content a:focus { color: #054f42; }

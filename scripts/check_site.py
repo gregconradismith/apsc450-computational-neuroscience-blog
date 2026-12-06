@@ -100,7 +100,8 @@ assert all(any(old['ID']==key and old['type']=='page' and urlsplit(old['URL']).p
 retired_post_ids={entry['ID'] for entry in post_policy['retired_posts']}
 assert retired_post_ids=={old['ID'] for old in original_inventory if old['type']=='post'}
 retired_gallery_ids={entry['ID'] for entry in gallery_policy['retired']}
-assert len(retired_gallery_ids)==23
+assert len(retired_gallery_ids)==25
+assert {entry['ID'] for entry in gallery_policy['retired'] if not entry['anchor']}=={558,1899}, 'Only the two approved blank Projects indexes redirect to the Gallery root'
 assert all(any(old['ID']==entry['ID'] and old['type']=='page' and urlsplit(old['URL']).path==entry['path'] for old in original_inventory) for entry in gallery_policy['retired'])
 assert not retired_gallery_ids & {p['ID'] for p in catalog}, 'Publish past work only in Gallery'
 assert all(any(p['ID']==old['ID'] and p['URL']==old['URL'] and p['type']==old['type'] for p in catalog) for old in original_inventory if old['ID'] not in set(retired_by_id)|retired_post_ids|retired_gallery_ids), 'Every original course page outside the explicit retirement policies must be retained'
@@ -120,9 +121,9 @@ gallery_ids=re.findall(r'\bid="([^"]+)"',gallery_output.read_text())
 assert len(gallery_ids)==len(set(gallery_ids)), 'Gallery IDs must be unique'
 for entry in gallery_policy['retired']:
     f=(OUT/entry['path'].strip('/')/'index.html').resolve()
-    expected=posixpath.relpath(gallery_policy['current'].strip('/'),entry['path'].strip('/'))+'/#'+entry['anchor']
+    expected=posixpath.relpath(gallery_policy['current'].strip('/'),entry['path'].strip('/'))+'/'+('#'+entry['anchor'] if entry['anchor'] else '')
     assert docs[f].noindex and docs[f].refresh=='0; url='+expected, f'Incorrect Gallery redirect: {f}'
-    assert ('a','href',expected) in docs[f].refs and entry['anchor'] in gallery_doc.ids
+    assert ('a','href',expected) in docs[f].refs and (not entry['anchor'] or entry['anchor'] in gallery_doc.ids)
     assert entry['path'].lstrip('/') not in {p['path'] for p in index}
     assert not (ROOT/entry['source']).exists(), 'Edit past student work only in the consolidated Gallery source'
 for f,d in docs.items():

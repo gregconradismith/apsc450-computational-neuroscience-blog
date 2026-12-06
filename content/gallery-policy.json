@@ -1,7 +1,7 @@
 {
   "current": "/gallery/",
   "ID": 2027003,
-  "reason": "Greg requested all past student work on one page called Gallery on December 5, 2026. Duplicate indexes and obsolete peer-review instructions are replaced by section links.",
+  "reason": "Greg requested all past student work on one page called Gallery on December 5, 2026. Duplicate indexes and obsolete peer-review instructions are replaced by section links. On December 6, 2026, Greg approved redirecting the two empty Projects landing pages to Gallery and excluding them from search.",
   "retired": [
     {
       "ID": 3096,
@@ -163,6 +163,20 @@
       "source": "content/pages/1569-projects-2.html",
       "path": "/projects-2/",
       "anchor": "term-projects"
+    },
+    {
+      "ID": 1899,
+      "title": "Projects",
+      "source": "content/pages/1899-projects-3.html",
+      "path": "/projects-3/",
+      "anchor": ""
+    },
+    {
+      "ID": 558,
+      "title": "Projects",
+      "source": "content/pages/558-projects.html",
+      "path": "/projects/",
+      "anchor": ""
     }
   ],
   "projects": [
