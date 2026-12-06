@@ -35,3 +35,5 @@ The current [syllabus](https://gregconradismith.github.io/computational-neurosci
 ## Announcements
 
 Only the current Spring 2027 welcome announcement is published. Greg retired all historical posts on December 5, 2026; `content/post-policy.json` records the removed sources and archive routes. Sidebar and archive listings use the active catalog. The Spring 2027 calendar is tentative.
+
+Three empty draft pages (Scraps, To Be Placed, and Content) were retired with Greg’s approval on December 6, 2026. `content/page-policy.json` records their redirects to this course’s homepage; they are excluded from search and the site index. Empty lesson headings were removed while all populated sections and reading references were retained.

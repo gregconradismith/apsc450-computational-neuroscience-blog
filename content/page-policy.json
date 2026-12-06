@@ -1,0 +1,26 @@
+{
+  "retired": [
+    {
+      "ID": 2063,
+      "path": "/scraps/",
+      "source": "content/pages/2063-scraps.html",
+      "title": "Scraps",
+      "target": "/"
+    },
+    {
+      "ID": 1124,
+      "path": "/to-be-placed/",
+      "source": "content/pages/1124-to-be-placed.html",
+      "title": "To Be Placed",
+      "target": "/"
+    },
+    {
+      "ID": 912,
+      "path": "/content/",
+      "source": "content/pages/912-content.html",
+      "title": "Content",
+      "target": "/"
+    }
+  ],
+  "reason": "Greg approved retirement of these three empty draft pages on December 6, 2026. They are excluded from search and the site index; bookmarks redirect only to the CN homepage."
+}

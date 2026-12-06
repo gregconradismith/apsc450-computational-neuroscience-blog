@@ -11,6 +11,8 @@ legacy_aliases=json.loads((ROOT/'content/legacy-link-aliases.json').read_text())
 calendar_policy=json.loads((ROOT/'content/calendar-policy.json').read_text())
 post_policy=json.loads((ROOT/'content/post-policy.json').read_text())
 gallery_policy=json.loads((ROOT/'content/gallery-policy.json').read_text())
+page_policy=json.loads((ROOT/'content/page-policy.json').read_text())
+retired_page_outputs={(OUT/entry['path'].strip('/')/'index.html').resolve() for entry in page_policy['retired']}
 retired_gallery_outputs={(OUT/entry['path'].strip('/')/'index.html').resolve() for entry in gallery_policy['retired']}
 retired_calendar_outputs={(OUT/entry['path'].strip('/')/'index.html').resolve() for entry in calendar_policy['retired']}
 private_file_prefix='https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/'
@@ -56,10 +58,15 @@ docs={}
 for f in OUT.rglob('*.html'):
     d=Document(f);d.feed(f.read_text());docs[f.resolve()]=d
 for f,d in docs.items():
-    if f not in retired_calendar_outputs|retired_gallery_outputs and (len(d.connections_menu)!=1 or not d.connections_menu[0][1]):
+    if f not in retired_calendar_outputs|retired_gallery_outputs|retired_page_outputs and (len(d.connections_menu)!=1 or not d.connections_menu[0][1]):
         errors.append({'page':str(f.relative_to(OUT)),'error':'Connections must appear once under Resources'})
     for tag,key,value in d.refs:
         u=urlsplit(value)
+        course_path=u.path.rstrip('/')+'/'
+        if (u.hostname=='scienceauthority.wordpress.com'
+            or (u.hostname=='gregconradismith.github.io' and course_path.startswith('/science-and-authority-blog/'))
+            or (u.hostname=='github.com' and course_path.startswith(('/gregconradismith/science-and-authority-blog/','/gregconradismith/science-and-authority-blog-private/')))):
+            errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'links into the separate SA course are not allowed'})
         if tag=='a' and key=='href':
             if 'roster' in u.path.lower():
                 errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'roster links must not be published'})
@@ -99,12 +106,24 @@ assert len(retired_by_id)==4
 assert all(any(old['ID']==key and old['type']=='page' and urlsplit(old['URL']).path==entry['path'] for old in original_inventory) for key,entry in retired_by_id.items())
 retired_post_ids={entry['ID'] for entry in post_policy['retired_posts']}
 assert retired_post_ids=={old['ID'] for old in original_inventory if old['type']=='post'}
+retired_page_ids={entry['ID'] for entry in page_policy['retired']}
+assert retired_page_ids=={2063,1124,912}, 'Only the three approved blank drafts are retired'
+for entry in page_policy['retired']:
+    assert entry['target']=='/'
+    assert any(old['ID']==entry['ID'] and old['type']=='page' and urlsplit(old['URL']).path==entry['path'] for old in original_inventory)
+    assert entry['ID'] not in {p['ID'] for p in catalog}
+    assert not (ROOT/entry['source']).exists()
+    f=(OUT/entry['path'].strip('/')/'index.html').resolve()
+    expected=posixpath.relpath('.',entry['path'].strip('/'))+'/'
+    assert docs[f].noindex and docs[f].refresh=='0; url='+expected
+    assert ('a','href',expected) in docs[f].refs
+    assert entry['path'].lstrip('/') not in {p['path'] for p in index}
 retired_gallery_ids={entry['ID'] for entry in gallery_policy['retired']}
 assert len(retired_gallery_ids)==25
 assert {entry['ID'] for entry in gallery_policy['retired'] if not entry['anchor']}=={558,1899}, 'Only the two approved blank Projects indexes redirect to the Gallery root'
 assert all(any(old['ID']==entry['ID'] and old['type']=='page' and urlsplit(old['URL']).path==entry['path'] for old in original_inventory) for entry in gallery_policy['retired'])
 assert not retired_gallery_ids & {p['ID'] for p in catalog}, 'Publish past work only in Gallery'
-assert all(any(p['ID']==old['ID'] and p['URL']==old['URL'] and p['type']==old['type'] for p in catalog) for old in original_inventory if old['ID'] not in set(retired_by_id)|retired_post_ids|retired_gallery_ids), 'Every original course page outside the explicit retirement policies must be retained'
+assert all(any(p['ID']==old['ID'] and p['URL']==old['URL'] and p['type']==old['type'] for p in catalog) for old in original_inventory if old['ID'] not in set(retired_by_id)|retired_post_ids|retired_gallery_ids|retired_page_ids), 'Every original course page outside the explicit retirement policies must be retained'
 gallery_page=next(p for p in catalog if p['ID']==gallery_policy['ID'])
 assert gallery_page['title']=='Gallery' and urlsplit(gallery_page['URL']).path==gallery_policy['current']
 gallery_output=(OUT/gallery_policy['current'].strip('/')/'index.html').resolve()
@@ -140,7 +159,7 @@ for entry in gallery_policy['retired']:
     assert entry['path'].lstrip('/') not in {p['path'] for p in index}
     assert not (ROOT/entry['source']).exists(), 'Edit past student work only in the consolidated Gallery source'
 for f,d in docs.items():
-    if f in retired_calendar_outputs|retired_gallery_outputs:continue
+    if f in retired_calendar_outputs|retired_gallery_outputs|retired_page_outputs:continue
     assert f.read_text().count('id="menu-item-gallery"')==1, 'Gallery must appear once in the main navigation'
     for tag,key,value in d.refs:
         u=urlsplit(value)
@@ -211,7 +230,7 @@ for f in OUT.rglob('*.css'):
         if not target.exists():errors.append({'file':str(f.relative_to(OUT)),'reference':value,'error':'missing stylesheet asset'})
 assert not list(OUT.rglob('*.pdf')), 'Reading PDFs must not be in the public site'
 assert not list((ROOT/'media').rglob('*.pdf')), 'Reading PDFs must not be in public source'
-result={'html_files':len(docs),'public_pages':sum(p['type']=='page' for p in catalog),'posts':sum(p['type']=='post' for p in catalog),'connections_pages':len(connections),'protected_shells':len(protected),'retired_calendar_redirects':len(retired_calendar_outputs),'gallery_redirects':len(retired_gallery_outputs),'search_entries':len(index),'checked_html_references':links,'external_images':sorted(external_images),'historical_missing_fragments':missing_fragments,'errors':errors}
+result={'html_files':len(docs),'public_pages':sum(p['type']=='page' for p in catalog),'posts':sum(p['type']=='post' for p in catalog),'connections_pages':len(connections),'protected_shells':len(protected),'retired_calendar_redirects':len(retired_calendar_outputs),'gallery_redirects':len(retired_gallery_outputs),'page_redirects':len(retired_page_outputs),'search_entries':len(index),'checked_html_references':links,'external_images':sorted(external_images),'historical_missing_fragments':missing_fragments,'errors':errors}
 (ROOT/'reports/validation.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({**result,'historical_missing_fragments':len(missing_fragments)},indent=2))
 if not errors and __import__('os').environ.get('GITHUB_ACTIONS') == 'true':

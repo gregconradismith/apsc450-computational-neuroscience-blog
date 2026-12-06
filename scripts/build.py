@@ -22,6 +22,8 @@ catalog=json.loads((ROOT/'content/catalog.json').read_text())
 calendar_policy=json.loads((ROOT/'content/calendar-policy.json').read_text())
 post_policy=json.loads((ROOT/'content/post-policy.json').read_text())
 gallery_policy=json.loads((ROOT/'content/gallery-policy.json').read_text())
+page_policy=json.loads((ROOT/'content/page-policy.json').read_text())
+page_targets={entry['path']:entry['target'] for entry in page_policy['retired']}
 gallery_targets={entry['path']:gallery_policy['current']+('#'+entry['anchor'] if entry['anchor'] else '') for entry in gallery_policy['retired']}
 retired_calendar_paths={entry['path'] for entry in calendar_policy['retired']}
 protected=json.loads((ROOT/'content/protected.json').read_text())
@@ -39,6 +41,7 @@ by_id={str(p['ID']):norm(path_for(p['URL'])) for p in catalog+protected}
 by_id.update({str(entry['ID']):calendar_policy['current'] for entry in calendar_policy['retired']})
 by_id.update({str(entry['ID']):post_policy['announcement_index'] for entry in post_policy['retired_posts']})
 by_id.update({str(entry['ID']):entry['path'] for entry in gallery_policy['retired']})
+by_id.update({str(entry['ID']):entry['target'] for entry in page_policy['retired']})
 protected_paths={norm(path_for(p['URL'])) for p in protected}
 posts=sorted([p for p in catalog if p['type']=='post'],key=lambda p:p['date'],reverse=True)
 archives={'/posts/':('Announcements',posts),'/author/wmgreg/':('Author: Greg@WM',posts)}
@@ -56,7 +59,7 @@ for route,(title,items) in archives.items():
         current=route if i==0 else route+f'page/{i//10+1}/'
         archive_pages[current]=(title,items[i:i+10],route,i//10+1,(len(items)+9)//10)
 connections=load_connections(ROOT,set(by_path)|set(archive_pages),BASE)
-routes=set(by_path)|set(archive_pages)|set(connections)|retired_calendar_paths|set(gallery_targets)|{'/search/','/site-index/','/404.html'}
+routes=set(by_path)|set(archive_pages)|set(connections)|retired_calendar_paths|set(gallery_targets)|set(page_targets)|{'/search/','/site-index/','/404.html'}
 # WordPress short URLs and old ?page_id / ?p links resolve to copied pages.
 shorts={}
 for f in (ROOT/'source').glob('public-posts-*.json'):
@@ -253,6 +256,17 @@ for route,destination in gallery_targets.items():
     output=OUT/route.strip('/')/'index.html'
     output.parent.mkdir(parents=True,exist_ok=True);output.write_text(redirect)
 
+# Retired blank drafts never enter search or the site index. Bookmarks stay in CN.
+for route,destination in page_targets.items():
+    target=relative(destination,route)
+    canonical='https://gregconradismith.github.io/computational-neuroscience-blog'+destination
+    redirect=('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+              '<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url='+html.escape(target,quote=True)+'">'
+              '<link rel="canonical" href="'+html.escape(canonical,quote=True)+'"><title>Computational Neuroscience</title></head>'
+              '<body><p><a href="'+html.escape(target,quote=True)+'">Open the Computational Neuroscience course website</a>.</p></body></html>')
+    output=OUT/route.strip('/')/'index.html'
+    output.parent.mkdir(parents=True,exist_ok=True);output.write_text(redirect)
+
 class Text(HTMLParser):
     def __init__(self):super().__init__();self.text=[]
     def handle_data(self,data):self.text.append(data)
@@ -263,5 +277,5 @@ for route,note in connections.items():
     t=Text();t.feed(note['body']);search_index.append({'title':note['title'],'path':route.lstrip('/'),'text':' '.join(' '.join(t.text).split()),'type':'page'})
 (OUT/'search-index.json').write_text(json.dumps(search_index,ensure_ascii=False))
 (OUT/'.nojekyll').write_text('')
-(ROOT/'reports/build.json').write_text(json.dumps({'preview':args.preview,'public_pages':sum(p['type']=='page' for p in catalog),'posts':len(posts),'connections_pages':len(connections),'protected_shells':len(protected),'archive_pages':len(archive_pages),'retired_calendar_redirects':len(retired_calendar_paths),'gallery_redirects':len(gallery_targets),'total_html_routes':len(routes),'copied_media':len(media_files)-len(preview_external),'oversize_preview_links':sorted(preview_external),'unresolved_original_links':sorted(missing_internal)},indent=2)+'\n')
+(ROOT/'reports/build.json').write_text(json.dumps({'preview':args.preview,'public_pages':sum(p['type']=='page' for p in catalog),'posts':len(posts),'connections_pages':len(connections),'protected_shells':len(protected),'archive_pages':len(archive_pages),'retired_calendar_redirects':len(retired_calendar_paths),'gallery_redirects':len(gallery_targets),'page_redirects':len(page_targets),'total_html_routes':len(routes),'copied_media':len(media_files)-len(preview_external),'oversize_preview_links':sorted(preview_external),'unresolved_original_links':sorted(missing_internal)},indent=2)+'\n')
 print(json.dumps({'html_routes':len(routes),'public_pages':sum(p['type']=='page' for p in catalog),'posts':len(posts),'protected_shells':len(protected),'archives':len(archive_pages),'media_files':len(media_files),'preview':args.preview,'oversize_preview_links':len(preview_external),'unresolved_original_links':len(missing_internal)},indent=2))

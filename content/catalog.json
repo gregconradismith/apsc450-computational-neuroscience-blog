@@ -720,30 +720,6 @@
     "protected": false
   },
   {
-    "ID": 2063,
-    "URL": "https://apsc450computationalneuroscience.wordpress.com/scraps/",
-    "title": "Scraps",
-    "slug": "scraps",
-    "date": "2019-03-21T20:18:01+00:00",
-    "modified": "2019-03-21T20:18:01+00:00",
-    "type": "page",
-    "page_template": "",
-    "parent": false,
-    "excerpt": "",
-    "categories": {},
-    "tags": {},
-    "discussion": {
-      "comments_open": false,
-      "comment_status": "closed",
-      "pings_open": false,
-      "ping_status": "closed",
-      "comment_count": 0
-    },
-    "author": "Greg@WM",
-    "source": "content/pages/2063-scraps.html",
-    "protected": false
-  },
-  {
     "ID": 2058,
     "URL": "https://apsc450computationalneuroscience.wordpress.com/themes/",
     "title": "Themes",
@@ -777,7 +753,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation Read Chapter 5 &#8220;The Biosonar System of Bats&#8221; (pp. 106-139) in Keith T. Sillar, Laurence D. Picton, William J. Heitler.  Neuroethology of Predation and Escape. Wiley-Blackwell, 2016.  [PDF] Further reading &nbsp;</p>\n",
+    "excerpt": "<p>Preparation Read Chapter 5 “The Biosonar System of Bats” (pp. 106-139) in Keith T. Sillar, Laurence D. Picton, William J. Heitler. Neuroethology of Predation and Escape. Wiley-Blackwell, 2016. [PDF] [doi: 10.1002/9781118527061.ch5]</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -969,7 +945,7 @@
     "type": "page",
     "page_template": "default",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Close reading Grillner, S., Robertson, B., &amp; Stephenson‐Jones, M. (2013). The evolutionary origin of the vertebrate basal ganglia and its role in action selection. The Journal of physiology, 591(22), 5425-5431.    [PDF] Grillner, S., &amp; Robertson, B. (2016). The basal ganglia over 500 million years. Current Biology, 26(20), R1088-R1100.  [PDF] Summary [&hellip;]</p>\n",
+    "excerpt": "<p>Preparation for this class Close reading Grillner, S., Robertson, B., &amp; Stephenson‐Jones, M. (2013). The evolutionary origin of the vertebrate basal ganglia and its role in action selection. The Journal of physiology, 591(22), 5425-5431. [PDF] Grillner, S., &amp; Robertson, B. (2016). The basal ganglia over 500 million years. Current Biology, 26(20), R1088-R1100. [PDF] Further reading [&hellip;]</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1113,7 +1089,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; Coombes, S., beim Graben, P. and Potthast, R., 2014. Tutorial on neural field theory. In Neural fields (pp. 1-43). Springer, Berlin, Heidelberg. Summary Response Further reading &nbsp;</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Coombes, S., beim Graben, P. and Potthast, R., 2014. Tutorial on neural field theory. In Neural fields (pp. 1-43). Springer, Berlin, Heidelberg.</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1161,7 +1137,7 @@
     "type": "page",
     "page_template": "default",
     "parent": false,
-    "excerpt": "<p>Preparation for this class &nbsp; Synaptic Learning Rules Tuned to Functional Requirements Read &#8230; &nbsp; <a href=\"https://www.simonsfoundation.org/2018/10/18/beyond-movement-first-direct-evidence-to-support-thinking-in-the-cerebellum/\" rel=\"nofollow\">https://www.simonsfoundation.org/2018/10/18/beyond-movement-first-direct-evidence-to-support-thinking-in-the-cerebellum/</a> Apps, R. and Garwicz, M., 2005. Anatomical and physiological foundations of cerebellar information processing. Nature Reviews Neuroscience, 6(4), p.297.    [PDF] &nbsp; Summary Response Further reading</p>\n",
+    "excerpt": "<p>Preparation for this class Watch on YouTube Synaptic Learning Rules Tuned to Functional Requirements Read … https://www.simonsfoundation.org/2018/10/18/beyond-movement-first-direct-evidence-to-support-thinking-in-the-cerebellum/ Apps, R. and Garwicz, M., 2005. Anatomical and physiological foundations of cerebellar information processing. Nature Reviews Neuroscience , 6 (4), p.297. [PDF] Further reading Watch on YouTube</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1185,7 +1161,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; Grush, R., 2001. The semantic challenge to computational neuroscience. Theory and Method in the Neurosciences, pp.155-172. &nbsp; &nbsp; Semiotics is the &#8220;study of signs.&#8221;  A sign is traditionally defined as &#8220;something which stands for something else.&#8221; &#8230; All meaningful phenomena (including words and images) are signs. To interpret something [&hellip;]</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Grush, R., 2001. The semantic challenge to computational neuroscience. Theory and Method in the Neurosciences , pp.155-172. Semiotics is the “study of signs.” A sign is traditionally defined as “something which stands for something else.” … All meaningful phenomena (including words and images) are signs. To interpret something is [&hellip;]</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1209,7 +1185,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; Stuart, G.J. and Spruston, N., 2015. Dendritic integration: 60 years of progress. Nature Neuroscience, 18(12), p.1713. &nbsp; Summary Response Further reading &nbsp;</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Stuart, G.J. and Spruston, N., 2015. Dendritic integration: 60 years of progress. Nature Neuroscience , 18 (12), p.1713.</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1233,7 +1209,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; Levine, J., 1983. Materialism and qualia: The explanatory gap. Pacific philosophical quarterly, 64(4), pp.354-361. &nbsp; Pennartz, Cyriel M. A.. The Brain&#8217;s Representational Power : On Consciousness and the Integration of Modalities, MIT Press, 2015. [ProQuestEbookCentral] &nbsp; The approach I chose for this book is, first, to isolate brain systems [&hellip;]</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Levine, J., 1983. Materialism and qualia: The explanatory gap. Pacific philosophical quarterly , 64 (4), pp.354-361. Pennartz, Cyriel M. A.. The Brain’s Representational Power : On Consciousness and the Integration of Modalities, MIT Press, 2015. [ProQuestEbookCentral] The approach I chose for this book is, first, to isolate brain systems [&hellip;]</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1257,7 +1233,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; Guo, Y., Liu, Y., Oerlemans, A., Lao, S., Wu, S. and Lew, M.S., 2016. Deep learning for visual understanding: A review. Neurocomputing, 187, pp.27-48. &nbsp; Summary Response Further reading &nbsp;</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Guo, Y., Liu, Y., Oerlemans, A., Lao, S., Wu, S. and Lew, M.S., 2016. Deep learning for visual understanding: A review. Neurocomputing , 187 , pp.27-48.</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1281,7 +1257,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; H. Abraham, T., 2012. ‘The Materials of Science, the Ideas of Science, and the Poetry of Science’: Warren McCulloch and Jerry Lettvin. Interdisciplinary Science Reviews, 37(3), pp.269-286. Summary Response Further reading &nbsp;</p>\n",
+    "excerpt": "<p>Preparation for this class Read … H. Abraham, T., 2012. ‘The Materials of Science, the Ideas of Science, and the Poetry of Science’: Warren McCulloch and Jerry Lettvin. Interdisciplinary Science Reviews , 37 (3), pp.269-286.</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1353,7 +1329,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; Krahe, R. and Gabbiani, F., 2004. Burst firing in sensory systems. Nature Reviews Neuroscience, 5(1), p.13. &nbsp; Summary Response Further reading &nbsp;</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Krahe, R. and Gabbiani, F., 2004. Burst firing in sensory systems. Nature Reviews Neuroscience , 5 (1), p.13.</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1377,7 +1353,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; Shepherd, G.M., 1978. Microcircuits in the nervous system. Scientific American, 238(2), pp.92-103. Schüz, A. and Wullimann, R.M., 2001. What can the cerebral cortex do better than other parts of the brain?  In Brain evolution and cognition (pp. 491-500). &nbsp; Grillner, S., Markram, H., De Schutter, E., Silberberg, G. and [&hellip;]</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Shepherd, G.M., 1978. Microcircuits in the nervous system. Scientific American , 238 (2), pp.92-103. Schüz, A. and Wullimann, R.M., 2001. What can the cerebral cortex do better than other parts of the brain? In Brain evolution and cognition (pp. 491-500). Grillner, S., Markram, H., De Schutter, E., Silberberg, G. [&hellip;]</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1449,7 +1425,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; Lisman, J., 2015. The challenge of understanding the brain: where we stand in 2015. Neuron, 86(4), pp.864-882. &nbsp; Eliasmith, C. and Trujillo, O., 2014. The use and abuse of large-scale brain models. Current opinion in neurobiology, 25, pp.1-6. &nbsp; &nbsp; Summary Response Further reading &nbsp; Albright, T.D., Jessell, T.M., [&hellip;]</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Lisman, J., 2015. The challenge of understanding the brain: where we stand in 2015. Neuron , 86 (4), pp.864-882. Eliasmith, C. and Trujillo, O., 2014. The use and abuse of large-scale brain models. Current opinion in neurobiology , 25 , pp.1-6. Further reading Albright, T.D., Jessell, T.M., Kandel, E.R. [&hellip;]</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1473,7 +1449,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; &nbsp; Hauser, T.U., Fiore, V.G., Moutoussis, M. and Dolan, R.J., 2016. Computational psychiatry of ADHD: neural gain impairments across Marrian levels of analysis. Trends in neurosciences, 39(2), pp.63-73. &nbsp; Summary Response Further reading &nbsp;</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Hauser, T.U., Fiore, V.G., Moutoussis, M. and Dolan, R.J., 2016. Computational psychiatry of ADHD: neural gain impairments across Marrian levels of analysis. Trends in neurosciences , 39 (2), pp.63-73.</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1497,7 +1473,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; &nbsp; Montague, P.R., Hyman, S.E. and Cohen, J.D., 2004. Computational roles for dopamine in behavioural control. Nature, 431(7010), p.760. &nbsp; Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A.A., Veness, J., Bellemare, M.G., Graves, A., Riedmiller, M., Fidjeland, A.K., Ostrovski, G. and Petersen, S., 2015. Human-level control through deep reinforcement [&hellip;]</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Montague, P.R., Hyman, S.E. and Cohen, J.D., 2004. Computational roles for dopamine in behavioural control. Nature , 431 (7010), p.760. Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A.A., Veness, J., Bellemare, M.G., Graves, A., Riedmiller, M., Fidjeland, A.K., Ostrovski, G. and Petersen, S., 2015. Human-level control through deep reinforcement [&hellip;]</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1569,7 +1545,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; Mainen, Z.F. and Sejnowski, T.J., 1995. Reliability of spike timing in neocortical neurons. Science, 268(5216), pp.1503-1506. Brette, R., 2015. Philosophy of the spike: rate-based vs. spike-based theories of the brain. Frontiers in systems neuroscience, 9, p.151. Tiesinga, P., Fellous, J.M. and Sejnowski, T.J., 2008. Regulation of spike timing in [&hellip;]</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Mainen, Z.F. and Sejnowski, T.J., 1995. Reliability of spike timing in neocortical neurons. Science , 268 (5216), pp.1503-1506. Brette, R., 2015. Philosophy of the spike: rate-based vs. spike-based theories of the brain. Frontiers in systems neuroscience , 9 , p.151. Tiesinga, P., Fellous, J.M. and Sejnowski, T.J., 2008. Regulation [&hellip;]</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1593,7 +1569,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; Babadi, B. and Sompolinsky, H., 2014. Sparseness and expansion in sensory representations. Neuron, 83(5), pp.1213-1226. &nbsp; Olshausen, B.A. and Field, D.J., 2004. Sparse coding of sensory inputs. Current opinion in neurobiology, 14(4), pp.481-487. &nbsp; Summary Response Further reading &nbsp; Ganguli, S. and Sompolinsky, H., 2012. Compressed sensing, sparsity, and [&hellip;]</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Babadi, B. and Sompolinsky, H., 2014. Sparseness and expansion in sensory representations. Neuron , 83 (5), pp.1213-1226. Olshausen, B.A. and Field, D.J., 2004. Sparse coding of sensory inputs. Current opinion in neurobiology , 14 (4), pp.481-487. Further reading Ganguli, S. and Sompolinsky, H., 2012. Compressed sensing, sparsity, and dimensionality [&hellip;]</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1641,7 +1617,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; &nbsp; Durstewitz, D., Seamans, J.K. and Sejnowski, T.J., 2000. Neurocomputational models of working memory. Nature neuroscience, 3(11s), p.1184. Wang, X.J., 2001. Synaptic reverberation underlying mnemonic persistent activity. Trends in neurosciences, 24(8), pp.455-463. &nbsp; Durstewitz, D. and Seamans, J.K., 2006. Beyond bistability: biophysics and temporal dynamics of working memory. Neuroscience, [&hellip;]</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Durstewitz, D., Seamans, J.K. and Sejnowski, T.J., 2000. Neurocomputational models of working memory. Nature neuroscience , 3 (11s), p.1184. Wang, X.J., 2001. Synaptic reverberation underlying mnemonic persistent activity. Trends in neurosciences , 24 (8), pp.455-463. Durstewitz, D. and Seamans, J.K., 2006. Beyond bistability: biophysics and temporal dynamics of working [&hellip;]</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1665,7 +1641,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; Masland, R.H. and Martin, P.R., 2007. The unsolved mystery of vision. Current Biology, 17(15), pp.R577-R582. Summary Response Further reading Masland, R.H., 2001. Neuronal diversity in the retina. Current opinion in neurobiology, 11(4), pp.431-436. Hendry, S.H. and Calkins, D.J., 1998. Neuronal chemistry and functional organization in the primate visual system. [&hellip;]</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Masland, R.H. and Martin, P.R., 2007. The unsolved mystery of vision. Current Biology , 17 (15), pp.R577-R582. Further reading Masland, R.H., 2001. Neuronal diversity in the retina. Current opinion in neurobiology , 11 (4), pp.431-436. Hendry, S.H. and Calkins, D.J., 1998. Neuronal chemistry and functional organization in the primate [&hellip;]</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -1752,30 +1728,6 @@
     "protected": false
   },
   {
-    "ID": 1124,
-    "URL": "https://apsc450computationalneuroscience.wordpress.com/to-be-placed/",
-    "title": "To Be Placed",
-    "slug": "to-be-placed",
-    "date": "2019-01-06T20:28:04+00:00",
-    "modified": "2019-01-06T20:28:04+00:00",
-    "type": "page",
-    "page_template": "",
-    "parent": false,
-    "excerpt": "",
-    "categories": {},
-    "tags": {},
-    "discussion": {
-      "comments_open": false,
-      "comment_status": "closed",
-      "pings_open": false,
-      "ping_status": "closed",
-      "comment_count": 0
-    },
-    "author": "Greg@WM",
-    "source": "content/pages/1124-to-be-placed.html",
-    "protected": false
-  },
-  {
     "ID": 1121,
     "URL": "https://apsc450computationalneuroscience.wordpress.com/therecentexcitmentaboutneuralnetworks/",
     "title": "The recent excitement about neural networks",
@@ -1809,7 +1761,7 @@
     "type": "page",
     "page_template": "",
     "parent": false,
-    "excerpt": "<p>Preparation for this class Read &#8230; Braitenberg, Valentino 1986. Vehicles: Experiments in Synthetic Psychology. A Bradford Book. [Amazon] [SWEM] Summary Response Further reading &nbsp;</p>\n",
+    "excerpt": "<p>Preparation for this class Read … Braitenberg , Valentino 1986. Vehicles: Experiments in Synthetic Psychology. A Bradford Book. [Amazon] [ SWEM ]</p>\n",
     "categories": {},
     "tags": {},
     "discussion": {
@@ -2037,30 +1989,6 @@
     },
     "author": "Greg@WM",
     "source": "content/pages/923-syllabus.html",
-    "protected": false
-  },
-  {
-    "ID": 912,
-    "URL": "https://apsc450computationalneuroscience.wordpress.com/content/",
-    "title": "Content",
-    "slug": "content",
-    "date": "2019-01-02T15:41:16+00:00",
-    "modified": "2019-01-02T15:41:16+00:00",
-    "type": "page",
-    "page_template": "",
-    "parent": false,
-    "excerpt": "",
-    "categories": {},
-    "tags": {},
-    "discussion": {
-      "comments_open": false,
-      "comment_status": "closed",
-      "pings_open": false,
-      "ping_status": "closed",
-      "comment_count": 0
-    },
-    "author": "Greg@WM",
-    "source": "content/pages/912-content.html",
     "protected": false
   },
   {

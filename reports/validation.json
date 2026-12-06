@@ -1,13 +1,14 @@
 {
   "html_files": 131,
-  "public_pages": 90,
+  "public_pages": 87,
   "posts": 1,
   "connections_pages": 2,
   "protected_shells": 1,
   "retired_calendar_redirects": 4,
   "gallery_redirects": 25,
-  "search_entries": 93,
-  "checked_html_references": 7802,
+  "page_redirects": 3,
+  "search_entries": 90,
+  "checked_html_references": 7610,
   "external_images": [],
   "historical_missing_fragments": [],
   "errors": []
