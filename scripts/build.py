@@ -23,6 +23,9 @@ calendar_policy=json.loads((ROOT/'content/calendar-policy.json').read_text())
 post_policy=json.loads((ROOT/'content/post-policy.json').read_text())
 gallery_policy=json.loads((ROOT/'content/gallery-policy.json').read_text())
 page_policy=json.loads((ROOT/'content/page-policy.json').read_text())
+lesson_reviews=json.loads((ROOT/'content/lesson-reviews.json').read_text())
+review_routes={f'/lesson-review/{entry["slug"]}/{version}'
+               for entry in lesson_reviews for version in ('','original/','revised/')}
 page_targets={entry['path']:entry['target'] for entry in page_policy['retired']}
 gallery_targets={entry['path']:gallery_policy['current']+('#'+entry['anchor'] if entry['anchor'] else '') for entry in gallery_policy['retired']}
 retired_calendar_paths={entry['path'] for entry in calendar_policy['retired']}
@@ -63,6 +66,8 @@ connection_lessons=load_connection_lessons(ROOT)
 connection_lesson_ids={p['ID'] for p in connection_lessons}
 connection_lesson_paths={path_for(p['URL']) for p in connection_lessons}
 routes=set(by_path)|set(archive_pages)|set(connections)|retired_calendar_paths|set(gallery_targets)|set(page_targets)|{'/search/','/site-index/','/404.html'}
+assert not routes & review_routes, 'Lesson review routes must not replace course pages'
+routes.update(review_routes)
 # WordPress short URLs and old ?page_id / ?p links resolve to copied pages.
 shorts={}
 for f in (ROOT/'source').glob('public-posts-*.json'):
@@ -188,11 +193,12 @@ def post_navigation(post):
         if 0<=j<len(posts):parts.append('<div class="'+cls+'"><a href="'+posts[j]['URL']+'" rel="'+('prev' if label=='Previous' else 'next')+'">'+posts[j]['title']+'</a></div>')
     return '<nav class="navigation post-navigation" aria-label="Post navigation"><div class="nav-links">'+''.join(parts)+'</div></nav>'
 
-def render(route,title,articles,full=False,body_class='',after=''):
+def render(route,title,articles,full=False,body_class='',after='',noindex=False):
     head=template('head.html')
     page_title='Computational Neuroscience | a 400-level discussion/capstone course at William &amp; Mary' if route=='/' else title+' | Computational Neuroscience'
     head=re.sub(r'<title>.*?</title>','<title>'+page_title+'</title>',head,flags=re.S)
     head=head.replace('</head>','<link rel="stylesheet" href="assets/blocks.css"><link rel="stylesheet" href="assets/site.css"></head>')
+    if noindex:head=head.replace('</head>','<meta name="robots" content="noindex"></head>')
     header=template('header.html').replace('href="'+BASE+'"','href="'+BASE+'"')
     classes='wp-theme-pubhemingway-rewritten customizer-styles-applied '+body_class
     if full:classes+=' page-template-nosidebar-page page-template-nosidebar-page-php'
@@ -231,6 +237,32 @@ for route,note in connections.items():
     title=html.escape(note['title'])
     content='<article class="page type-page status-publish hentry"><header class="entry-header"><h1 class="entry-title">'+title+'</h1></header><div class="entry-content">'+note['body']+'</div></article>'
     render(route,title,content,False,'wp-singular page page-template-default')
+# Review copies are directly shareable, outside course navigation and search.
+# Keep their source snapshots separate from the currently assigned lesson.
+for entry in lesson_reviews:
+    assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',entry['slug'])
+    root=f'/lesson-review/{entry["slug"]}/'
+    lesson=next(p for p in catalog if p['ID']==entry['lesson_id'])
+    def review_navigation(current):
+        links=[]
+        for label,target in [('Compare versions',root),('Original',root+'original/'),('Revised',root+'revised/')]:
+            active=' aria-current="page"' if target==current else ''
+            links.append('<a href="'+BASE+target.lstrip('/')+'"'+active+'>'+label+'</a>')
+        links.append('<a href="'+BASE+entry['lesson_path'].lstrip('/')+'">Current course lesson</a>')
+        return '<nav class="lesson-review-navigation" aria-label="Lesson versions"><p><strong>Lesson review:</strong> '+' &middot; '.join(links)+'</p></nav>'
+    title=html.escape(entry['title'])
+    intro=('<article class="page hentry"><header class="entry-header"><h1 class="entry-title">Compare lesson versions</h1></header>'
+           '<div class="entry-content"><h2>'+title+'</h2>'
+           '<p>The original is the lesson saved before the '+html.escape(entry['saved_date'])+' review. The revised version includes the approved edits and suggested readings. Use the current course lesson for assigned material.</p>'
+           '<ul><li><a href="'+BASE+root.lstrip('/')+'original/">Read the original version</a></li>'
+           '<li><a href="'+BASE+root.lstrip('/')+'revised/">Read the revised version</a></li></ul>'
+           '<p>Open the two versions in separate tabs to compare them, or use the Original and Revised links above each lesson.</p></div></article>')
+    render(root,'Compare lesson versions',review_navigation(root)+intro,True,'page',noindex=True)
+    for version,label in [('original','Original version'),('revised','Revised version')]:
+        route=root+version+'/'
+        snapshot={**lesson,'source':entry[version+'_source']}
+        notice='<p class="lesson-review-status"><strong>'+label+'</strong> &mdash; saved for comparison; see the current course lesson for assigned material.</p>'
+        render(route,label+': '+title,review_navigation(route)+notice+article(snapshot),True,'page',noindex=True)
 for route,(title,items,base,page,count) in archive_pages.items():
     links=[]
     for n in range(1,count+1):links.append('<a href="'+BASE+(base if n==1 else base+'page/'+str(n)+'/').lstrip('/')+'">'+str(n)+'</a>')

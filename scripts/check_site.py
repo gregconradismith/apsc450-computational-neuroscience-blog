@@ -88,6 +88,7 @@ for f,d in docs.items():
         elif u.fragment and target in docs and unquote(u.fragment) not in docs[target].ids:
             missing_fragments.append({'page':str(f.relative_to(OUT)),'reference':value})
 catalog=json.loads((ROOT/'content/catalog.json').read_text());protected=json.loads((ROOT/'content/protected.json').read_text())
+lesson_reviews=json.loads((ROOT/'content/lesson-reviews.json').read_text())
 for p in catalog:
     path=unquote(urlsplit(p['URL']).path).strip('/')
     f=(OUT/path/'index.html').resolve()
@@ -192,6 +193,25 @@ expected_search={urlsplit(p['URL']).path.strip('/')+'/' for p in catalog}|{route
 expected_search.discard('/');expected_search.add('')
 if {p['path'] for p in index}!=expected_search:
     errors.append({'error':'Search must include every active page, post, and Connections page exactly once'})
+# Review routes retain both source versions without joining course search.
+for entry in lesson_reviews:
+    root=f'/lesson-review/{entry["slug"]}/'
+    original=ROOT/entry['original_source']
+    assert hashlib.sha256(original.read_bytes()).hexdigest()==entry['original_sha256'], 'Original review snapshot changed'
+    for version in ('original','revised'):
+        f=(OUT/root.strip('/')/version/'index.html').resolve()
+        assert f in docs and docs[f].noindex, 'Review copies must be served with noindex'
+        expected=Text();expected.feed((ROOT/entry[version+'_source']).read_text())
+        assert normalized(' '.join(expected.out))==normalized(' '.join(docs[f].content)), 'Review article must match its source snapshot'
+        assert not any(p['path']==root.lstrip('/')+version+'/' for p in index)
+        if entry['lesson_id']==3659:assert 'id="FurtherReading"' in f.read_text(), 'Preserve the opening lesson’s reading anchor'
+        local_refs={(f.parent/unquote(urlsplit(value).path)/'index.html').resolve()
+                    for tag,key,value in docs[f].refs if tag=='a' and key=='href'
+                    and not urlsplit(value).scheme and not urlsplit(value).netloc
+                    and urlsplit(value).path.endswith('/')}
+        assert {(OUT/root.strip('/')/v/'index.html').resolve() for v in ('original','revised')} <= local_refs, 'Each copy must link to both versions'
+    landing=(OUT/root.strip('/')/'index.html').resolve()
+    assert landing in docs and docs[landing].noindex
 course_targets={(OUT/urlsplit(p['URL']).path.strip('/')/'index.html').resolve() for p in catalog if p['type']=='page'}
 def local_target(page,value):
     path=urlsplit(value).path

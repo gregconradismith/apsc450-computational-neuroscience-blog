@@ -12,6 +12,12 @@ The [private reading bibliography](https://github.com/gregconradismith/computati
 
 ## Editing and publishing
 
+### Lesson review copies
+
+[Compare the opening lesson’s original and revised versions](https://gregconradismith.github.io/computational-neuroscience-blog/lesson-review/impalpability/). Each copy links to the other version and the current course lesson. Review copies use the course theme, are marked `noindex`, and stay outside course navigation and search. Publishing review copies does not replace the assigned lesson.
+
+`content/lesson-reviews.json` records the lesson, baseline Git commit, original SHA-256, and snapshot source paths under `content/lesson-reviews/`. Keep the original snapshot unchanged. Edit the revised snapshot when Greg approves further review changes. The build generates the comparison page and both version routes; the site checker verifies snapshot integrity and navigation.
+
 Edit content/pages/, content/posts/, content/connections/, content/catalog.json, templates/, theme/ and public media/. A push to main builds, checks, and deploys the site through GitHub Actions.
 
 ```sh
