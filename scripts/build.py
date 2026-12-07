@@ -24,6 +24,7 @@ post_policy=json.loads((ROOT/'content/post-policy.json').read_text())
 gallery_policy=json.loads((ROOT/'content/gallery-policy.json').read_text())
 page_policy=json.loads((ROOT/'content/page-policy.json').read_text())
 lesson_reviews=json.loads((ROOT/'content/lesson-reviews.json').read_text())
+instructor_notes=json.loads((ROOT/'content/instructor-notes.json').read_text())
 review_routes={f'/lesson-review/{entry["slug"]}/{version}'
                for entry in lesson_reviews for version in ('','original/','revised/')}
 page_targets={entry['path']:entry['target'] for entry in page_policy['retired']}
@@ -232,6 +233,10 @@ for route,post in by_path.items():
         after=post_navigation(post) if post['type']=='post' else ''
         if post['ID'] in connection_lesson_ids:
             after='<nav class="connection-lesson-navigation" aria-label="Connections"><p><a href="'+BASE+'connections/">Back to Connections</a></p></nav>'
+        # Instructor notes live in the private companion, outside lecture text.
+        notes_url=instructor_notes.get(str(post['ID']))
+        if notes_url:
+            after+='<nav class="instructor-notes-navigation" aria-label="Instructor notes"><p><a href="'+html.escape(notes_url,quote=True)+'">Instructor Notes</a></p></nav>'
         render(route,post['title'],article(post),full,body,after)
 for route,note in connections.items():
     title=html.escape(note['title'])

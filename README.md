@@ -45,3 +45,9 @@ Only the current Spring 2027 welcome announcement is published. Greg retired all
 Three empty draft pages (Scraps, To Be Placed, and Content) were retired with Greg’s approval on December 6, 2026. `content/page-policy.json` records their redirects to this course’s homepage; they are excluded from search and the site index. Empty lesson headings were removed while all populated sections and reading references were retained.
 
 Sixteen underscored lessons belong to Connections as Course explorations. Their existing URLs, titles, and full content remain intact; editable fragments are in `content/connections/lessons/`, registered by `content/connections/lessons.json`. They remain searchable once each and are grouped under Connections in the site index.
+
+## Instructor Notes
+
+Lessons with companion additions have an **Instructor Notes** link below the lecture. The notes live in `docs/instructor-notes/` in the private CN companion repository; access follows that repository’s existing permissions. `content/instructor-notes.json` maps each reviewed lesson ID to its note URL. Add a mapping only after the private note exists.
+
+Keep reading summaries, literature updates, possible activities, and editorial suggestions in those notes. The footer is generated outside the article so the existing lecture text stays intact. New notes and their footer links follow Greg’s agreed publication batch; substantive lecture changes require a separate decision.

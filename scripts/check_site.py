@@ -89,6 +89,7 @@ for f,d in docs.items():
             missing_fragments.append({'page':str(f.relative_to(OUT)),'reference':value})
 catalog=json.loads((ROOT/'content/catalog.json').read_text());protected=json.loads((ROOT/'content/protected.json').read_text())
 lesson_reviews=json.loads((ROOT/'content/lesson-reviews.json').read_text())
+instructor_notes=json.loads((ROOT/'content/instructor-notes.json').read_text())
 for p in catalog:
     path=unquote(urlsplit(p['URL']).path).strip('/')
     f=(OUT/path/'index.html').resolve()
@@ -96,6 +97,19 @@ for p in catalog:
     expected=Text();expected.feed((ROOT/p['source']).read_text())
     if normalized(' '.join(expected.out))!=normalized(' '.join(docs[f].content)):
         errors.append({'ID':p['ID'],'error':'rendered article text differs from editable source'})
+# Each reviewed lesson links once to its own private companion note, below the article.
+assert set(instructor_notes) <= {str(p['ID']) for p in catalog if p['type']=='page'}
+for p in catalog:
+    page=(OUT/unquote(urlsplit(p['URL']).path).strip('/')/'index.html').resolve()
+    rendered=page.read_text()
+    marker='class="instructor-notes-navigation"'
+    target=instructor_notes.get(str(p['ID']))
+    assert rendered.count(marker)==int(bool(target)), 'Only lessons with notes get a footer link'
+    if target:
+        assert re.fullmatch(r'https://github\.com/gregconradismith/computational-neuroscience-blog-private/blob/main/docs/instructor-notes/[a-z0-9-]+\.md',target), 'Instructor Notes must stay in the private CN companion'
+        assert rendered.index(marker)>rendered.index('</article>'), 'Keep Instructor Notes outside the lecture article'
+        assert ('a','href',target) in docs[page].refs
+        assert '>Instructor Notes</a>' in rendered
 index=json.loads((OUT/'search-index.json').read_text())
 base='https://apsc450computationalneuroscience.wordpress.com/'
 connections=load_connections(ROOT,{urlsplit(p['URL']).path for p in catalog+protected},base)
