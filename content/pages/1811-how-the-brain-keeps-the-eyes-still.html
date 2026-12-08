@@ -87,3 +87,112 @@ end</pre>
 <div></div>
 <div></div>
 </div>
+
+
+<section id="additional-resources" aria-labelledby="additional-resources-title">
+<h2 id="additional-resources-title">Additional resources</h2>
+
+<h3 id="mathematical-clarification">Mathematical clarification: stability signs and the neutral direction</h3>
+<p><strong>Correction to the two stability statements above:</strong> the stable eigenvalues of <var>I</var> − <var>W</var> have <strong>positive</strong> real parts, rather than the negative real parts stated in the earlier point- and line-attractor paragraphs. The derivation below makes the sign convention explicit.</p>
+<p>Write <var>A</var> = <var>I</var> − <var>W</var>, so the network equation is <var>τ</var><var>v</var>′ = −<var>A</var><var>v</var> + <var>f</var>. If <var>v</var><sub>*</sub> is a fixed point, <var>A</var><var>v</var><sub>*</sub> = <var>f</var>. Subtracting this equation and setting <var>η</var> = <var>v</var> − <var>v</var><sub>*</sub> gives</p>
+<p><var>τ</var><var>η</var>′ = −<var>A</var><var>η</var>.</p>
+<p>A mode with eigenvalue <var>a</var> of <var>A</var> varies as exp(−<var>a</var><var>t</var>/<var>τ</var>), so it decays when Re(<var>a</var>) &gt; 0. A unique fixed point is globally asymptotically stable when every eigenvalue satisfies that condition.</p>
+<p>For an attracting line of fixed points in this linear, constant-input model, require:</p>
+<ul>
+<li>Compatible forcing: <var>f</var> lies in the range of <var>A</var>, so a particular fixed point <var>v</var><sub>*</sub> exists.</li>
+<li>One simple zero eigenvalue, giving a one-dimensional neutral direction <var>n</var>. More generally, zero eigenvalues must be semisimple: they cannot have nontrivial Jordan blocks.</li>
+<li>Positive real parts for every other eigenvalue of <var>A</var>, so transverse perturbations decay.</li>
+</ul>
+<p>The fixed points are then <var>v</var><sub>*</sub> + <var>c</var><var>n</var>. Rank <var>N</var> − 1 alone identifies a one-dimensional nullspace; it does not guarantee transverse stability or exclude a defective zero eigenvalue. The line attracts trajectories as a set, while a displacement along it is retained. Individual points on the line are therefore not asymptotically stable.</p>
+<p>The original MATLAB script uses the opposite matrix convention, <var>M</var> = <var>W</var> − <var>I</var> = −<var>A</var>. Its stable transverse eigenvalues are negative. A line-attractor construction must also allow its intentional zero mode; rejecting every nonnegative eigenvalue can reject that mode or depend on roundoff.</p>
+
+<h3 id="matlab-reference-example">A deterministic MATLAB reference example</h3>
+<p>This additional example supplies an explicit spectrum alongside the original script. It constructs <var>M</var> = <var>Q</var> diag(0, −1, −2, −3)<var>Q</var><sup>T</sup>, with orthogonal <var>Q</var>, and compatible forcing <var>b</var> = −<var>M</var><var>x</var><sub>*</sub>. Choose <code>example = 'line'</code> or <code>example = 'point'</code>; the point case replaces the zero eigenvalue with −0.5 and draws only its unique equilibrium.</p>
+<p>Time is in seconds with <var>τ</var> = 1 s. The states are signed abstract coordinates in arbitrary units, and the symmetric matrix is an illustrative construction. The reference evaluates the exact modal solution, so it needs neither a random rejection loop nor an Euler time step.</p>
+<p><a href="assets/lessons/line-attractors/line_attractor_reference.m" download="line_attractor_reference.m">Download the MATLAB reference example</a>.</p>
+<details>
+<summary>View MATLAB reference example</summary>
+<pre><code class="language-matlab">% Deterministic point/line-attractor reference example for APSC 450.
+% Four-dimensional linear model with an explicit spectrum.
+% x is a signed abstract state, not a literal firing rate.
+% Model time t and tau are in seconds; M is dimensionless.
+clear; close all; clc
+tau = 1;
+t = linspace(0,12,601);
+Q = [1 1 1 1; 1 -1 1 -1; 1 1 -1 -1; 1 -1 -1 1]/2;
+example = 'line'; % choose 'line' or 'point'
+switch example
+    case 'line'
+        lambda = [0; -1; -2; -3];
+    case 'point'
+        lambda = [-0.5; -1; -2; -3];
+    otherwise
+        error('Choose either line or point.')
+end
+% lambda contains eigenvalues of M=W-I, not of I-W.
+M = Q*diag(lambda)*Q';
+xstar = [0.2; -0.1; 0.3; 0];
+b = -M*xstar; % compatible input: xstar is a fixed point
+q = Q(:,1);   % null direction only in the line example
+assert(norm(Q'*Q-eye(4),'fro') &lt; 1e-12)
+if strcmp(example,'line')
+    assert(norm(M*q) &lt; 1e-12)
+end
+assert(norm(M*xstar+b) &lt; 1e-12)
+
+% Columns are initial coordinates in the orthonormal eigenmode basis.
+starts = [-1.5 -0.5 0.5 1.5; 1 -1 0.6 -0.6; ...
+          0.5 0.2 -0.7 0.7; -0.3 0.5 0.2 -0.2];
+for k=1:size(starts,2)
+    x = zeros(4,length(t));
+    for j=1:length(t)
+        % Exact modal solution; no time-step stability or rejection loop.
+        x(:,j) = xstar + Q*(exp(lambda*t(j)/tau).*starts(:,k));
+    end
+    plot3(x(1,:),x(2,:),x(3,:),'LineWidth',2); hold on
+    plot3(x(1,end),x(2,end),x(3,end),'o','MarkerSize',7); hold on
+end
+if strcmp(example,'line')
+    c = [-2 2];
+    fixedLine = xstar + q*c;
+    plot3(fixedLine(1,:),fixedLine(2,:),fixedLine(3,:),'k--','LineWidth',1.5)
+else
+    % The point example has only one fixed point, not a line of equilibria.
+    plot3(xstar(1),xstar(2),xstar(3),'kd','MarkerSize',9,'MarkerFaceColor','k')
+end
+xlabel('x_1 (arbitrary units)'); ylabel('x_2 (arbitrary units)')
+zlabel('x_3 (arbitrary units)'); grid on; view(3)
+title(sprintf('Projection of a four-dimensional %s-attractor model',example))
+
+% In the line example, the line is attracting as a set. Individual points are
+% not asymptotically stable: a neutral displacement changes the stored state.
+% In the point example, every trajectory approaches the unique xstar.
+</code></pre>
+</details>
+<figure class="wp-block-image">
+<a href="assets/lessons/line-attractors/line.png"><img loading="lazy" src="assets/lessons/line-attractors/line.png" width="889" height="701" alt="Projection onto x1, x2 and x3 of a four-dimensional line-attractor model. Four trajectories approach different positions along a dashed line; circles mark their endpoints at 12 seconds."></a>
+<figcaption>Line case: trajectories approach different positions on the dashed equilibrium line. Circles mark their positions at 12 seconds. This is a three-dimensional projection of a four-dimensional illustrative model; coordinates use arbitrary units.</figcaption>
+</figure>
+<figure class="wp-block-image">
+<a href="assets/lessons/line-attractors/point.png"><img loading="lazy" src="assets/lessons/line-attractors/point.png" width="880" height="701" alt="Projection onto x1, x2 and x3 of a four-dimensional point-attractor model. Four trajectories approach one black diamond marking the unique equilibrium; circles mark their endpoints at 12 seconds."></a>
+<figcaption>Point case: all trajectories approach the unique equilibrium, marked by the black diamond. Circles mark their positions at 12 seconds. The axes again show a three-dimensional projection of signed model coordinates in arbitrary units.</figcaption>
+</figure>
+
+<h3 id="interactive-line-attractor-exercise">Interactive exploration: along and across the neutral direction</h3>
+<p>Use the <a href="https://gregconradismith.github.io/simulations/neural-integrator-simulator/">feedback-and-memory simulator</a> to connect the fixed-point geometry with dynamics:</p>
+<ol>
+<li>Choose <strong>Exact balance · neutral</strong>, then <strong>Restart trajectory</strong> and leave the input off. Compare <strong>Along difference</strong> with <strong>Across difference</strong>. Predict which perturbation persists and which relaxes. Use the short view and slow playback to follow the fast relaxation in state space.</li>
+<li>Set the pulse duration to <strong>1,000 ms</strong>, apply <strong>+ Pulse</strong>, and use <strong>Advance 100 ms</strong> repeatedly. Watch the state move while the pulse is on. After 1,000 ms the input ends; use <strong>Advance 10 s</strong> to test whether the new state persists.</li>
+<li>During the opposed input pulse, the forcing has a component along the neutral direction. Why does that produce motion rather than a fixed point? Relate this to the requirement that constant forcing lie in the range of <var>I</var> − <var>W</var>. Then compare the neutral setting with <strong>Nearly ideal · lesson settings</strong> over a long time window.</li>
+</ol>
+<p>The simulator's states are signed coordinates. The pulse is finite, and the exact balance setting is an idealized linear model; a nearly persistent trace over a short interval does not establish an exact line attractor in a biological circuit.</p>
+
+<h3 id="reading-and-evidence-guide">Reading and evidence guide</h3>
+<p>For March 2, the required reading remains Seung (1996), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC24094/"><em>How the brain keeps the eyes still</em></a>, complete article, pp. 13339–13344. The corrected one-page attractor-network handout is supporting material in <a href="../readings/">Blackboard → Course Content → Readings</a>, under March 2.</p>
+<p><strong>Optional extensions:</strong></p>
+<ul>
+<li><a href="https://mcgovern.mit.edu/wp-content/uploads/2024/05/s41583-022-00642-0.pdf">Khona and Fiete (2022), <em>Attractor and integrator networks in the brain</em></a>: focus on the evidence criteria, printed pp. 752–753. Ask what distinguishes internally generated attractor dynamics from low-dimensional activity imposed by external input. The complete review is already assigned for March 4; this is an optional preview of that discussion.</li>
+<li><a href="https://doi.org/10.1038/s41586-024-07915-x">Vinograd et al. (2024), <em>Causal evidence of a line attractor encoding an affective state</em></a>, <em>Nature</em> 634, 910–918: focus on Figure 2, its caption, and the corresponding Results on holographic activation. Targeted stimulation of model-selected populations in mouse hypothalamus tests responses along versus across a slow direction. The observed dynamics are finite, leaky and saturating, and the latent directions depend on model fitting. These results do not establish an infinite exact line or the eye-position mechanism.</li>
+</ul>
+<p><strong>Discussion:</strong> Which perturbation results support directional stability? Which conclusions still depend on the fitted model, and what would distinguish internally maintained activity from persistent external drive?</p>
+</section>
