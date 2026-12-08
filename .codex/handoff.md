@@ -1,3 +1,15 @@
+# Public-site transfer pointer — December 8, 2026
+
+Public source: `gregconradismith/apsc450-computational-neuroscience-blog`, normally checked out at `~/Git/apsc450-computational-neuroscience-blog`. The live [course site](https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/), [tentative calendar](https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/calendar-spring-2027/) and [Readings access page](https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/readings/) remain the public destinations. Public course content was last changed at `b98a1c6b6fcdf2bccce5985b04966c4ddccf0793`; this transfer update changes handoff documentation only.
+
+The current instructor handoff, Blackboard reading-access state and next action are in the [private repository handoff](https://github.com/gregconradismith/apsc450-computational-neuroscience-private/blob/main/.codex/handoff.md) and its [portable computer-transfer note](https://github.com/gregconradismith/apsc450-computational-neuroscience-private/blob/main/.codex/COMPUTER-TRANSFER-2026-12-08.md). Read those before continuing. Keep new instructor notes and verification details in that private repository; do not copy reading PDFs into this public source.
+
+CN WordPress is deprecated and serves as the arrival page for the GitHub site. The public blog remains the full course calendar and lecture home; Blackboard holds student reading access.
+
+## Historical handoff snapshots
+
+All earlier reading-access counts and workflow states below are historical. They are superseded by the current private handoff.
+
 # Current status — December 8, 2026
 
 Canonical checkout: `/Users/gregconradismith/Git/apsc450-computational-neuroscience-blog`. Public source: `gregconradismith/apsc450-computational-neuroscience-blog`. Live site: https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/ . Private instructor archive: `gregconradismith/apsc450-computational-neuroscience-private`; former companion is archived privately with a migration notice.
