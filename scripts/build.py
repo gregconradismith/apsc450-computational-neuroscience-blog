@@ -36,7 +36,26 @@ external=json.loads((ROOT/'content/external-images.json').read_text())
 media=json.loads((ROOT/'reports/media.json').read_text())
 media_files={f['file']:f for f in media['files']}
 private_materials=json.loads((ROOT/'content/private-materials.json').read_text())
-PRIVATE_READINGS='https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/READINGS.md'
+reading_access=json.loads((ROOT/'content/reading-access.json').read_text())
+READINGS_ROUTE=reading_access['readings_route']
+READING_LESSON_IDS=set(reading_access['lesson_ids'])
+GALLERY_PENDING={entry['url'] for entry in reading_access['gallery_pending_projects']}
+SITE_URL='https://gregconradismith.github.io/apsc450-computational-neuroscience-blog'
+PRIVATE_READING_REPOS={'computational-neuroscience-blog-private','apsc450-computational-neuroscience-private'}
+
+def is_private_reading(value):
+    parsed=urlsplit(value)
+    parts=unquote(parsed.path).strip('/').split('/')
+    return (parsed.hostname in {'github.com','raw.githubusercontent.com'}
+            and len(parts)>1 and parts[0]=='gregconradismith'
+            and parts[1] in PRIVATE_READING_REPOS
+            and '/docs/instructor-notes/' not in parsed.path)
+
+def readings_notice():
+    return ('<aside class="reading-access" aria-label="Reading access"><p>'
+            'If a reading is not publicly linked here, find it in '
+            '<a href="'+BASE+READINGS_ROUTE.lstrip('/')+'">'
+            'Blackboard → Course Content → Readings</a>.</p></aside>')
 
 def path_for(url):return unquote(urlsplit(url).path)
 def norm(path):return '/'+path.strip('/')+'/' if path.strip('/') else '/'
@@ -86,8 +105,14 @@ def relative(target,current):
 def rewrite_url(value,current,tag='',attribute=''):
     value=html.unescape(value)
     if not value or value.startswith(('#','data:','mailto:','tel:','javascript:')):return value
+    if is_private_reading(value):
+        # Student projects are pending a separate access decision; never imply
+        # they are assigned readings or already present in Blackboard.
+        if value in GALLERY_PENDING and current=='/gallery/':return value
+        return relative(READINGS_ROUTE,current)
     if value in shorts:
         target=legacy_aliases.get(shorts[value],shorts[value])
+        if urlsplit(target).scheme:return rewrite_url(target,current,tag,attribute)
         if target in gallery_targets:
             destination=urlsplit(gallery_targets[target])
             return relative(destination.path,current)+('#'+destination.fragment if destination.fragment else '')
@@ -99,7 +124,7 @@ def rewrite_url(value,current,tag='',attribute=''):
     if clean in external:return relative('/'+external[clean],current)
     if 'wp-content/uploads/' in parsed.path:
         file='wp-content/uploads/'+unquote(parsed.path.split('wp-content/uploads/',1)[1])
-        if file in private_materials:return private_materials[file]
+        if file in private_materials:return rewrite_url(private_materials[file],current,tag,attribute)
         if file in media_files:
             used_media.add(file)
             if args.preview and media_files[file]['bytes']>25*1024*1024:
@@ -122,8 +147,8 @@ def rewrite_url(value,current,tag='',attribute=''):
             destination=urlsplit(gallery_targets[path])
             return relative(destination.path,current)+('#'+destination.fragment if destination.fragment else '')
         if path and urlsplit(path).scheme:
-            return path+('#'+parsed.fragment if parsed.fragment else '')
-        if path == '/readings/':return PRIVATE_READINGS
+            return rewrite_url(path+('#'+parsed.fragment if parsed.fragment else ''),current,tag,attribute)
+        if path == READINGS_ROUTE:return relative(READINGS_ROUTE,current)
         if path in protected_paths:return absolute
         if path in routes:
             return relative(path,current)+('#'+parsed.fragment if parsed.fragment else '')
@@ -222,7 +247,14 @@ for route,post in by_path.items():
         title='Protected: '+post['title']
         if route == '/readings/':
             title='Readings'
-            access='<p>Readings are stored in the private course repository on GitHub.</p><p>Sign in to a GitHub account that has been granted access to the course repository. If you cannot open it, contact the professor to request access.</p><p><a href="'+PRIVATE_READINGS+'">Open the course readings on GitHub</a></p>'
+            access=('<h2 id="blackboard-readings">Blackboard → Course Content → Readings</h2>'
+                    '<p>Open this course in Blackboard, select <strong>Course Content</strong>, '
+                    'then open the single <strong>Readings</strong> item. '
+                    'Find the reading by its author, title, and year on the lecture page.</p>'
+                    '<p>Public article and resource links remain on the lecture pages. '
+                    'Use Blackboard Readings for course files that are not publicly linked here.</p>'
+                    '<p>The full <a href="'+BASE+'calendar-spring-2027/">course calendar</a> '
+                    'and lecture pages remain on this website. Consult Blackboard for assignment deadlines.</p>')
         else:
             access='<p>This content is password-protected.</p><p><a href="'+post['URL']+'">Open the protected page on WordPress</a></p>'
         content='<article class="page type-page post-password-required hentry"><header class="entry-header"><h1 class="entry-title">'+title+'</h1></header><div class="entry-content">'+access+'</div></article>'
@@ -233,6 +265,8 @@ for route,post in by_path.items():
         after=post_navigation(post) if post['type']=='post' else ''
         if post['ID'] in connection_lesson_ids:
             after='<nav class="connection-lesson-navigation" aria-label="Connections"><p><a href="'+BASE+'connections/">Back to Connections</a></p></nav>'
+        if post['ID'] in READING_LESSON_IDS:
+            after+=readings_notice()
         # Instructor notes live in the private companion, outside lecture text.
         notes_url=instructor_notes.get(str(post['ID']))
         if notes_url:
@@ -285,7 +319,7 @@ render('/404.html','Page not found','<article class="page hentry"><h1>Page not f
 # Publish no historical schedules; old bookmarks lead only to the current calendar.
 for route in retired_calendar_paths:
     target=relative(calendar_policy['current'],route)
-    canonical='https://gregconradismith.github.io/computational-neuroscience-blog'+calendar_policy['current']
+    canonical=SITE_URL+calendar_policy['current']
     redirect='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url='+target+'"><link rel="canonical" href="'+canonical+'"><title>Current course calendar</title></head><body><p>Only the current calendar is maintained. <a href="'+target+'">Open the Spring 2027 calendar</a>.</p></body></html>'
     output=OUT/route.strip('/')/'index.html'
     output.parent.mkdir(parents=True,exist_ok=True);output.write_text(redirect)
@@ -294,7 +328,7 @@ for route in retired_calendar_paths:
 for route,destination in gallery_targets.items():
     parsed=urlsplit(destination)
     target=relative(parsed.path,route)+('#'+parsed.fragment if parsed.fragment else '')
-    canonical='https://gregconradismith.github.io/computational-neuroscience-blog'+destination
+    canonical=SITE_URL+destination
     redirect='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url='+target+'"><link rel="canonical" href="'+canonical+'"><title>Gallery</title></head><body><p>Past student work is collected in the <a href="'+target+'">Gallery</a>.</p></body></html>'
     output=OUT/route.strip('/')/'index.html'
     output.parent.mkdir(parents=True,exist_ok=True);output.write_text(redirect)
@@ -302,7 +336,7 @@ for route,destination in gallery_targets.items():
 # Retired blank drafts never enter search or the site index. Bookmarks stay in CN.
 for route,destination in page_targets.items():
     target=relative(destination,route)
-    canonical='https://gregconradismith.github.io/computational-neuroscience-blog'+destination
+    canonical=SITE_URL+destination
     redirect=('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
               '<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url='+html.escape(target,quote=True)+'">'
               '<link rel="canonical" href="'+html.escape(canonical,quote=True)+'"><title>Computational Neuroscience</title></head>'

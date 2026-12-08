@@ -1,0 +1,104 @@
+{
+  "readings_route": "/readings/",
+  "blackboard_location": "Blackboard → Course Content → Readings",
+  "lesson_ids": [
+    1006,
+    1014,
+    1036,
+    1067,
+    1086,
+    1114,
+    1121,
+    1142,
+    1164,
+    1178,
+    1193,
+    1232,
+    1247,
+    1256,
+    1276,
+    1282,
+    1284,
+    1320,
+    1328,
+    1355,
+    1372,
+    1374,
+    1378,
+    1393,
+    1404,
+    1410,
+    1424,
+    1428,
+    1436,
+    1550,
+    1660,
+    1731,
+    1761,
+    1811,
+    1886,
+    1970,
+    1978,
+    1992,
+    2082,
+    2091,
+    2135,
+    2227,
+    2290,
+    2654,
+    2656,
+    2802,
+    2804,
+    2974,
+    2996,
+    3306,
+    3484,
+    3519,
+    3575,
+    3659,
+    3732,
+    3893
+  ],
+  "gallery_pending_projects": [
+    {
+      "project_anchor": "project-term-4",
+      "label": "luzriccaalyssa_finalproject_text",
+      "url": "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2023/04/Luz-Ricca2020-Something%20to%20Crow%20About%20What%20Avian%20Brains%20Can%20Tell%20Us%20About%20the%20Evolution%20of%20Intelligence.pdf"
+    },
+    {
+      "project_anchor": "project-earlier-3",
+      "label": "The 5 Facts of the Octopus Poster by Nicole Ma",
+      "url": "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/Ma2019-The%205%20Facets%20of%20the%20Octopus%20An%20Introduction%20%26%20Commentary%20on%20the%20Octopus%20in%20Peter%20Godfrey-Smiths%20Book%20Other%20Minds.pdf"
+    },
+    {
+      "project_anchor": "project-earlier-4",
+      "label": "Value in Experience: a Review of Soul of the Octopus by Sy Montgomery",
+      "url": "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/Soave2019-The%20Soul%20of%20an%20Octopus%20Review.pdf"
+    },
+    {
+      "project_anchor": "project-earlier-7",
+      "label": "Three-level discussion of Octopus consciousness by Mark Agrios",
+      "url": "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/Agrios2019-Computational%20Neuroscience%20Midterm%20Project.pdf"
+    },
+    {
+      "project_anchor": "project-earlier-8",
+      "label": "Speculation on Language and the Octopus by Sean Rogers",
+      "url": "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/Rogers2019-Other%20Minds%20Talking%203%20Levels%20of%20Speculations%20on%20Language%20and%20the%20Octopus.pdf"
+    },
+    {
+      "project_anchor": "project-earlier-9",
+      "label": "Infographic and Review of The Soul of an Octopus by Sonia Jindal",
+      "url": "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/Jindal2019-Book%20Review%20The%20Soul%20of%20an%20Octopus.pdf"
+    },
+    {
+      "project_anchor": "project-earlier-10",
+      "label": "Thoughts on Evolutionary Neuroscience by Nick LaGamma",
+      "url": "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/LaGamma2019-Thoughts%20on%20Evolutionary%20Neuroscience.pdf"
+    },
+    {
+      "project_anchor": "project-earlier-12",
+      "label": "The Real Aliens Live Under the Sea by Jessica Seidenberg",
+      "url": "https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/Seidenberg2019-The%20Real%20Aliens%20Live%20Under%20the%20Sea.pdf"
+    }
+  ]
+}

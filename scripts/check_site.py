@@ -15,7 +15,10 @@ page_policy=json.loads((ROOT/'content/page-policy.json').read_text())
 retired_page_outputs={(OUT/entry['path'].strip('/')/'index.html').resolve() for entry in page_policy['retired']}
 retired_gallery_outputs={(OUT/entry['path'].strip('/')/'index.html').resolve() for entry in gallery_policy['retired']}
 retired_calendar_outputs={(OUT/entry['path'].strip('/')/'index.html').resolve() for entry in calendar_policy['retired']}
-private_file_prefix='https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/'
+reading_access=json.loads((ROOT/'content/reading-access.json').read_text())
+gallery_pending={entry['url'] for entry in reading_access['gallery_pending_projects']}
+private_repo_names={'computational-neuroscience-blog-private','apsc450-computational-neuroscience-private'}
+private_file_prefix='https://github.com/gregconradismith/apsc450-computational-neuroscience-private/blob/main/media/'
 class Document(HTMLParser):
     def __init__(self,path):super().__init__(convert_charrefs=True);self.path=path;self.refs=[];self.ids=set();self.content=[];self.level=0;self.content_level=None;self.li_stack=[];self.connections_menu=[];self.section_level=0;self.course_fit_level=None;self.course_refs=[];self.refresh=None;self.noindex=False
     def handle_starttag(self,tag,attrs):
@@ -74,8 +77,13 @@ for f,d in docs.items():
                 errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'reviewed legacy course link was not migrated'})
             if u.hostname=='subscribe.wordpress.com' or (u.hostname=='wordpress.com' and 'footer_custom_svg' in u.query):
                 errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'obsolete WordPress interface link'})
-        if value.startswith(private_file_prefix) and value not in private_targets:
-            errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'unknown private document target'})
+        # Instructor Notes are for Greg. Student readings must use public links
+        # or the local Blackboard access page, never either private repository.
+        parts=unquote(u.path).strip('/').split('/')
+        if u.hostname in {'github.com','raw.githubusercontent.com'} and len(parts)>1 and parts[0]=='gregconradismith' and parts[1] in private_repo_names:
+            if '/docs/instructor-notes/' not in u.path:
+                kind='Gallery project file access pending' if value in gallery_pending and f== (OUT/'gallery/index.html').resolve() else 'student reading points to private GitHub'
+                errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':kind})
         if u.scheme or u.netloc:
             if tag=='img' and key=='src' and u.scheme in ['http','https']:external_images.add(value)
             continue
@@ -106,10 +114,17 @@ for p in catalog:
     target=instructor_notes.get(str(p['ID']))
     assert rendered.count(marker)==int(bool(target)), 'Only lessons with notes get a footer link'
     if target:
-        assert re.fullmatch(r'https://github\.com/gregconradismith/computational-neuroscience-blog-private/blob/main/docs/instructor-notes/[a-z0-9-]+\.md',target), 'Instructor Notes must stay in the private CN companion'
+        assert re.fullmatch(r'https://github\.com/gregconradismith/apsc450-computational-neuroscience-private/blob/main/docs/instructor-notes/[a-z0-9-]+\.md',target), 'Instructor Notes must stay in the private CN companion'
         assert rendered.index(marker)>rendered.index('</article>'), 'Keep Instructor Notes outside the lecture article'
         assert ('a','href',target) in docs[page].refs
         assert '>Instructor Notes</a>' in rendered
+for p in catalog:
+    if p['ID'] in set(reading_access['lesson_ids']):
+        page=OUT/unquote(urlsplit(p['URL']).path).strip('/')/'index.html'
+        rendered=page.read_text()
+        assert rendered.count('class="reading-access"')==1
+        assert rendered.index('class="reading-access"')>rendered.index('</article>')
+        assert 'Blackboard → Course Content → Readings' in rendered
 index=json.loads((OUT/'search-index.json').read_text())
 base='https://apsc450computationalneuroscience.wordpress.com/'
 connections=load_connections(ROOT,{urlsplit(p['URL']).path for p in catalog+protected},base)
@@ -163,7 +178,7 @@ for video in retired_videos:
     assert video['video_id'] not in gallery_source, 'Do not publish retired players or dead watch links'
     project=re.search(r'<details class="gallery-project" id="'+re.escape(video['project_anchor'])+r'">(.*?)</details>',gallery_source,re.S)
     assert project and 'The original project video is currently unavailable.' in project.group(1)
-assert set(gallery_policy['preserved_references'])-retired_video_refs <= {value for tag,key,value in source_refs.refs}, 'Gallery must retain every other original work and media link'
+assert set(gallery_policy['preserved_references'])-retired_video_refs-gallery_pending <= {value for tag,key,value in source_refs.refs}, 'Gallery must retain every other original work and media link'
 gallery_ids=re.findall(r'\bid="([^"]+)"',gallery_output.read_text())
 assert len(gallery_ids)==len(set(gallery_ids)), 'Gallery IDs must be unique'
 for entry in gallery_policy['retired']:
@@ -266,8 +281,11 @@ for lesson in connection_lessons:
 for p in protected:
     f=OUT/unquote(urlsplit(p['URL']).path).strip('/')/'index.html'
     text=f.read_text()
-    expected='https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/READINGS.md' if p['ID']==1506 else p['URL']
-    if expected not in text:errors.append({'ID':p['ID'],'error':'protected source boundary missing'})
+    if p['ID']==1506:
+        assert 'Blackboard → Course Content → Readings' in text
+        assert 'single <strong>Readings</strong> item' in text
+        assert 'GitHub account' not in text and 'Open the course readings on GitHub' not in text
+    elif p['URL'] not in text:errors.append({'ID':p['ID'],'error':'protected source boundary missing'})
 for asset in json.loads((ROOT/'reports/media.json').read_text())['files']:
     f=ROOT/'media'/asset['file']
     if hashlib.sha256(f.read_bytes()).hexdigest()!=asset['sha256']:errors.append({'file':asset['file'],'error':'media hash mismatch'})

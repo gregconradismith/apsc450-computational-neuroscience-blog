@@ -32,3 +32,10 @@ Public materials include 116 pages, 26 posts and original theme/media; private r
 - Local build and validation passed for all 165 routes and 142 source entries.
 
 - Greg confirmed authorship of seven course PDFs; public links now use their ConradiSmith-prefixed filenames. This confirmation is documented in the private companion.
+
+## Blackboard reading-access migration
+
+Current public repository: gregconradismith/apsc450-computational-neuroscience-blog
+Current public URL: https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/
+Private instructor archive: gregconradismith/apsc450-computational-neuroscience-private
+Students use Blackboard → Course Content → Readings for course files, not private GitHub. The blog remains the full calendar and lecture source. Instructor Notes stay private for Greg. Historical entries above retain the original names as an audit trail.
