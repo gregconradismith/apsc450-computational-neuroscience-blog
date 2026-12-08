@@ -1,29 +1,13 @@
 
-<h2 class="wp-block-heading">Preparation</h2>
+<h2 class="wp-block-heading">Required readings</h2>
 
-
-
-<ul class="wp-block-list">
-<li>Read pp. 165-172 of&nbsp;<a title="Goldmanetal_NeuralIntegrators" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/01/GoldmanEtAl2009-Neural%20Integrator%20Models.pdf">Goldman, Compte, and Wang (2009). &nbsp;Neural Integrator Models.</a> <a class="reading-doi" href="https://doi.org/10.1016/b978-008045046-9.01434-0">[doi: 10.1016/b978-008045046-9.01434-0]</a>&nbsp; This reading discusses neural integrators more generally. Focus on understanding Figures 1-5.</li>
-</ul>
-
-
-
-<h2 class="wp-block-heading">Additional preparation  </h2>
-
-
+<p class="wp-block-paragraph">The three readings below are assigned for the February 18/23 class meetings. Find their links in <a href="https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/readings/">Blackboard → Course Content → Readings</a>, under February 18 and 23.</p>
 
 <ul class="wp-block-list">
-<li>Read pp. 376-385 of Baer, Connors, and Paradiso (The Auditory and Vestibular Systems).  <a href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2025/02/BearEtAl2007-The%20Auditory%20and%20Vestibular%20Systems.pdf">[PDF]</a> </li>
+<li>Goldman, Compte, and Wang (2009), <em>Neural Integrator Models</em>: read pp. 165–172 and focus on Figures 1–5. This reading discusses neural integrators more generally. <a class="reading-doi" href="https://doi.org/10.1016/b978-008045046-9.01434-0">[doi: 10.1016/b978-008045046-9.01434-0]</a></li>
+<li>Bear, Connors, and Paradiso (2007), <em>Neuroscience: Exploring the Brain</em>, third edition, Chapter 11, <em>The Auditory and Vestibular Systems</em>: read pp. 376–385. These page numbers refer to the third-edition excerpt linked in Blackboard.</li>
+<li>Robinson (1989), <em>Integrating with Neurons</em>, <em>Annual Review of Neuroscience</em> 12:33–45: read pp. 33–38 and 42–44. These assigned ranges omit the <em>Models of Neural Integrators</em> section. <a class="reading-doi" href="https://doi.org/10.1146/annurev.ne.12.030189.000341">[doi: 10.1146/annurev.ne.12.030189.000341]</a></li>
 </ul>
-
-
-
-<ul class="wp-block-list">
-<li>Read pp. 33-38, 42-44 of <a title="robinson_integratingwithneurons" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/01/Robinson1989-Integrating%20with%20Neurons.pdf">Robinson (1989). Integrating with neurons. <span title="Annual review of neuroscience">Annu Rev Neurosci. </span>12:33-45.</a> <a class="reading-doi" href="https://doi.org/10.1146/annurev.ne.12.030189.000341">[doi: 10.1146/annurev.ne.12.030189.000341]</a> The page range indicates that you may skip the <em>Models of Neural Integrators</em> section, which we talked about already.</li>
-</ul>
-
-
 
 <h2 class="wp-block-heading">Overview</h2>
 
@@ -33,7 +17,7 @@
 
 
 
-<p class="wp-block-paragraph">Robinson and others did indeed discover a neural integrator that whose performance is important for the proper function of the <a href="https://en.wikipedia.org/wiki/Vestibulo–ocular_reflex">vestibulo-ocular reflex</a>.</p>
+<p class="wp-block-paragraph">Robinson and others did indeed discover a neural integrator whose performance is important for the proper function of the <a href="https://en.wikipedia.org/wiki/Vestibulo–ocular_reflex">vestibulo-ocular reflex</a>.</p>
 
 
 <div class="wp-block-image">
@@ -45,7 +29,7 @@
 
 
 
-<p class="wp-block-paragraph">Goldman, Compte, and Wang 2009 discuss neural integrators more generally, using the vestibulo-occular reflex as one example. &nbsp;Another example are <a href="https://en.wikipedia.org/wiki/Head_direction_cells">head direction cells</a> that integrate velocity signals emanating from the vestibular system. &nbsp;Goldman, Compte, and Wang 2009 use the VOR systems and head direction cells as examples of neural integrators exhibiting a &#8220;rate code&#8221; versus a &#8220;location code.&#8221;</p>
+<p class="wp-block-paragraph">Goldman, Compte, and Wang 2009 discuss neural integrators more generally, using the vestibulo-ocular reflex as one example. &nbsp;Another example is provided by <a href="https://en.wikipedia.org/wiki/Head_direction_cells">head direction cells</a> that integrate velocity signals emanating from the vestibular system. &nbsp;Goldman, Compte, and Wang 2009 use the VOR systems and head direction cells as examples of neural integrators exhibiting a &#8220;rate code&#8221; versus a &#8220;location code.&#8221;</p>
 
 
 
@@ -53,7 +37,7 @@
 
 
 
-<p class="wp-block-paragraph">Both of the required readings use differential equations to describe the activity of a population of neurons that exhibit <em>recurrent excitatory connections</em>. &nbsp;The equations written are examples of <em>Wilson-Cowan population activity models</em>, which describe</p>
+<p class="wp-block-paragraph">Goldman and colleagues and Robinson use differential equations to describe the activity of a population of neurons that exhibit <em>recurrent excitatory connections</em>. &nbsp;The equations written are examples of <em>Wilson-Cowan population activity models</em>, which describe</p>
 
 
 
@@ -63,7 +47,7 @@
 
 
 
-<p class="wp-block-paragraph">Some mathematical explanation for the form of these equations is provided in&nbsp;<a title="wilsoncowan" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/01/ConradiSmith2019-Wilson-Cowan-type%20neural%20activity%20models.pdf">these notes on Wilson-Cowan-type equations</a>, &nbsp;The readings also discuss how the integration time constant for recurrent excitatory networks is longer than the time constant for the decay of neural activity in the absence of recurrent excitation. &nbsp;<a title="postivefeedback" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/01/ConradiSmith2019-Positive%20feedback%20changes%20time%20constant%20of%20leaky%20integrator.pdf">These notes show how postive feedback changes time constant of leaky integrator.</a></p>
+<p class="wp-block-paragraph">Some mathematical explanation for the form of these equations is provided in&nbsp;<a title="wilsoncowan" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/01/ConradiSmith2019-Wilson-Cowan-type%20neural%20activity%20models.pdf">these notes on Wilson-Cowan-type equations</a>. &nbsp;The readings also discuss how the integration time constant for recurrent excitatory networks is longer than the time constant for the decay of neural activity in the absence of recurrent excitation. &nbsp;<a title="positivefeedback" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/01/ConradiSmith2019-Positive%20feedback%20changes%20time%20constant%20of%20leaky%20integrator.pdf">These notes show how positive feedback changes time constant of leaky integrator.</a></p>
 
 
 
@@ -81,7 +65,7 @@
 % 
 % Written for APSC 450 Computational Neuroscience in Spring 2023
 % 
-% Refernce: Cannon SC, Robinson DA, and Shamma S (1983). A proposed neural
+% Reference: Cannon SC, Robinson DA, and Shamma S (1983). A proposed neural
 % network for the integrator of the oculomotor system
 % 
 % Background: Goldman, M. S., Compte, A., &amp; Wang, X. J. (2009). Neural
@@ -137,28 +121,42 @@ legend({&#039;u1&#039;,&#039;u2&#039;})
 
 
 
+<h2 class="wp-block-heading">Interpreting the two-unit model</h2>
+
+<p class="wp-block-paragraph">Time <var>t</var>, the step <code>dt</code>, and <var>τ</var> are in milliseconds. The gains <var>w</var><sub>s</sub>, <var>w</var>, <var>v</var><sub>s</sub>, and <var>v</var> are dimensionless. Interpret <var>x</var><sub>1</sub> and <var>x</var><sub>2</sub> as signed opponent coordinates or deviations in arbitrary position units, not literal negative firing rates. The inputs are opposed drives in compatible arbitrary units; the code does not calibrate them to degrees or degrees per second.</p>
+
+<p class="wp-block-paragraph">Define the difference <var>d</var> = <var>x</var><sub>1</sub> − <var>x</var><sub>2</sub>. Subtracting the two model equations gives</p>
+
+<p class="wp-block-paragraph"><var>τ</var><var>d</var>′ = −(1 + <var>w</var><sub>s</sub> − <var>w</var>)<var>d</var> + (<var>v</var><sub>s</sub> − <var>v</var>)(<var>u</var><sub>1</sub> − <var>u</var><sub>2</sub>).</p>
+
+<p class="wp-block-paragraph">Opposed inputs and zero initial conditions keep <var>x</var><sub>1</sub> + <var>x</var><sub>2</sub> = 0. After the input ends, <var>d</var>′ = −[(1 + <var>w</var><sub>s</sub> − <var>w</var>)/<var>τ</var>]<var>d</var>, so the stored difference decays exponentially with retention time constant</p>
+
+<p class="wp-block-paragraph"><var>τ</var><sub>ret</sub> = <var>τ</var>/(1 + <var>w</var><sub>s</sub> − <var>w</var>) = 5/0.0001 ms = 50,000 ms = 50 s.</p>
+
+<p class="wp-block-paragraph">The 300-ms plot therefore looks nearly persistent despite the intrinsic 5-ms time constant. This is a leaky, nearly ideal integrator; exact integration would require 1 + <var>w</var><sub>s</sub> − <var>w</var> = 0. These are illustrative model parameters, not a measured physiological retention time.</p>
+
 <h2 class="wp-block-heading">Further reading</h2>
 
 
 
 <ul class="wp-block-list">
-<li><a title="arnold1992aneuralnetworkmodlofvor" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/01/ArnoldEtAl1992-A%20neural%20network%20model%20of%20the%20vestibulo-ocular%20reflex%20using%20a%20local%20synaptic%20learning%20rule.pdf">Arnold and Robinson (1992). A neural network model&nbsp;of the&nbsp;vestibulo-ocular reflex&nbsp;using a local synaptic learning rule.&nbsp;&nbsp;<span title="Philosophical transactions of the Royal Society of London. Series B, Biological sciences">Philos Trans R Soc Lond B Biol Sci</span>. 337(1281):327-30.</a> <a class="reading-doi" href="https://doi.org/10.1098/rstb.1992.0110">[doi: 10.1098/rstb.1992.0110]</a></li>
+<li><a title="arnold1992aneuralnetworkmodlofvor" href="https://doi.org/10.1098/rstb.1992.0110">Arnold and Robinson (1992). A neural network model&nbsp;of the&nbsp;vestibulo-ocular reflex&nbsp;using a local synaptic learning rule.&nbsp;&nbsp;<span title="Philosophical transactions of the Royal Society of London. Series B, Biological sciences">Philos Trans R Soc Lond B Biol Sci</span>. 337(1281):327-30.</a> <a class="reading-doi" href="https://doi.org/10.1098/rstb.1992.0110">[doi: 10.1098/rstb.1992.0110]</a></li>
 
 
 
-<li><a title="sejnowskidestexhe2009thewilson-cowan_model_36_years_later" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/01/DestexheEtAl2009-The%20WilsonCowan%20model%2C%2036%20years%20later.pdf">Destexhe, A. and Sejnowski, T.J., 2009. The Wilson–Cowan model, 36 years later. <i>Biological cybernetics</i>, <i>101</i>(1), pp.1-2.</a> <a class="reading-doi" href="https://doi.org/10.1007/s00422-009-0328-3">[doi: 10.1007/s00422-009-0328-3]</a></li>
+<li><a title="sejnowskidestexhe2009thewilson-cowan_model_36_years_later" href="https://doi.org/10.1007/s00422-009-0328-3">Destexhe, A. and Sejnowski, T.J., 2009. The Wilson–Cowan model, 36 years later. <i>Biological cybernetics</i>, <i>101</i>(1), pp.1-2.</a> <a class="reading-doi" href="https://doi.org/10.1007/s00422-009-0328-3">[doi: 10.1007/s00422-009-0328-3]</a></li>
 
 
 
-<li><a title="cannonetal1983" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/01/CannonEtAl1983-A%20proposed%20neural%20network%20for%20the%20integrator%20of%20the%20oculomotor%20system.pdf">Cannon, Robinson and Shamma (1983). &nbsp;A proposed neural network for the integrator of the oculomotor system. &nbsp;Biol Cybern. 49(2):127-36.</a> <a class="reading-doi" href="https://doi.org/10.1007/bf00320393">[doi: 10.1007/bf00320393]</a></li>
+<li><a title="cannonetal1983" href="https://doi.org/10.1007/bf00320393">Cannon, Robinson and Shamma (1983). &nbsp;A proposed neural network for the integrator of the oculomotor system. &nbsp;Biol Cybern. 49(2):127-36.</a> <a class="reading-doi" href="https://doi.org/10.1007/bf00320393">[doi: 10.1007/bf00320393]</a></li>
 
 
 
-<li><a title="front._neural_circuits_2016_branoner" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/01/BranonerEtAl2016-Ontogenetic%20Development%20of%20Vestibulo-Ocular%20Reflexes%20in%20Amphibians.pdf">Branoner, F., Chagnaud, B. P., &amp; Straka, H. (2016). Ontogenetic development of vestibulo-ocular reflexes in amphibians. <i>Frontiers in neural circuits</i>, <i>10</i>, 91.</a> <a class="reading-doi" href="https://doi.org/10.3389/fncir.2016.00091">[doi: 10.3389/fncir.2016.00091]</a></li>
+<li><a title="front._neural_circuits_2016_branoner" href="https://www.frontiersin.org/journals/neural-circuits/articles/10.3389/fncir.2016.00091/full">Branoner, F., Chagnaud, B. P., &amp; Straka, H. (2016). Ontogenetic development of vestibulo-ocular reflexes in amphibians. <i>Frontiers in neural circuits</i>, <i>10</i>, 91.</a> <a class="reading-doi" href="https://doi.org/10.3389/fncir.2016.00091">[doi: 10.3389/fncir.2016.00091]</a></li>
 
 
 
-<li><a title="jneurophysiol2004angelaki" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/01/Angelaki2004-Eyes%20on%20Target%20What%20Neurons%20Must%20do%20for%20the%20Vestibuloocular%20Reflex%20During%20Linear%20Motion.pdf">Angelaki, D. E. (2004). Eyes on target: what neurons must do for the vestibuloocular reflex during linear motion. <i>Journal of neurophysiology</i>, <i>92</i>(1), 20-35.</a> <a class="reading-doi" href="https://doi.org/10.1152/jn.00047.2004">[doi: 10.1152/jn.00047.2004]</a></li>
+<li><a title="jneurophysiol2004angelaki" href="https://doi.org/10.1152/jn.00047.2004">Angelaki, D. E. (2004). Eyes on target: what neurons must do for the vestibuloocular reflex during linear motion. <i>Journal of neurophysiology</i>, <i>92</i>(1), 20-35.</a> <a class="reading-doi" href="https://doi.org/10.1152/jn.00047.2004">[doi: 10.1152/jn.00047.2004]</a></li>
 </ul>
 
 
@@ -172,3 +170,22 @@ legend({&#039;u1&#039;,&#039;u2&#039;})
 
 
 <hr class="wp-block-separator has-alpha-channel-opacity" />
+
+
+<section aria-labelledby="additional-resources">
+<h2 class="wp-block-heading" id="additional-resources">Additional resources</h2>
+
+<h3 class="wp-block-heading">Interactive exploration: feedback and memory</h3>
+
+<p class="wp-block-paragraph"><a href="https://gregconradismith.github.io/simulations/neural-integrator-simulator/">Open the neural integrator simulator</a> to explore the two-unit model above. Apply positive or negative input pulses and adjust recurrent feedback to compare leaky integration, exact balance, and unstable growth.</p>
+
+<p class="wp-block-paragraph">Predict the response before running it. Compare the 300-ms and 100-s views: does a nearly flat short trace establish exact integration? Then perturb the state along and across the difference direction and explain why the two perturbations relax on different timescales.</p>
+
+<h3 class="wp-block-heading">Recent research and reviews (optional)</h3>
+
+<ul class="wp-block-list">
+<li><a href="https://www.nature.com/articles/s41593-024-01784-3">Vishwanathan et al. (2024). Predicting modular functions and neural coding of behavior from a synaptic wiring diagram.</a> <em>Nature Neuroscience</em> 27:2443–2454. Start with Figures 4–5 and the corresponding Results to compare recurrent circuit structure with modeled slow dynamics and physiological population data in larval zebrafish. The match depends on calibrated model parameters as well as measured wiring.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7002189/">Angelaki and Laurens (2020). The head direction cell network: attractor dynamics, integration within the navigation system, and three-dimensional properties.</a> <em>Current Opinion in Neurobiology</em> 60:136–144. Use Figures 1–2 and the sections on ring attractors and their experimental support to connect angular-velocity integration to coherent population drift. The review distinguishes theoretical mechanisms from evidence about head-direction circuits.</li>
+<li><a href="https://www.nature.com/articles/s41593-024-01766-5">Noorman et al. (2024). Maintaining and updating accurate internal representations of continuous variables with a handful of neurons.</a> <em>Nature Neuroscience</em> 27:2207–2217. An optional modeling/project extension: Figures 1–4 explore how four-neuron threshold-linear networks can represent a continuous angle. Examine the roles of precise tuning and noise before treating the model as a biological mechanism.</li>
+</ul>
+</section>
