@@ -248,6 +248,7 @@ for route,post in by_path.items():
         if route == '/readings/':
             title='Readings'
             access=('<h2 id="blackboard-readings">Blackboard → Course Content → Readings</h2>'
+                    '<p><a href="'+html.escape(reading_access['blackboard_readings_url'],quote=True)+'">Open Blackboard Readings</a> (W&amp;M sign-in required).</p>'
                     '<p>Open this course in Blackboard, select <strong>Course Content</strong>, '
                     'then open the single <strong>Readings</strong> item. '
                     'Find the reading by its author, title, and year on the lecture page.</p>'

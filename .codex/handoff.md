@@ -1,3 +1,19 @@
+# Current status — December 8, 2026
+
+Canonical checkout: `/Users/gregconradismith/Git/apsc450-computational-neuroscience-blog`. Public source: `gregconradismith/apsc450-computational-neuroscience-blog`. Live site: https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/ . Private instructor archive: `gregconradismith/apsc450-computational-neuroscience-private`; former companion is archived privately with a migration notice.
+
+Verified deployment of `cf97d71c30d3bea69eb39a8765ae6dfdcde37166` at the new root, syllabus, tentative Spring 2027 calendar, and Readings URLs: all HTTP 200, successful verify/deploy workflow 48081016077, and live bodies matching the generated site. Blackboard's existing Course Blog, Syllabus, and Calendar items now use those verified new addresses.
+
+Blackboard APSC450-01-S27 has exactly one Course Content document named Readings (`_3737504_1`). Saved Visible to students; actual Student Preview opened and displayed its 15 chronological date groups, 21 dated entries (20 distinct texts), 10 open links, and 11 pending dated entries. No private GitHub reading links or lecture modules. March 4 uses the open MIT Khona–Fiete PDF. The course itself remains Closed. Public Readings now provides a direct link to this saved document as well as the location instructions.
+
+The deprecated CN WordPress arrival page and its sole CURRENT COURSE WEBSITE menu item were updated and verified publicly at the renamed Pages address. The existing CN reading automation now targets the renamed repository/Connections URL, runs on the exact 08:00 America/New_York schedule, and still returns drafts for editorial review without publication; no duplicate was created.
+
+Private Dropbox import and media provenance are tracked in the private repository, not this public source. Instructor Notes remain private and separate from student reading access.
+
+The following older handoff entries are historical evidence; their repository names, paths, and counts describe earlier states.
+
+---
+
 # Public-site handoff
 
 Greg requested public publication and a -private companion for protected readings on December 5, 2026. The original recreation repository and PDF-containing history were renamed computational-neuroscience-blog-private, remaining private. This new public repository starts with a clean Git history and excludes all PDFs.
