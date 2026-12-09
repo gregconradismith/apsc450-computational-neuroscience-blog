@@ -293,8 +293,20 @@
       "bytes": 7245,
       "sha256": "61d9dc75b20b08637763710e6e634915473aec650b981d7e5c3d300a647485ed",
       "source": "Approved original thalamic voltage-history and signed-circuit illustration, December 9, 2026"
+    },
+    {
+      "file": "lesson-additions/place-field-sampling/figure.png",
+      "bytes": 192118,
+      "sha256": "926afacc7636b969889641c1f3d151ea5b4dc8c203b0a0a98179e8e41de0907b",
+      "source": "Approved original occupancy/rate teaching illustration adapted from the instructor four-bin example, December 9, 2026"
+    },
+    {
+      "file": "lesson-additions/place-field-sampling/figure.svg",
+      "bytes": 7374,
+      "sha256": "41f9fc219c8450c30cbabe979a30cfea93f9c9aaef9c6520ab7ecc9f4b0c8214",
+      "source": "Approved original occupancy/rate teaching illustration adapted from the instructor four-bin example, December 9, 2026"
     }
   ],
   "missing": [],
-  "total_bytes": 235028613
+  "total_bytes": 235228105
 }

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1400" viewBox="0 0 800 1400" role="img" aria-labelledby="title desc">
+<title id="title">A place-rate map needs occupancy</title>
+<desc id="desc">Invented four-bin recording. Dwell times are 1, 4, 2 and 1 seconds; spike counts are 2, 8, 12 and 2; rates are 2, 2, 6 and 2 hertz. A raw-count chart differs from a rate chart because exposure varies. Doubling bin 2 to eight seconds and sixteen spikes leaves its rate at two hertz. Unvisited bins have missing estimates, not zero rates.</desc>
+<rect width="800" height="1400" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172c3d">
+<text x="40" y="60" font-size="38" font-weight="700" text-anchor="start" fill="#172c3d">A place-rate map needs occupancy</text>
+<text x="40" y="107" font-size="29" font-weight="400" text-anchor="start" fill="#465d6b">Invented recording; four position bins</text>
+<text x="100" y="175" font-size="29" font-weight="700" text-anchor="middle" fill="#172c3d">Bin</text>
+<text x="300" y="175" font-size="29" font-weight="700" text-anchor="middle" fill="#172c3d">Time (s)</text>
+<text x="500" y="175" font-size="29" font-weight="700" text-anchor="middle" fill="#172c3d">Spikes</text>
+<text x="690" y="175" font-size="29" font-weight="700" text-anchor="middle" fill="#172c3d">Rate (Hz)</text>
+<rect x="40" y="200" width="720" height="58" rx="10" fill="#eef5fa" stroke="#ccd9e2" stroke-width="2"/>
+<text x="100" y="240" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">1</text>
+<text x="300" y="240" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">1</text>
+<text x="500" y="240" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">2</text>
+<text x="690" y="240" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">2</text>
+<rect x="40" y="268" width="720" height="58" rx="10" fill="#fafbfc" stroke="#ccd9e2" stroke-width="2"/>
+<text x="100" y="308" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">2</text>
+<text x="300" y="308" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">4</text>
+<text x="500" y="308" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">8</text>
+<text x="690" y="308" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">2</text>
+<rect x="40" y="336" width="720" height="58" rx="10" fill="#eef5fa" stroke="#ccd9e2" stroke-width="2"/>
+<text x="100" y="376" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">3</text>
+<text x="300" y="376" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">2</text>
+<text x="500" y="376" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">12</text>
+<text x="690" y="376" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">6</text>
+<rect x="40" y="404" width="720" height="58" rx="10" fill="#fafbfc" stroke="#ccd9e2" stroke-width="2"/>
+<text x="100" y="444" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">4</text>
+<text x="300" y="444" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">1</text>
+<text x="500" y="444" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">2</text>
+<text x="690" y="444" font-size="32" font-weight="400" text-anchor="middle" fill="#172c3d">2</text>
+<text x="40" y="540" font-size="32" font-weight="700" text-anchor="start" fill="#172c3d">Raw count: more spikes can mean more time</text>
+<text x="40" y="585" font-size="27" font-weight="400" text-anchor="start" fill="#465d6b">spikes</text>
+<line x1="105" y1="735" x2="735" y2="735" stroke="#7893a5" stroke-width="3"/>
+<line x1="105" y1="735" x2="105" y2="590" stroke="#7893a5" stroke-width="3"/>
+<rect x="150" y="715" width="70" height="20" rx="3" fill="#955215" stroke="#955215" stroke-width="2"/>
+<text x="185" y="702" font-size="29" font-weight="700" text-anchor="middle" fill="#172c3d">2</text>
+<text x="185" y="774" font-size="29" font-weight="400" text-anchor="middle" fill="#172c3d">1</text>
+<rect x="300" y="655" width="70" height="80" rx="3" fill="#955215" stroke="#955215" stroke-width="2"/>
+<text x="335" y="642" font-size="29" font-weight="700" text-anchor="middle" fill="#172c3d">8</text>
+<text x="335" y="774" font-size="29" font-weight="400" text-anchor="middle" fill="#172c3d">2</text>
+<rect x="450" y="615" width="70" height="120" rx="3" fill="#955215" stroke="#955215" stroke-width="2"/>
+<text x="485" y="602" font-size="29" font-weight="700" text-anchor="middle" fill="#172c3d">12</text>
+<text x="485" y="774" font-size="29" font-weight="400" text-anchor="middle" fill="#172c3d">3</text>
+<rect x="600" y="715" width="70" height="20" rx="3" fill="#955215" stroke="#955215" stroke-width="2"/>
+<text x="635" y="702" font-size="29" font-weight="700" text-anchor="middle" fill="#172c3d">2</text>
+<text x="635" y="774" font-size="29" font-weight="400" text-anchor="middle" fill="#172c3d">4</text>
+<text x="420" y="815" font-size="28" font-weight="400" text-anchor="middle" fill="#172c3d">Position bin</text>
+<text x="40" y="885" font-size="32" font-weight="700" text-anchor="start" fill="#172c3d">Rate: divide count by dwell time</text>
+<text x="40" y="930" font-size="27" font-weight="400" text-anchor="start" fill="#465d6b">Hz = spikes / second</text>
+<line x1="105" y1="1080" x2="735" y2="1080" stroke="#7893a5" stroke-width="3"/>
+<line x1="105" y1="1080" x2="105" y2="935" stroke="#7893a5" stroke-width="3"/>
+<rect x="150" y="1034.0" width="70" height="46.0" rx="3" fill="#23628c" stroke="#23628c" stroke-width="2"/>
+<text x="185" y="1021.0" font-size="29" font-weight="700" text-anchor="middle" fill="#172c3d">2</text>
+<text x="185" y="1119" font-size="29" font-weight="400" text-anchor="middle" fill="#172c3d">1</text>
+<rect x="300" y="1034.0" width="70" height="46.0" rx="3" fill="#23628c" stroke="#23628c" stroke-width="2"/>
+<text x="335" y="1021.0" font-size="29" font-weight="700" text-anchor="middle" fill="#172c3d">2</text>
+<text x="335" y="1119" font-size="29" font-weight="400" text-anchor="middle" fill="#172c3d">2</text>
+<rect x="450" y="942.0" width="70" height="138.0" rx="3" fill="#23628c" stroke="#23628c" stroke-width="2"/>
+<text x="485" y="929.0" font-size="29" font-weight="700" text-anchor="middle" fill="#172c3d">6</text>
+<text x="485" y="1119" font-size="29" font-weight="400" text-anchor="middle" fill="#172c3d">3</text>
+<rect x="600" y="1034.0" width="70" height="46.0" rx="3" fill="#23628c" stroke="#23628c" stroke-width="2"/>
+<text x="635" y="1021.0" font-size="29" font-weight="700" text-anchor="middle" fill="#172c3d">2</text>
+<text x="635" y="1119" font-size="29" font-weight="400" text-anchor="middle" fill="#172c3d">4</text>
+<text x="420" y="1160" font-size="28" font-weight="400" text-anchor="middle" fill="#172c3d">Position bin</text>
+<rect x="40" y="1205" width="720" height="155" rx="10" fill="#eef5fa" stroke="#8eafc4" stroke-width="2"/>
+<text x="65" y="1248" font-size="30" font-weight="700" text-anchor="start" fill="#172c3d">Bin 2: 4 → 8 s and 8 → 16 spikes</text>
+<text x="65" y="1290" font-size="29" font-weight="400" text-anchor="start" fill="#172c3d">Rate stays 2 Hz, despite the largest count.</text>
+<text x="65" y="1333" font-size="29" font-weight="400" text-anchor="start" fill="#172c3d">No visits? Missing estimate, not zero.</text>
+</g></svg>

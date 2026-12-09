@@ -75,5 +75,16 @@
       "model.js",
       "app.js"
     ]
+  },
+  {
+    "slug": "place-field-sampling",
+    "title": "Place-field sampling and decoding workbench",
+    "lesson": "/hippocampal-place-cells-2/",
+    "files": [
+      "index.html",
+      "styles.css",
+      "model.js",
+      "app.js"
+    ]
   }
 ]

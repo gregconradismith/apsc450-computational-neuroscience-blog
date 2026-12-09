@@ -68,6 +68,8 @@ node simulators/mauthner-integration/verify.cjs
 node simulators/mauthner-integration/verify-interaction.cjs
 node simulators/thalamic-firing/verify.cjs
 node simulators/thalamic-firing/verify-interaction.cjs
+node simulators/place-field-sampling/verify.cjs
+node simulators/place-field-sampling/verify-interaction.cjs
 python3 scripts/verify_private_links.py
 python3 scripts/build.py
 python3 scripts/check_site.py

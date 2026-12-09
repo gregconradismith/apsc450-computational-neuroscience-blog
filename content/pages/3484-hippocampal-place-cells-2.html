@@ -86,3 +86,74 @@
 <h2 class="wp-block-heading"><a href="https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/readings/">Slides used in class</a></h2>
 
 <p>The current supporting slides are in <strong>Blackboard → Course Content → Readings</strong>, under <strong>April 8 and 13, 2027</strong>.</p>
+
+<section id="additional-resources">
+<h2>Additional resources</h2>
+<p>This guide and worksheet supplement the original lesson. Kanwisher’s video remains the assigned preparation; the current CN slides remain supporting material. The further readings below are optional.</p>
+
+<h3 id="placecells-preparation">A route through the video, slides, and existing resources</h3>
+<p>Watch the assigned <a href="https://www.youtube.com/watch?v=km4203tZXnY">Nancy Kanwisher lecture, <em>6.3 — Hippocampus and Place Cells</em></a>. Then use the existing <strong>18-page CN supporting slides, <em>Local field potentials, unit recordings, and hippocampal place cells</em></strong>, in <strong>Blackboard → Course Content → Readings → April 8 and 13</strong>. See the <a href="../readings/">reading-access guide</a>. This is the current CN copy drawn from the instructor’s Unit 3 material; no additional slide set is needed.</p>
+<ol>
+<li><strong>Slides 2–8: what is measured?</strong> Identify the recording location, reference, spatial scale, and signal being analyzed. Distinguish intracellular voltage, extracellular spikes, and field potentials.</li>
+<li><strong>Slides 9–15: what is spatially selective?</strong> Follow place, grid, and head-direction responses and examples of remapping. Separate a cell’s firing selectivity from a population representation and from a proposed cognitive map.</li>
+<li><strong>Slides 16–18: what does timing add?</strong> Compare theta phase precession and replay with the time-averaged rate map. Identify which elements are recorded observations, schematic summaries, or proposed memory mechanisms.</li>
+</ol>
+<p>The two bare video links under Further Watching are <a href="https://www.youtube.com/watch?v=i9GiLBXWAHI"><em>grid cell movie</em> (Derdikman)</a> and <a href="https://www.youtube.com/watch?v=jYCR0pQLd_U"><em>Edvard and May-Britt Moser: A journey into entorhinal cortex</em> (NTNU)</a>. They remain optional, as does the Lisa Giocomo showcase already embedded above.</p>
+<p><strong>Optional reading access:</strong> the legacy “[PDF]” buttons above open the general reading-access guide. For direct legal full text, use <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6175666/">Hardcastle, Ganguli, and Giocomo (2017), <em>Cell types for our sense of location: where we are and where we are going</em></a>, or <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6516752/">Butler, Hardcastle, and Giocomo (2019), <em>Remembered reward locations restructure entorhinal spatial maps</em></a>. The former is a review; the latter is a primary entorhinal experiment. The <a href="https://www.nature.com/articles/nn.4653">Moser, Moser, and McNaughton history</a> has a publisher preview, with full access potentially requiring a subscription. The popular reward article is commentary. These optional papers are not additional assigned Blackboard readings.</p>
+
+<h3 id="placecells-measurements">Measurement is not yet a neural explanation</h3>
+<dl>
+<dt><strong>Intracellular membrane voltage</strong></dt>
+<dd>A voltage difference across one cell’s membrane, rather than an extracellular voltage at the electrode.</dd>
+<dt><strong>Extracellular units</strong></dt>
+<dd>Fast extracellular waveforms can be detected and sorted into candidate units. Sorting estimates which events belong together; contamination, missed events, and drift can affect the resulting spike train.</dd>
+<dt><strong>Local field potential (LFP)</strong></dt>
+<dd>An extracellular potential difference, often analyzed after low-pass filtering. Transmembrane currents, their geometry, tissue conduction, and the reference contribute to the measurement. Synaptic currents can be important, but an LFP is not simply the number of nearby neurons firing. Filtering alone does not identify a unique cellular generator.</dd>
+<dt><strong>ECoG and EEG</strong></dt>
+<dd>Electrocorticography records at the cortical surface; scalp EEG records farther away through additional tissue. Their spatial mixing, geometry, conductivity, and reference differ from intracranial LFP recordings. Their amplitudes are not interchangeable measures of how much a neuron fired.</dd>
+</dl>
+<p>Ask whether a polarity change could arise from geometry or reference rather than a change from excitation to inhibition. Likewise, a spectral peak or filtered rhythm does not by itself identify an endogenous oscillator. An oscillation can organize spike timing without every nearby neuron firing once on each cycle.</p>
+
+<h3 id="placecells-occupancy">Worksheet: counts, occupancy, and a place-rate estimate</h3>
+<p>For a position bin <em>i</em>, count spikes <em>N</em><sub>i</sub> and measure dwell time <em>T</em><sub>i</sub>. When <em>T</em><sub>i</sub> &gt; 0, estimate</p>
+<p style="text-align:center;font-size:1.1em"><strong>rate = spike count / dwell time</strong>, &nbsp; <em>r̂</em><sub>i</sub> = <em>N</em><sub>i</sub> / <em>T</em><sub>i</sub>.</p>
+<p>Counts divided by seconds give hertz. If the animal never visits a bin, its rate estimate is <strong>missing</strong>, not zero. An observed zero count during positive exposure is a different result.</p>
+<figure>
+<a href="../lesson-additions/place-field-sampling/figure.png"><img src="../lesson-additions/place-field-sampling/figure.png" alt="Invented four-bin recording comparing unequal dwell times, spike counts, and rates after division by dwell time. The accessible table below gives every value." width="1200" height="2100" loading="lazy" style="display:block;width:100%;max-width:800px;height:auto;margin:auto"></a>
+<figcaption>Original teaching illustration adapted from the instructor’s four-bin example. Invented values, not an experimental place field or workbench output. Counts and rates have different units; equal rates can produce different counts when occupancy differs. <a href="../lesson-additions/place-field-sampling/figure.svg">Editable SVG / larger view</a>.</figcaption>
+</figure>
+<div role="region" aria-label="Four-bin worksheet data" tabindex="0" style="overflow-x:auto;max-width:100%">
+<table style="width:100%;min-width:320px;table-layout:fixed">
+<caption>Invented four-bin recording</caption>
+<thead><tr><th scope="col" style="width:25%;white-space:normal">Bin</th><th scope="col" style="width:25%;white-space:normal">Dwell time <em>T</em> (s)</th><th scope="col" style="width:25%;white-space:normal">Spikes <em>N</em></th><th scope="col" style="width:25%;white-space:normal">Rate (Hz)</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="width:25%;white-space:normal">1</th><td>1</td><td>2</td><td>2</td></tr>
+<tr><th scope="row" style="width:25%;white-space:normal">2</th><td>4</td><td>8</td><td>2</td></tr>
+<tr><th scope="row" style="width:25%;white-space:normal">3</th><td>2</td><td>12</td><td>6</td></tr>
+<tr><th scope="row" style="width:25%;white-space:normal">4</th><td>1</td><td>2</td><td>2</td></tr>
+</tbody></table>
+</div>
+<ol>
+<li><strong>Change occupancy.</strong> Give bin 2 eight seconds and 16 spikes. Its count is now largest, but its estimated rate remains 2 Hz. Which claim about selectivity would a count map get wrong?</li>
+<li><strong>Remove evidence.</strong> Remove all visits to bin 4. Mark that estimate missing. If smoothing fills the gap, distinguish the inferred value from a direct observation. Which bins would benefit most from more visits?</li>
+<li><strong>Check alternatives.</strong> How could speed, direction, a sensory cue, reward anticipation, or one unusually long pause produce apparent spatial selectivity? Design repeated observations that distinguish at least two explanations.</li>
+<li><strong>Separate claims.</strong> Position-correlated firing, successful held-out position decoding, and a causal role in navigation are distinct claims. What behavioral manipulation or selective neural intervention would strengthen the third?</li>
+</ol>
+
+<h3 id="placecells-workbench">Explore sampling and held-out decoding</h3>
+<p>Open the <a href="../simulators/place-field-sampling/">place-field sampling workbench</a>. It extends the worksheet to a <strong>120-cm linear track with twelve 10-cm bins and eight prescribed Gaussian place-rate fields</strong>. Change training dwell times and compare counts, raw rate estimates, and the prescribed generating rates. The displayed cell’s map is one view; the decoder uses the eight-cell population.</p>
+<p>The toy observations are conditionally independent Poisson counts. Changing dwell time scales the expected count, not the prescribed rate; a finite sampled <em>N/T</em> estimate can nevertheless change by chance. Training laps and held-out test laps use separate samples. By default, training has ten laps, with 0.1 s per bin per lap except bins 5 and 6 at 0.4 s. Five test laps sample <strong>all twelve bins</strong>, once per lap, in 100-ms windows. “Laps” here organize independent samples; the model does not simulate a continuous trajectory, temporal correlations, LFP, theta, calcium fluorescence, or a navigation policy.</p>
+<p><strong>What the decoder assumes:</strong> its candidate positions are bins with positive training exposure. Raw maps remain <em>N/T</em>. For decoding only, the rate estimate is regularized as (<em>N</em> + 0.5) / (<em>T</em> + 0.1 s), corresponding to the displayed Gamma prior. Compare a uniform position prior with a prior based on training occupancy. The uniform prior matches the uniform test-position design; a training-occupancy prior may be mismatched to it. Unvisited training bins remain missing and are excluded as candidate positions; held-out windows whose true positions are unsupported still count in the all-window accuracy denominator. Read the support/evaluable totals alongside the score.</p>
+<ol>
+<li><strong>Occupancy versus firing.</strong> Increase dwell time in one bin without changing its prescribed field. Compare the sampled raw rate estimates with the <strong>Prescribed training curve</strong>; the workbench always generates Poisson count samples. How can a visually prominent count peak arise without a high underlying rate?</li>
+<li><strong>Sampling and support.</strong> Reduce training exposure, including setting a bin to zero. Explain which estimates are noisy and which are absent. Keep unsupported test positions in the assessment rather than reporting accuracy only where training happened to provide support.</li>
+<li><strong>Test generalization.</strong> Apply a test-only field-center shift while retaining the old training data and decoder. This is an imposed linear translation, with no wraparound, rather than a biological model of remapping. Compare priors and posterior uncertainty. What does a successful or failed decode establish about this statistical model, and what remains unknown about an animal’s neural readout?</li>
+</ol>
+<p>In real sequential recordings, neighboring samples can be correlated. Training/test choices and preprocessing must account for that dependence; splitting nearby time bins at random can be optimistic. That is a separate methodological question, not an effect simulated by these independent Poisson samples.</p>
+
+<h3 id="placecells-further-reading">Modern perspectives — optional</h3>
+<ul>
+<li><strong>van Bree, S., Levenstein, D., Krause, M. R., Voytek, B., and Gao, R. (2025). <a href="https://pure.mpg.de/rest/items/item_3630435_3/component/file_3630450/content">Processes and measurements: a framework for understanding neural oscillations in field potentials</a>.</strong> <em>Trends in Cognitive Sciences</em> 29(5), 448–466. Suggested focus: <strong>Figure 1</strong> and the measurement/process and field-to-neural-inference discussion (archive PDF pages 2–4 and 7). <strong>Figure 2 and PDF pages 9–10</strong> are an optional extension about measured rhythms versus oscillator mechanisms. This conceptual review distinguishes physical processes from the observations and assumptions used to infer them. It does not make a field trace a unique identifier of its neuronal generator or establish a causal role from a spectral peak. The linked open publisher proof has placeholder 2024 footers; the final article citation is 2025.</li>
+<li><strong>Sosa, M., Plitt, M. H., and Giocomo, L. M. (2025). <a href="https://www.nature.com/articles/s41593-025-01985-4">A flexible hippocampal population code for experience relative to reward</a>.</strong> <em>Nature Neuroscience</em> 28, 1497–1509. Suggested focus: <strong>Figures 1–3 and corresponding Results</strong>; <strong>Figure 7</strong> is an optional covariate/model-control extension. CA1 calcium imaging in head-fixed mice performing a virtual-reality reward-location task distinguishes track-relative and reward-relative representations, then tests held-out decoding. Compare this hippocampal measurement with the existing Butler entorhinal study. Calcium imaging/deconvolved activity is not directly recorded spike counts, and decoding does not establish that an animal uses that readout for navigation. Figure 7 removes variables from a statistical model; this is not a causal neural perturbation.</li>
+</ul>
+</section>

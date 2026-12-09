@@ -20,6 +20,8 @@ const mauthnerPath='simulators/mauthner-integration/';
 const mauthnerLessonPath='connections/mauthner-cells-from-sensory-evidence-to-escape/';
 const thalamicPath='simulators/thalamic-firing/';
 const thalamusLessonPath='thalamus-firing-mode-and-synaptic-interactions/';
+const placeFieldPath='simulators/place-field-sampling/';
+const placeLessonPath='hippocampal-place-cells-2/';
 let activeAppURL=null;
 const networkRequests=new Map();
 let appDiagnostics=null;
@@ -274,6 +276,51 @@ async function checkThalamicControls(size){
  return cases;
 }
 
+const placeFieldState=()=>evaluate(`(()=>{
+ const text=id=>document.getElementById(id).textContent;
+ const numbers=id=>(text(id).match(/\\d+/g)||[]).map(Number);
+ const rows=Array.from(document.querySelectorAll('#binTable tr')).map(row=>Array.from(row.cells).map(cell=>cell.textContent.trim()));
+ return {accuracy:Number.parseFloat(text('accuracy')),correct:numbers('correctCount'),supported:numbers('supportedCount'),unsupported:numbers('unsupportedCount'),decoded:numbers('decodedCount'),errorText:text('meanError'),supportNote:text('supportNote'),missingRateBins:rows.filter(row=>/unvisited/i.test(row[4])).length,trainingSignature:rows.map(row=>row.slice(0,7)),testTruth:rows.map(row=>row[7]),windowCounts:text('windowCounts'),selectedSupport:text('selectedSupport'),selectedTrue:Number.parseInt(text('selectedTrue')),selectedPrediction:text('selectedPrediction'),seed:Number(document.getElementById('seed').value),shift:Number(document.getElementById('shiftBins').value),prior:document.getElementById('prior').value,cell:Number(document.getElementById('cell').value),bin:Number(document.getElementById('selectedBin').value),window:Number(document.getElementById('selectedWindow').value),width:document.documentElement.scrollWidth,viewport:innerWidth};
+})()`);
+const setPlaceFieldControl=(id,value,event='change')=>evaluate(`(()=>{const e=document.getElementById(${JSON.stringify(id)});e.value=${JSON.stringify(String(value))};e.dispatchEvent(new Event(${JSON.stringify(event)},{bubbles:true}));return true})()`);
+const selectPlaceFieldPreset=value=>setPlaceFieldControl('preset',value);
+async function checkPlaceFieldControls(size){
+ const cases=[];
+ const snapshot=async name=>{
+  const state=await placeFieldState();
+  assert(Number.isFinite(state.accuracy)&&state.correct.length===2&&state.supported.length===2&&state.unsupported.length===2&&state.decoded.length===3,'Invalid place-field score/support readout: '+size+' '+name);
+  assert(state.width<=state.viewport+1,'Place-field controls caused overflow: '+size+' '+name);
+  assert(Math.abs(state.accuracy-100*state.correct[0]/state.correct[1])<0.001,'Place-field main accuracy must retain ALL test windows');
+  cases.push({name,...state});return state;
+ };
+ const baseline=await snapshot('default unequal occupancy and held-out decoding');
+ assert(baseline.correct[0]===23&&baseline.correct[1]===60&&baseline.supported[0]===60&&baseline.unsupported[0]===0&&baseline.decoded[0]===60&&baseline.decoded[2]===0,'Default place-field recording/score differs from independent model reference');
+ assert(baseline.missingRateBins===0&&/n=60/.test(baseline.errorText),'Default rate and decoded-error denominators must be explicit');
+ await setPlaceFieldControl('cell',0);let state=await snapshot('display another cell');
+ assert(state.cell===0&&state.windowCounts===baseline.windowCounts&&JSON.stringify(state.correct)===JSON.stringify(baseline.correct),'Cell selection must not resample or refit');
+ await setPlaceFieldControl('cell',3);await setPlaceFieldControl('selectedBin',0);await setPlaceFieldControl('selectedWindow',2,'input');state=await snapshot('select bin and held-out window without resampling');
+ assert(state.bin===0&&state.window===2&&JSON.stringify(state.trainingSignature)===JSON.stringify(baseline.trainingSignature),'Display selections must leave training records unchanged');
+ await setPlaceFieldControl('selectedBin',5);await setPlaceFieldControl('selectedWindow',1,'input');
+ await setPlaceFieldControl('prior','occupancy');state=await snapshot('change inference prior without changing recordings');
+ assert(state.prior==='occupancy'&&state.correct[0]===21&&state.correct[1]===60,'Occupancy-prior example must use the same held-out score denominator');
+ assert(JSON.stringify(state.trainingSignature)===JSON.stringify(baseline.trainingSignature)&&state.windowCounts===baseline.windowCounts,'Changing a prior must not generate new training/test recordings');
+ await selectPlaceFieldPreset('remapped');state=await snapshot('test-only field shift with the old fitted decoder');
+ assert(state.shift===2&&state.correct[0]===7&&state.correct[1]===60,'Default test-shift example mismatch');
+ assert(JSON.stringify(state.trainingSignature)===JSON.stringify(baseline.trainingSignature)&&JSON.stringify(state.testTruth)!==JSON.stringify(baseline.testTruth),'Test-only remapping must leave training and fitted rates unchanged');
+ await selectPlaceFieldPreset('missing');state=await snapshot('unvisited training bin remains in held-out denominator');
+ assert(state.missingRateBins===1&&state.supported[0]===55&&state.unsupported[0]===5&&state.correct[1]===60&&state.decoded[0]===60,'Missing training support must not silently remove held-out windows');
+ await setPlaceFieldControl('selectedWindow',6,'input');state=await snapshot('inspect unsupported true position');
+ assert(state.selectedTrue===6&&/unvisited/i.test(state.selectedSupport)&&Number.parseInt(state.selectedPrediction)!==6,'An unvisited bin must be missing and excluded as a decoder candidate');
+ await selectPlaceFieldPreset('noTraining');state=await snapshot('no training support gives explicit no-decodes');
+ assert(state.missingRateBins===12&&state.correct[0]===0&&state.correct[1]===60&&state.supported[0]===0&&state.unsupported[0]===60&&state.decoded[0]===0&&state.decoded[2]===60,'No-support outcomes must retain all windows and report no decoder');
+ assert(state.accuracy===0&&/unavailable.*0 decoded/i.test(state.errorText)&&state.selectedPrediction==='none','No-decodes must not fabricate a position or mean error');
+ assert(state.windowCounts===baseline.windowCounts,'Removing training support must not alter held-out raw recordings');
+ await selectPlaceFieldPreset('unequal');await evaluate("document.getElementById('resample').click()");state=await snapshot('explicit resample advances the recording seed');
+ assert(state.seed===12346&&JSON.stringify(state.trainingSignature)!==JSON.stringify(baseline.trainingSignature),'Resampling must be explicit and reproducible through its new seed');
+ await selectPlaceFieldPreset('unequal');await setPlaceFieldControl('selectedBin',5);
+ return cases;
+}
+
 try{
   for(let n=0;n<100;n++){try{if((await fetch('http://127.0.0.1:8765/')).ok)break}catch{}await wait(100)}
   const target=await request('Target.createTarget',{url:'about:blank'});
@@ -283,25 +330,32 @@ try{
   await fs.mkdir('dist/_qa',{recursive:true});
   for(const [size,width,height,mobile] of [['desktop',1440,1000,false],['mobile',390,844,true]]){
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
-    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,plasticityPath,itdPath,rfPath,creditPath,stdpPath,scalingPath,filterPath,mauthnerLessonPath,mauthnerPath,thalamusLessonPath,thalamicPath]){
-      const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isSTDP=path===stdpPath,isFilter=path===filterPath,isMauthner=path===mauthnerPath,isThalamic=path===thalamicPath,isApp=isITD||isRF||isCredit||isSTDP||isFilter||isMauthner||isThalamic;
+    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,plasticityPath,itdPath,rfPath,creditPath,stdpPath,scalingPath,filterPath,mauthnerLessonPath,mauthnerPath,thalamusLessonPath,thalamicPath,placeLessonPath,placeFieldPath]){
+      const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isSTDP=path===stdpPath,isFilter=path===filterPath,isMauthner=path===mauthnerPath,isThalamic=path===thalamicPath,isPlaceField=path===placeFieldPath,isApp=isITD||isRF||isCredit||isSTDP||isFilter||isMauthner||isThalamic||isPlaceField;
       const headingSelector=isApp?'main h1':'.entry-title,.page-title';
       activeAppURL=isApp?'http://127.0.0.1:8765/'+path:null;
       appDiagnostics=isApp?{javascriptErrors:[],resourceFailures:[]}:null;
       await send('Page.navigate',{url:'http://127.0.0.1:8765/'+path});
-      const appReady=isITD?'typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':isRF?'typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))':isSTDP?'typeof STDPModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("pairUpdate")?.textContent))':isMauthner?'typeof MauthnerModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("meanM")?.textContent))':isThalamic?'typeof ThalamicModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("testCountConditioned")?.textContent))':isFilter?'typeof SynapticModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("firstResponse")?.textContent))':'typeof CreditModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("loss")?.textContent))';
+      const appReady=isITD?'typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':isRF?'typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))':isSTDP?'typeof STDPModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("pairUpdate")?.textContent))':isMauthner?'typeof MauthnerModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("meanM")?.textContent))':isThalamic?'typeof ThalamicModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("testCountConditioned")?.textContent))':isPlaceField?'typeof PlaceFieldModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("accuracy")?.textContent))':isFilter?'typeof SynapticModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("firstResponse")?.textContent))':'typeof CreditModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("loss")?.textContent))';
       for(let n=0;n<100;n++){await wait(100);if(await evaluate('document.readyState !== "loading" && !!document.querySelector('+JSON.stringify(headingSelector)+')'+(isApp?' && location.pathname==='+JSON.stringify('/'+path)+' && '+appReady:'')))break}
       await evaluate('document.fonts.ready.then(()=>true)');await wait(300);
       const result=await evaluate('({title:document.title,heading:document.querySelector('+JSON.stringify(headingSelector)+')?.innerText,width:document.documentElement.scrollWidth,viewport:innerWidth})');
       assert(result.heading,'Missing heading: '+path);
       assert(result.width<=result.viewport+1,'Horizontal overflow: '+size+' '+path+' '+JSON.stringify(result));
       if(isApp){
-        result.simulatorCases=await (isITD?checkITDControls(size):isRF?checkRFControls(size):isSTDP?checkSTDPControls(size):isFilter?checkFilterControls(size):isMauthner?checkMauthnerControls(size):isThalamic?checkThalamicControls(size):checkCreditControls(size));
+        result.simulatorCases=await (isITD?checkITDControls(size):isRF?checkRFControls(size):isSTDP?checkSTDPControls(size):isFilter?checkFilterControls(size):isMauthner?checkMauthnerControls(size):isThalamic?checkThalamicControls(size):isPlaceField?checkPlaceFieldControls(size):checkCreditControls(size));
         assert.equal(appDiagnostics.javascriptErrors.length,0,'Simulator JavaScript errors: '+JSON.stringify(appDiagnostics.javascriptErrors));
         assert.equal(appDiagnostics.resourceFailures.length,0,'Simulator resource failures: '+JSON.stringify(appDiagnostics.resourceFailures));
         result.diagnostics=appDiagnostics;
       }
 
+      if(path===placeLessonPath){
+        await evaluate("document.querySelector('#additional-resources figure img').scrollIntoView({block:'center'})");
+        for(let n=0;n<50;n++){if(await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img');return i.complete&&i.naturalWidth>0})()"))break;await wait(100)}
+        const illustration=await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img');return {src:i.src,width:i.naturalWidth,height:i.naturalHeight,origin:location.origin}})()");
+        assert(illustration.src===illustration.origin+'/lesson-additions/place-field-sampling/figure.png'&&illustration.width===1200&&illustration.height===2100,'Place-cell illustration route/dimensions failed: '+JSON.stringify(illustration));
+        result.illustration=illustration;
+      }
       if(path===thalamusLessonPath){
         await evaluate("document.querySelector('#additional-resources figure img').scrollIntoView({block:'center'})");
         for(let n=0;n<50;n++){if(await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img');return i.complete&&i.naturalWidth>0})()"))break;await wait(100)}
@@ -368,14 +422,14 @@ try{
       if(!path&&mobile){
         assert(await evaluate('(()=>{const b=document.querySelector(".menu-toggle");b.click();const opened=getComputedStyle(document.getElementById("primary-menu")).display!=="none";b.click();return opened&&b.getAttribute("aria-expanded")==="false"})()'),'Mobile menu did not open and close');
       }
-      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||path===plasticityPath||path===scalingPath||path===mauthnerLessonPath||path===thalamusLessonPath||isApp){
+      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||path===plasticityPath||path===scalingPath||path===mauthnerLessonPath||path===thalamusLessonPath||path===placeLessonPath||isApp){
         const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.min(6500,await evaluate('document.documentElement.scrollHeight')),scale:1}});
-        await fs.writeFile('dist/_qa/'+size+'-'+(isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':isSTDP?'stdp':isFilter?'synaptic-filtering':isMauthner?'mauthner-integration':isThalamic?'thalamic-firing':path===thalamusLessonPath?'thalamus-lesson':path===mauthnerLessonPath?'mauthner-lesson':path===scalingPath?'scaling-lesson':path===plasticityPath?'stdp-lesson':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
+        await fs.writeFile('dist/_qa/'+size+'-'+(isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':isSTDP?'stdp':isFilter?'synaptic-filtering':isMauthner?'mauthner-integration':isThalamic?'thalamic-firing':isPlaceField?'place-field-sampling':path===placeLessonPath?'placecells-lesson':path===thalamusLessonPath?'thalamus-lesson':path===mauthnerLessonPath?'mauthner-lesson':path===scalingPath?'scaling-lesson':path===plasticityPath?'stdp-lesson':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
       }
       checks.push({size,path,...result});
     }
   }
-  assert.equal(checks.length,54,'Desktop/mobile target coverage must include all existing and new routes');
+  assert.equal(checks.length,58,'Desktop/mobile target coverage must include all existing and new routes');
   await fs.writeFile('dist/_qa/browser-checks.json',JSON.stringify({checks,passed:true},null,2));
   console.log(JSON.stringify({browserChecks:checks.length,passed:true}));
 }finally{chrome.kill('SIGTERM');server.kill('SIGTERM')}
