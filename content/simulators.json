@@ -1,0 +1,13 @@
+[
+  {
+    "slug": "itd-coincidence",
+    "title": "ITD and coincidence detection",
+    "lesson": "/iteraural-time-difference-coding-and-sound-localization/",
+    "files": [
+      "index.html",
+      "styles.css",
+      "model.js",
+      "app.js"
+    ]
+  }
+]

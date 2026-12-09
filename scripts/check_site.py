@@ -4,8 +4,11 @@ from urllib.parse import urlsplit, unquote
 from html.parser import HTMLParser
 import json,re,sys,hashlib,posixpath
 from connections import load_connections, load_connection_lessons
+from simulators import load_simulators
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'dist'
 errors=[];links=0;external_images=set();missing_fragments=[]
+simulators=load_simulators(ROOT)
+simulator_outputs={(OUT/app['route'].strip('/')/'index.html').resolve() for app in simulators}
 private_targets=set(json.loads((ROOT/'content/private-materials.json').read_text()).values())
 legacy_aliases=json.loads((ROOT/'content/legacy-link-aliases.json').read_text())
 calendar_policy=json.loads((ROOT/'content/calendar-policy.json').read_text())
@@ -61,7 +64,7 @@ docs={}
 for f in OUT.rglob('*.html'):
     d=Document(f);d.feed(f.read_text());docs[f.resolve()]=d
 for f,d in docs.items():
-    if f not in retired_calendar_outputs|retired_gallery_outputs|retired_page_outputs and (len(d.connections_menu)!=1 or not d.connections_menu[0][1]):
+    if f not in retired_calendar_outputs|retired_gallery_outputs|retired_page_outputs|simulator_outputs and (len(d.connections_menu)!=1 or not d.connections_menu[0][1]):
         errors.append({'page':str(f.relative_to(OUT)),'error':'Connections must appear once under Resources'})
     for tag,key,value in d.refs:
         u=urlsplit(value)
@@ -95,6 +98,26 @@ for f,d in docs.items():
         if not target.exists():errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'missing local target'})
         elif u.fragment and target in docs and unquote(u.fragment) not in docs[target].ids:
             missing_fragments.append({'page':str(f.relative_to(OUT)),'reference':value})
+# Standalone apps use their own controls, while retaining every global link/privacy check.
+for app in simulators:
+    page=(OUT/app['route'].strip('/')/'index.html').resolve()
+    if page not in docs:
+        errors.append({'page':app['route'],'error':'missing declared simulator'})
+        continue
+    for name in app['files']:
+        target=page.parent/name
+        if not target.exists() or target.read_bytes()!=(app['source_dir']/name).read_bytes():
+            errors.append({'page':app['route'],'file':name,'error':'simulator runtime differs from source'})
+    lesson=(OUT/app['lesson'].strip('/')/'index.html').resolve()
+    returns=[]
+    for tag,key,value in docs[page].refs:
+        u=urlsplit(value)
+        if tag=='a' and key=='href' and not u.scheme and not u.netloc:
+            target=(OUT/u.path.lstrip('/') if u.path.startswith('/') else page.parent/u.path)
+            if target.is_dir():target=target/'index.html'
+            returns.append(target.resolve())
+    if lesson not in returns:
+        errors.append({'page':app['route'],'error':'simulator needs a link back to its assigned lesson'})
 catalog=json.loads((ROOT/'content/catalog.json').read_text());protected=json.loads((ROOT/'content/protected.json').read_text())
 lesson_reviews=json.loads((ROOT/'content/lesson-reviews.json').read_text())
 instructor_notes=json.loads((ROOT/'content/instructor-notes.json').read_text())
@@ -190,7 +213,8 @@ for entry in gallery_policy['retired']:
     assert not (ROOT/entry['source']).exists(), 'Edit past student work only in the consolidated Gallery source'
 for f,d in docs.items():
     if f in retired_calendar_outputs|retired_gallery_outputs|retired_page_outputs:continue
-    assert f.read_text().count('id="menu-item-gallery"')==1, 'Gallery must appear once in the main navigation'
+    if f not in simulator_outputs:
+        assert f.read_text().count('id="menu-item-gallery"')==1, 'Gallery must appear once in the main navigation'
     for tag,key,value in d.refs:
         u=urlsplit(value)
         if u.scheme or u.netloc or not u.path:continue
@@ -296,7 +320,7 @@ for f in OUT.rglob('*.css'):
         if not target.exists():errors.append({'file':str(f.relative_to(OUT)),'reference':value,'error':'missing stylesheet asset'})
 assert not list(OUT.rglob('*.pdf')), 'Reading PDFs must not be in the public site'
 assert not list((ROOT/'media').rglob('*.pdf')), 'Reading PDFs must not be in public source'
-result={'html_files':len(docs),'public_pages':sum(p['type']=='page' for p in catalog),'posts':sum(p['type']=='post' for p in catalog),'connections_pages':len(connections),'connection_lessons':len(connection_lessons),'protected_shells':len(protected),'retired_calendar_redirects':len(retired_calendar_outputs),'gallery_redirects':len(retired_gallery_outputs),'page_redirects':len(retired_page_outputs),'search_entries':len(index),'checked_html_references':links,'external_images':sorted(external_images),'historical_missing_fragments':missing_fragments,'errors':errors}
+result={'html_files':len(docs),'simulators':len(simulators),'public_pages':sum(p['type']=='page' for p in catalog),'posts':sum(p['type']=='post' for p in catalog),'connections_pages':len(connections),'connection_lessons':len(connection_lessons),'protected_shells':len(protected),'retired_calendar_redirects':len(retired_calendar_outputs),'gallery_redirects':len(retired_gallery_outputs),'page_redirects':len(retired_page_outputs),'search_entries':len(index),'checked_html_references':links,'external_images':sorted(external_images),'historical_missing_fragments':missing_fragments,'errors':errors}
 (ROOT/'reports/validation.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({**result,'historical_missing_fragments':len(missing_fragments)},indent=2))
 if not errors and __import__('os').environ.get('GITHUB_ACTIONS') == 'true':

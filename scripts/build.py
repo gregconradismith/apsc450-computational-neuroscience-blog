@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from datetime import datetime
 import argparse, collections, html, json, os, posixpath, re, shutil
 from connections import load_connections, load_connection_lessons
+from simulators import load_simulators
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://apsc450computationalneuroscience.wordpress.com/'
@@ -88,6 +89,11 @@ connection_lesson_paths={path_for(p['URL']) for p in connection_lessons}
 routes=set(by_path)|set(archive_pages)|set(connections)|retired_calendar_paths|set(gallery_targets)|set(page_targets)|{'/search/','/site-index/','/404.html'}
 assert not routes & review_routes, 'Lesson review routes must not replace course pages'
 routes.update(review_routes)
+simulators=load_simulators(ROOT)
+simulator_routes={app['route'] for app in simulators}
+assert not routes & simulator_routes, 'Simulators must not replace course routes'
+assert all(app['lesson'] in by_path for app in simulators), 'Simulators must belong to existing lessons'
+routes.update(simulator_routes)
 # WordPress short URLs and old ?page_id / ?p links resolve to copied pages.
 shorts={}
 for f in (ROOT/'source').glob('public-posts-*.json'):
@@ -237,6 +243,11 @@ def render(route,title,articles,full=False,body_class='',after='',noindex=False)
 
 # All output assets are local in the default build; preview hosting has a 25 MiB file limit.
 shutil.copytree(ROOT/'theme',OUT,dirs_exist_ok=True)
+for app in simulators:
+    directory=OUT/app['route'].strip('/')
+    directory.mkdir(parents=True,exist_ok=True)
+    for name in app['files']:
+        shutil.copy2(app['source_dir']/name,directory/name)
 for file,entry in media_files.items():
     if args.preview and entry['bytes']>25*1024*1024:continue
     dest=OUT/file;dest.parent.mkdir(parents=True,exist_ok=True)
@@ -314,6 +325,8 @@ index='<article class="page hentry"><header class="entry-header"><h1 class="entr
 for kind,label in [('page','Course pages'),('post','Announcements')]:
     index+='<h2>'+label+'</h2><ul>'+''.join('<li><a href="'+p['URL']+'">'+p['title']+'</a></li>' for p in sorted(catalog,key=lambda p:html.unescape(p['title']).casefold()) if p['type']==kind and p['ID'] not in connection_lesson_ids)+'</ul>'
 index+='<h2>Connections</h2><ul>'+''.join('<li><a href="'+BASE+route.lstrip('/')+'">'+html.escape(note['title'])+'</a></li>' for route,note in connections.items())+''.join('<li><a href="'+p['URL']+'">'+p['title']+'</a></li>' for p in connection_lessons)+'</ul>'
+if simulators:
+    index+='<h2>Simulators</h2><ul>'+''.join('<li><a href="'+BASE+app['route'].lstrip('/')+'">'+html.escape(app['title'])+'</a></li>' for app in simulators)+'</ul>'
 index+='<h2>Protected pages</h2><ul>'+''.join('<li><a href="'+p['URL']+'">'+p['title']+'</a></li>' for p in protected)+'</ul></div></article>'
 render('/site-index/','Site index',index,True,'page')
 render('/404.html','Page not found','<article class="page hentry"><h1>Page not found</h1><p><a href="'+BASE+'site-index/">Browse all pages</a> or <a href="'+BASE+'search/">search this site</a>.</p></article>',True,'error404')
@@ -355,5 +368,5 @@ for route,note in connections.items():
     t=Text();t.feed(note['body']);search_index.append({'title':note['title'],'path':route.lstrip('/'),'text':' '.join(' '.join(t.text).split()),'type':'page'})
 (OUT/'search-index.json').write_text(json.dumps(search_index,ensure_ascii=False))
 (OUT/'.nojekyll').write_text('')
-(ROOT/'reports/build.json').write_text(json.dumps({'preview':args.preview,'public_pages':sum(p['type']=='page' for p in catalog),'posts':len(posts),'connections_pages':len(connections),'connection_lessons':len(connection_lessons),'protected_shells':len(protected),'archive_pages':len(archive_pages),'retired_calendar_redirects':len(retired_calendar_paths),'gallery_redirects':len(gallery_targets),'page_redirects':len(page_targets),'total_html_routes':len(routes),'copied_media':len(media_files)-len(preview_external),'oversize_preview_links':sorted(preview_external),'unresolved_original_links':sorted(missing_internal)},indent=2)+'\n')
-print(json.dumps({'html_routes':len(routes),'public_pages':sum(p['type']=='page' for p in catalog),'posts':len(posts),'protected_shells':len(protected),'archives':len(archive_pages),'media_files':len(media_files),'preview':args.preview,'oversize_preview_links':len(preview_external),'unresolved_original_links':len(missing_internal)},indent=2))
+(ROOT/'reports/build.json').write_text(json.dumps({'preview':args.preview,'public_pages':sum(p['type']=='page' for p in catalog),'posts':len(posts),'connections_pages':len(connections),'connection_lessons':len(connection_lessons),'protected_shells':len(protected),'archive_pages':len(archive_pages),'retired_calendar_redirects':len(retired_calendar_paths),'gallery_redirects':len(gallery_targets),'page_redirects':len(page_targets),'simulators':len(simulators),'total_html_routes':len(routes),'copied_media':len(media_files)-len(preview_external),'oversize_preview_links':sorted(preview_external),'unresolved_original_links':sorted(missing_internal)},indent=2)+'\n')
+print(json.dumps({'html_routes':len(routes),'simulators':len(simulators),'public_pages':sum(p['type']=='page' for p in catalog),'posts':len(posts),'protected_shells':len(protected),'archives':len(archive_pages),'media_files':len(media_files),'preview':args.preview,'oversize_preview_links':len(preview_external),'unresolved_original_links':len(missing_internal)},indent=2))

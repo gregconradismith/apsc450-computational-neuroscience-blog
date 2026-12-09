@@ -1,5 +1,6 @@
 {
-  "html_files": 137,
+  "html_files": 138,
+  "simulators": 1,
   "public_pages": 83,
   "posts": 1,
   "connections_pages": 5,
@@ -9,7 +10,7 @@
   "gallery_redirects": 29,
   "page_redirects": 3,
   "search_entries": 89,
-  "checked_html_references": 7953,
+  "checked_html_references": 7967,
   "external_images": [],
   "historical_missing_fragments": [],
   "errors": []

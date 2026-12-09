@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Explore how external timing differences, internal delays and membrane integration affect a coincidence detector.">
+  <title>ITD &amp; Coincidence · Computational Neuroscience</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app-shell">
+  <header class="page-header">
+    <div><p class="eyebrow">Computational Neuroscience · APSC 450</p><h1>Timing &amp; coincidence</h1><p class="subtitle">An external timing difference can be compensated by an internal delay.</p></div>
+    <a href="../../iteraural-time-difference-coding-and-sound-localization/#additional-resources" class="back-link">← Sound-localization lesson</a>
+  </header>
+
+  <section class="controls" aria-label="Trial parameters">
+    <div class="control-card">
+      <h2><span class="step-number">1</span> Change the sound timing</h2>
+      <label for="preset">Starting comparison</label>
+      <select id="preset"><option value="matched">Matched delays · default</option><option value="uncompensated">Uncompensated</option><option value="reversed">Reverse the acoustic delay</option><option value="narrow">Narrow integration · τ = 50 µs</option><option value="broad">Broad integration · τ = 1,000 µs</option><option value="custom" disabled>Custom parameters</option></select>
+      <label for="itd">External ITD, Δ<var>t</var> (µs)</label>
+      <input id="itd" type="number" min="-600" max="600" step="1" value="200">
+      <input id="itdSlider" type="range" min="-600" max="600" step="1" value="200" aria-label="External ITD slider">
+      <p class="hint">Δ<var>t</var> = <var>t</var><sub>R</sub> − <var>t</var><sub>L</sub>. Positive means the left input arrives at the ear first.</p>
+    </div>
+    <div class="control-card">
+      <h2><span class="step-number">2</span> Adjust the internal paths</h2>
+      <div class="field-pair">
+        <div><label for="dL">Left delay, <var>d</var><sub>L</sub> (µs)</label><input id="dL" type="number" min="0" max="1000" step="1" value="300"><input id="dLSlider" type="range" min="0" max="1000" step="1" value="300" aria-label="Left internal delay slider"></div>
+        <div><label for="dR">Right delay, <var>d</var><sub>R</sub> (µs)</label><input id="dR" type="number" min="0" max="1000" step="1" value="100"><input id="dRSlider" type="range" min="0" max="1000" step="1" value="100" aria-label="Right internal delay slider"></div>
+      </div>
+      <button id="swap">Swap internal delays</button>
+      <p class="hint">Detector arrivals are <var>a</var><sub>L</sub> = <var>t</var><sub>L</sub> + <var>d</var><sub>L</sub> and <var>a</var><sub>R</sub> = <var>t</var><sub>R</sub> + <var>d</var><sub>R</sub>. Equal arrivals maximize overlap.</p>
+    </div>
+    <div class="control-card">
+      <h2><span class="step-number">3</span> Change integration</h2>
+      <label for="tauM">Membrane time constant, <var>τ</var><sub>M</sub> (µs)</label>
+      <input id="tauM" type="number" min="20" max="2000" step="1" value="200">
+      <input id="tauMSlider" type="range" min="20" max="2000" step="1" value="200" aria-label="Membrane time constant slider">
+      <p class="fixed-setting">Synaptic decay <var>τ</var><sub>S</sub> = 50 µs · criterion <var>v</var> ≥ 1.5</p>
+      <p class="hint">Each isolated input has peak response 1. Changing <var>τ</var><sub>M</sub> rescales current amplitude to preserve that normalization, so this comparison isolates temporal overlap.</p>
+    </div>
+  </section>
+  <p id="trialStatus" class="trial-status" role="status">Full trial shown. Changing a parameter computes a new trial.</p>
+
+  <section class="readout" aria-label="Trial predictions and playback state">
+    <div><span>Compensated ITD, <var>d</var><sub>L</sub> − <var>d</var><sub>R</sub></span><output id="compensation">+200 µs</output></div>
+    <div><span>Detector mismatch, <var>a</var><sub>R</sub> − <var>a</var><sub>L</sub></span><output id="mismatch">0 µs</output></div>
+    <div><span>Full-trial peak</span><output id="peakValue">2 a.u.</output></div>
+    <div><span>First criterion crossing</span><output id="crossing">—</output></div>
+    <div><span>Replay time</span><output id="replayTime">—</output></div>
+    <div><span>Response at replay time</span><output id="responseNow">—</output></div>
+  </section>
+  <p class="criterion-note">The criterion marks a normalized coincidence score. This linear model has no spike generation or reset.</p>
+
+  <section class="playback panel" aria-label="Playback controls">
+    <div class="button-row"><button id="play" class="primary-button">Replay</button><button id="restart">Restart at t = 0</button><button id="full">Show full trial</button></div>
+    <div class="playback-settings"><div><label for="speed">Playback speed</label><select id="speed"><option value="0.00001">0.00001×</option><option value="0.0001">0.0001×</option><option value="0.001" selected>0.001×</option><option value="0.01">0.01×</option><option value="0.1">0.1×</option><option value="1">1× · physical time</option></select></div><div><label for="timeView">Response time window</label><select id="timeView"><option value="full">Full response</option><option value="arrivals">Near input arrivals</option></select></div></div>
+    <div class="scrubber"><label for="scrub">Replay position (µs)</label><input id="scrub" type="range" min="0" max="3000" step="1" value="3000"></div>
+    <p class="hint">At 0.001×, 1 ms of viewing advances the trial by 1 µs. Playback reveals one fixed trial; the full tuning curve and peak prediction remain visible.</p>
+  </section>
+
+  <div class="plot-layout">
+    <section class="panel arrivals-panel" aria-labelledby="arrivalTitle">
+      <div class="panel-heading"><h2 id="arrivalTitle">From ear to detector</h2><span>time in µs</span></div>
+      <canvas id="arrivals" width="1000" height="260" aria-label="Ear arrival times are circles; detector arrival times after internal delays are diamonds. Left and right inputs are shown on separate rows.">Ear and detector arrival diagram.</canvas>
+      <div class="legend"><span class="left">○ Left ear → ◆ detector</span><span class="right">○ Right ear → ◆ detector</span><span>horizontal span = internal delay</span></div>
+      <dl class="arrival-values"><div><dt>Left ear <var>t</var><sub>L</sub></dt><dd id="earL">500 µs</dd></div><div><dt>Right ear <var>t</var><sub>R</sub></dt><dd id="earR">700 µs</dd></div><div><dt>Left detector <var>a</var><sub>L</sub></dt><dd id="detectorL">800 µs</dd></div><div><dt>Right detector <var>a</var><sub>R</sub></dt><dd id="detectorR">800 µs</dd></div></dl>
+    </section>
+
+    <section class="panel current-panel" aria-labelledby="currentTitle">
+      <div class="panel-heading"><h2 id="currentTitle">Synaptic currents</h2><span>effective drive · a.u.</span></div>
+      <canvas id="currents" width="1000" height="280" aria-label="Left synaptic current, solid blue, and right synaptic current, dashed orange, versus time in microseconds.">Left and right synaptic current graph.</canvas>
+      <div class="legend"><span class="left">━ <var>I</var><sub>L</sub></span><span class="right">┄ <var>I</var><sub>R</sub></span></div>
+      <p class="hint">The currents begin at the detector arrival times. Their amplitude is normalization-scaled, rather than fixed when <var>τ</var><sub>M</sub> changes.</p>
+    </section>
+
+    <section class="panel membrane-panel" aria-labelledby="membraneTitle">
+      <div class="panel-heading"><h2 id="membraneTitle">Membrane response</h2><span>normalized response · a.u.</span></div>
+      <canvas id="membrane" width="1000" height="330" aria-label="Left contribution solid blue, right contribution dashed orange, total response solid dark grey, and criterion 1.5 dotted purple, versus time in microseconds.">Membrane contributions and total response graph.</canvas>
+      <div class="legend"><span class="left">━ <var>v</var><sub>L</sub></span><span class="right">┄ <var>v</var><sub>R</sub></span><span class="total">━ total <var>v</var></span><span class="criterion">┈ criterion 1.5</span><span>◆ full-trial peak</span></div>
+    </section>
+
+    <section class="panel tuning-panel" aria-labelledby="tuningTitle">
+      <div class="panel-heading"><h2 id="tuningTitle">Response versus external ITD</h2><span>full-trial peaks</span></div>
+      <canvas id="tuning" width="1000" height="330" aria-label="Peak response versus external ITD from minus 600 to plus 600 microseconds, with selected ITD marker, compensation reference, and criterion 1.5.">ITD tuning curve.</canvas>
+      <div class="legend"><span class="total">━ peak response</span><span class="selected">● selected ITD</span><span class="aligned">┄ compensated ITD</span><span class="criterion">┈ criterion 1.5</span></div>
+      <p id="tuningNote" class="hint">Positive ITD means the left ear leads.</p>
+    </section>
+  </div>
+
+  <div class="export-row"><button id="exportTrial">Export full trial CSV</button><button id="exportTuning">Export tuning CSV</button><button id="snapshot">Download PNG</button><span class="hint">Exports include parameter values. Exporting leaves playback and parameters unchanged.</span></div>
+
+  <section class="panel teaching" aria-labelledby="experimentsTitle"><h2 id="experimentsTitle">Three experiments</h2><ol>
+    <li><strong>Compensate an external delay.</strong> Keep Δ<var>t</var> = +200 µs. Compare matched delays with equal internal delays. Predict the detector arrivals before inspecting the peak response and criterion crossing.</li>
+    <li><strong>Reverse, then compensate.</strong> Reverse the acoustic delay while retaining the original internal paths. Then swap the internal delays. Which changes restore coincidence, and why does the sign of Δ<var>t</var> matter?</li>
+    <li><strong>Change the coincidence window.</strong> Compare narrow and broad integration. Inspect how the range of ITDs reaching the criterion changes. Remember that the isolated-input peak is normalized to 1 in each comparison; current amplitude changes with it.</li>
+  </ol></section>
+
+  <details class="panel model-notes"><summary>Model, normalization &amp; assumptions</summary><div class="model-content">
+    <p>This is a phenomenological linear coincidence model for comparing temporal overlap. Time and delays are in microseconds (µs). Current, membrane contributions and their sum use arbitrary normalized units.</p>
+    <h3>External and internal arrival times</h3>
+    <p class="equation"><var>t</var><sub>L</sub> = 500 + max(0, −Δ<var>t</var>), &nbsp; <var>t</var><sub>R</sub> = 500 + max(0, Δ<var>t</var>)</p>
+    <p class="equation"><var>a</var><sub>L</sub> = <var>t</var><sub>L</sub> + <var>d</var><sub>L</sub>, &nbsp; <var>a</var><sub>R</sub> = <var>t</var><sub>R</sub> + <var>d</var><sub>R</sub></p>
+    <p>The common 500-µs offset only positions the inputs within the displayed trial. Detector coincidence requires Δ<var>t</var> = <var>d</var><sub>L</sub> − <var>d</var><sub>R</sub>. The residual mismatch is <var>a</var><sub>R</sub> − <var>a</var><sub>L</sub> = Δ<var>t</var> + <var>d</var><sub>R</sub> − <var>d</var><sub>L</sub>.</p>
+    <h3>Synaptic current and leaky integration</h3>
+    <p>Each detector arrival starts an exponential current. For elapsed time <var>s</var> ≥ 0 after that arrival:</p>
+    <p class="equation"><var>I</var>(<var>s</var>) = <var>C</var> exp(−<var>s</var>/<var>τ</var><sub>S</sub>), &nbsp; <var>τ</var><sub>M</sub><var>v</var><sub>i</sub>′ = −<var>v</var><sub>i</sub> + <var>I</var><sub>i</sub></p>
+    <p>Before the arrival, the contribution is zero. When the two time constants differ, the exact single-input response is</p>
+    <p class="equation"><var>v</var><sub>i</sub>(<var>s</var>) = [<var>C</var><var>τ</var><sub>S</sub>/(<var>τ</var><sub>M</sub> − <var>τ</var><sub>S</sub>)] [exp(−<var>s</var>/<var>τ</var><sub>M</sub>) − exp(−<var>s</var>/<var>τ</var><sub>S</sub>)]</p>
+    <p>At equal time constants <var>τ</var><sub>M</sub> = <var>τ</var><sub>S</sub> = <var>τ</var>, the continuous limit is <var>v</var><sub>i</sub>(<var>s</var>) = <var>C</var>(<var>s</var>/<var>τ</var>) exp(−<var>s</var>/<var>τ</var>).</p>
+    <p>The current scale <var>C</var> is chosen separately for each <var>τ</var><sub>M</sub> so the isolated single-input peak equals 1. Aligned inputs therefore give a total peak of 2. The fixed criterion 1.5 is an operational comparison; it does not generate spikes or reset the membrane. Current amplitude for this trial: <output id="currentScale">—</output> a.u.</p>
+    <p>Peaks and first criterion crossings are found from the exact response, independently of animation frames and graph samples. The tuning curve samples external ITDs every 10 µs; the selected trial's marker uses its exact ITD. No noise, frequency/phase coding, inhibition or explicit dendritic compartments are included. The parameters illustrate timing relationships and are not a fitted MSO neuron.</p>
+    <p>For biological mechanisms and the assigned readings, return to the <a href="../../iteraural-time-difference-coding-and-sound-localization/#additional-resources">course lesson</a>. A related mechanistic study is <a href="https://doi.org/10.1038/30505">Agmon-Snir, Carr and Rinzel (1998), <em>The role of dendrites in auditory coincidence detection</em></a>; the present app uses a simpler single integration variable.</p>
+  </div></details>
+
+  <footer><a href="../../">Computational Neuroscience course home</a><span>Greg Conradi Smith · William &amp; Mary</span></footer>
+</main>
+<script src="model.js"></script><script src="app.js"></script>
+</body></html>

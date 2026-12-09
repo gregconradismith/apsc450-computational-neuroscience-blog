@@ -103,3 +103,44 @@
 
 <figure class="wp-block-image alignnone size-full wp-image-1871"><img data-attachment-id="1871" data-permalink="https://apsc450computationalneuroscience.wordpress.com/iteraural-time-difference-coding-and-sound-localization/coincidencedetection/" data-orig-file="https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/coincidencedetection.png" data-orig-size="878,1047" data-comments-opened="1" data-image-title="CoincidenceDetection" data-image-description="" data-image-caption="&lt;p&gt;From Intracellular Communication by John Rinzel, Chapter 6 of Computational Cell Biology by Fall et al. 2001.&lt;/p&gt;
 " data-large-file="https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/coincidencedetection.png?w=859" src="https://apsc450computationalneuroscience.wordpress.com/wp-content/uploads/2019/02/coincidencedetection.png" alt="CoincidenceDetection" class="wp-image-1871" /><figcaption class="wp-element-caption">From Intracellular Communication by John Rinzel, Chapter 6 of Computational Cell Biology by Fall et al. 2001.</figcaption></figure>
+
+
+<section id="additional-resources" aria-labelledby="additional-resources-title">
+<h2 class="wp-block-heading" id="additional-resources-title">Additional resources</h2>
+
+<h3 class="wp-block-heading" id="preparation-and-resources">Preparation and resource guide</h3>
+<p class="wp-block-paragraph">For March 9, find the two assigned readings in <a href="../readings/">Blackboard → Course Content → Readings</a>:</p>
+<ul class="wp-block-list">
+<li>Bear, Connors, and Paradiso (2007), <em>Neuroscience: Exploring the Brain</em>, third edition, Chapter 11, <em>The Auditory and Vestibular Systems</em>: pp. 363–372. These page numbers refer to the third-edition excerpt in Blackboard.</li>
+<li>Carr (1993), <em>Processing of temporal information in the brain</em>, <em>Annual Review of Neuroscience</em> 16:223–243: the complete review.</li>
+</ul>
+<p class="wp-block-paragraph">Source note for the coincidence-detection figure above: John Rinzel (2002), <a href="https://link.springer.com/chapter/10.1007/978-0-387-22459-6_6"><em>Intercellular Communication</em></a>, Chapter 6, pp. 140–169, in C. P. Fall, E. S. Marland, J. M. Wagner, and J. J. Tyson (eds.), <em>Computational Cell Biology</em>, Springer. The displayed illustration is Figure 6.9.</p>
+<p class="wp-block-paragraph">For the comparative research context, see <a href="https://ccebh.umd.edu/facultyprofile/carr/catherine">Catherine Carr’s University of Maryland research profile</a>.</p>
+
+<h3 class="wp-block-heading" id="timing-guide">A quantitative timing guide</h3>
+<p class="wp-block-paragraph">Define the external interaural time difference as Δ<var>t</var> = <var>t</var><sub>R</sub> − <var>t</var><sub>L</sub>, where <var>t</var><sub>L</sub> and <var>t</var><sub>R</sub> are the sound’s arrival times at the left and right ears. A positive Δ<var>t</var> means that the left ear receives the sound first.</p>
+<p class="wp-block-paragraph">The circuit adds internal delays <var>d</var><sub>L</sub> and <var>d</var><sub>R</sub>. Simultaneous arrival at a coincidence detector requires</p>
+<p class="wp-block-paragraph"><var>t</var><sub>L</sub> + <var>d</var><sub>L</sub> = <var>t</var><sub>R</sub> + <var>d</var><sub>R</sub>, so <var>d</var><sub>L</sub> − <var>d</var><sub>R</sub> = Δ<var>t</var>.</p>
+<p class="wp-block-paragraph">For example, <var>t</var><sub>L</sub> = 0 μs, <var>t</var><sub>R</sub> = 200 μs, <var>d</var><sub>L</sub> = 300 μs, and <var>d</var><sub>R</sub> = 100 μs bring both inputs to the detector at 300 μs. The external timing difference and the compensating internal delay difference are distinct quantities.</p>
+<p class="wp-block-paragraph">For two point receivers separated by distance <var>d</var>, a far-field source and straight sound paths give the approximation</p>
+<p class="wp-block-paragraph">Δ<var>t</var> ≈ <var>d</var> sin <var>θ</var>/<var>c</var>,</p>
+<p class="wp-block-paragraph">with <var>θ</var> measured toward the left from straight ahead and sound speed <var>c</var>. Illustrative values <var>d</var> = 0.18 m and <var>c</var> = 343 m/s give a maximum magnitude of about 525 μs, and about 262 μs at 30°. This point-receiver calculation omits diffraction and head filtering; its maximum is not an anatomical constant for real heads or different species.</p>
+<p class="wp-block-paragraph">Keep the time scales distinct. Rinzel’s Figure 6.9 above shows generic coincidence detection at offsets of −40, −10, and 0 <em>milliseconds</em>, with a 20-ms scale bar. It illustrates the mechanism of temporal summation. Auditory submillisecond precision requires examining the relevant synapses, membrane properties, and circuit timing at their own scales.</p>
+<p class="wp-block-paragraph">Also separate the computation from its implementation. An avian delay-line map is an instructive realization of the Jeffress idea. Compare it with the evidence for internal delays, precisely timed excitation and inhibition, and population readout in mammalian circuits. A common sensitivity to binaural timing does not establish identical anatomy or an identical code across species.</p>
+
+<h3 class="wp-block-heading" id="itd-coincidence-simulator">Interactive exploration: delays and coincidence</h3>
+<p class="wp-block-paragraph">Open the <a href="../simulators/itd-coincidence/">ITD and coincidence simulator</a> to compare external timing, compensating internal delays, and the membrane integration window.</p>
+<p class="wp-block-paragraph">The initial example uses Δ<var>t</var> = 200 μs, <var>d</var><sub>L</sub> = 300 μs, <var>d</var><sub>R</sub> = 100 μs, membrane time constant <var>τ</var><sub>m</sub> = 200 μs, and synaptic time constant <var>τ</var><sub>s</sub> = 50 μs. A single input’s peak excitatory postsynaptic potential (EPSP) is normalized to 1; two identical, aligned inputs peak at 2. The level 1.5 defines an operational coincidence criterion. These are illustrative teaching parameters, with no biological fit or noise included.</p>
+<ol class="wp-block-list">
+<li>Predict the two arrival times at the detector before running the default example. Explain why the positive external ITD requires the longer internal delay on the left.</li>
+<li>Reverse the external ITD while keeping the internal delays fixed. Then exchange the internal delays and test your prediction about restored coincidence.</li>
+<li>Keep the input timing fixed and compare smaller and larger membrane time constants. Sweep the external ITD and compare the range of delays whose peak EPSP reaches the 1.5 criterion. Relate the coincidence window to temporal integration.</li>
+</ol>
+
+<h3 class="wp-block-heading" id="modern-reading-pair">Modern perspectives (optional)</h3>
+<ul class="wp-block-list">
+<li>Keine and Englitz (2025), <a href="https://www.frontiersin.org/journals/cellular-neuroscience/articles/10.3389/fncel.2025.1568506/full"><em>Cellular and synaptic specializations for sub-millisecond precision in the mammalian auditory brainstem</em></a>, <em>Frontiers in Cellular Neuroscience</em> 19:1568506. Focus on the <em>Medial superior olive</em> subsection, Figure 1, and the MSO column of Table 1. Ask which cellular and synaptic properties preserve timing and which shape binaural responses; the origins of internal delays and the precise role of inhibition remain active questions. Species and developmental stage matter when interpreting the physiological values.</li>
+<li>Undurraga, Luke, Van Yper, Monaghan, and McAlpine (2024), <a href="https://research-management.mq.edu.au/ws/portalfiles/portal/340897935/340308308.pdf"><em>The neural representation of an auditory spatial cue in the primate cortex</em></a>, <em>Current Biology</em> 34:2162–2174.e5, doi:10.1016/j.cub.2024.04.034. Focus on Figures 1 and 4 and the corresponding Results. Compare aggregate human cortical EEG/MEG responses with perceptual judgments about artificial headphone ITDs, including delays outside the natural range. These population measurements and model-inferred tuning do not identify a human MSO microcircuit or establish one universal mammalian code.</li>
+</ul>
+<p class="wp-block-paragraph">Both entries are optional extensions. Ashida and Carr (2011), already listed above, remains an optional comparative resource. Bear and Carr (1993) remain the March 9 preparation.</p>
+</section>

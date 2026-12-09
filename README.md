@@ -51,3 +51,14 @@ Sixteen underscored lessons belong to Connections as Course explorations. Their 
 Lessons with companion additions have an **Instructor Notes** link below the lecture. The notes live in `docs/instructor-notes/` in the private `apsc450-computational-neuroscience-private` repository; access follows that repository’s existing permissions. `content/instructor-notes.json` maps each reviewed lesson ID to its note URL. Add a mapping only after the private note exists.
 
 Keep reading summaries, literature updates, possible activities, and editorial suggestions in those notes. The footer is generated outside the article so the existing lecture text stays intact. New notes and their footer links follow Greg’s agreed publication batch; substantive lecture changes require a separate decision.
+
+## CN simulators
+
+Standalone course apps live in `simulators/`, registered in `content/simulators.json`. The build copies only declared runtime files to their `/simulators/<slug>/` routes; original course pages keep their existing templates. Every app links back to its assigned CN lesson and receives the same global link/privacy checks, plus exact runtime-byte verification. ITD model and interaction suites run in Pages CI. Local checks:
+
+```sh
+node simulators/itd-coincidence/verify.cjs
+node simulators/itd-coincidence/verify-interaction.cjs
+python3 scripts/build.py
+python3 scripts/check_site.py
+```
