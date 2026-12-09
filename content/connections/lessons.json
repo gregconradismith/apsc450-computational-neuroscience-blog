@@ -1,6 +1,6 @@
 {
   "title": "Course explorations",
-  "reason": "Greg requested these 16 underscored lessons in Connections on December 6, 2026. Existing titles and URLs stay unchanged; Random Scraps is excluded.",
+  "reason": "Greg requested these 16 underscored lessons in Connections on December 6, 2026. Existing titles and URLs stay unchanged; Random Scraps is excluded. Greg approved a new optional Mauthner-cell exploration on December 9, 2026; it has no assigned calendar date.",
   "lessons": [
     {
       "ID": 1550,
@@ -129,6 +129,13 @@
       "original_source": "content/pages/1114-_-template.html",
       "source": "content/connections/lessons/1114-_-template.html",
       "sha256": "67d88fb191e670e135f649e3932b82d27193e0037460de322a1ea82aed5ea57b"
+    },
+    {
+      "ID": 2026004,
+      "title": "Mauthner cells: from sensory evidence to escape",
+      "path": "/connections/mauthner-cells-from-sensory-evidence-to-escape/",
+      "source": "content/connections/lessons/2026004-mauthner-cells.html",
+      "sha256": "811173260c10d123459dd2389ca10e2859884a567af929c8950cc9346be82cf3"
     }
   ]
 }

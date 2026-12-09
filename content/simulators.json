@@ -53,5 +53,16 @@
       "model.js",
       "app.js"
     ]
+  },
+  {
+    "slug": "mauthner-integration",
+    "title": "Mauthner-cell integration workbench",
+    "lesson": "/connections/mauthner-cells-from-sensory-evidence-to-escape/",
+    "files": [
+      "index.html",
+      "styles.css",
+      "model.js",
+      "app.js"
+    ]
   }
 ]

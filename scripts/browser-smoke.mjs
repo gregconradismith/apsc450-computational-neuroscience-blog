@@ -16,6 +16,8 @@ const stdpPath='simulators/stdp/';
 const plasticityPath='_-spike-timing-dependent-plasticity/';
 const filterPath='simulators/synaptic-filtering/';
 const scalingPath='synaptic-scaling-and-redistribution/';
+const mauthnerPath='simulators/mauthner-integration/';
+const mauthnerLessonPath='connections/mauthner-cells-from-sensory-evidence-to-escape/';
 let activeAppURL=null;
 const networkRequests=new Map();
 let appDiagnostics=null;
@@ -211,6 +213,43 @@ async function checkFilterControls(size){
   await selectFilterPreset('regular');
   return cases;
 }
+const mauthnerState=()=>evaluate(`(()=>{
+  const text=id=>document.getElementById(id).textContent;
+  const number=id=>Number.parseFloat(text(id).replaceAll('−','-'));
+  return {means:{A:number('meanA'),T:number('meanT'),M:number('meanM')},peaks:{A:number('peakA'),T:number('peakT'),M:number('peakM')},crossings:{A:number('crossingA'),T:number('crossingT'),M:number('crossingM')},overMax:number('enhancement'),overSum:number('summation'),overMaxText:text('enhancement'),overSumText:text('summation'),ratioNote:text('ratioNote'),threshold:Number(document.getElementById('threshold').value),inhibition:document.getElementById('inhibition').checked,gA:Number(document.getElementById('gA').value),gT:Number(document.getElementById('gT').value),EI:Number(document.getElementById('EI').value),windowStart:Number(document.getElementById('windowStart').value),windowEnd:Number(document.getElementById('windowEnd').value),width:document.documentElement.scrollWidth,viewport:innerWidth};
+})()`);
+const selectMauthnerPreset=value=>evaluate(`(()=>{const e=document.getElementById('preset');e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('change',{bubbles:true}));return true})()`);
+const setMauthnerControl=(id,value)=>evaluate(`(()=>{const e=document.getElementById(${JSON.stringify(id)});e.value=${JSON.stringify(String(value))};e.dispatchEvent(new Event('change',{bubbles:true}));return true})()`);
+async function checkMauthnerControls(size){
+  const cases=[];
+  const snapshot=async name=>{
+    const state=await mauthnerState();
+    assert([...Object.values(state.means),...Object.values(state.peaks)].every(Number.isFinite),'Nonfinite Mauthner mean/peak: '+size+' '+name);
+    assert(state.width<=state.viewport+1,'Mauthner controls caused overflow: '+size+' '+name);
+    cases.push({name,...state});return state;
+  };
+  const baseline=await snapshot('default common-window integration');
+  assert(Math.abs(baseline.means.A-2.9218378929456916)<0.0001&&Math.abs(baseline.means.T-3.7583630132807455)<0.0001&&Math.abs(baseline.means.M-5.789151709542947)<0.0001,'Default Mauthner signed means differ from independent reference');
+  assert(baseline.windowStart===20&&baseline.windowEnd===80&&baseline.threshold===-50,'Mauthner default window/criterion mismatch');
+  assert(Object.values(baseline.crossings).every(value=>!Number.isFinite(value)),'Default Mauthner trials should remain below criterion');
+  assert(Math.abs(baseline.overMax-1.5403386232479679)<0.00001&&Math.abs(baseline.overSum-0.8666134134000422)<0.00001,'Mauthner ratios must use the shared signed means');
+  assert(baseline.means.M>Math.max(baseline.means.A,baseline.means.T)&&baseline.means.M<baseline.means.A+baseline.means.T,'Enhancement and supralinearity must remain distinct comparisons');
+  await selectMauthnerPreset('crossing');const crossing=await snapshot('lower operational criterion');
+  assert(crossing.threshold===-60&&Number.isFinite(crossing.crossings.M),'Lower criterion should reveal a first crossing');
+  await setMauthnerControl('windowStart',60);await setMauthnerControl('windowEnd',100);const moved=await snapshot('move shared window independently of crossing');
+  assert(moved.windowStart===60&&moved.windowEnd===100&&Math.abs(moved.crossings.M-crossing.crossings.M)<0.0001,'Moving the mean window must not redefine full-trial first crossing');
+  assert(Math.abs(moved.means.M-crossing.means.M)>0.1,'Moving the measurement window should affect its mean');
+  await selectMauthnerPreset('noinhibition');const noI=await snapshot('remove input-associated inhibition');
+  assert(noI.inhibition===false&&noI.means.M>baseline.means.M,'Removing default shunting inhibition should increase the combined mean');
+  await selectMauthnerPreset('overlap');await setMauthnerControl('gA',0);await setMauthnerControl('gT',0);const zero=await snapshot('zero excitation with shunt at rest');
+  assert(zero.gA===0&&zero.gT===0&&Object.values(zero.means).every(value=>value===0),'Shunting at EL without excitation should preserve zero signed responses');
+  assert(/unavailable.*zero denominator/i.test(zero.overMaxText)&&/unavailable.*zero denominator/i.test(zero.overSumText),'Zero denominators must be unavailable with their mathematical reason');
+  await setMauthnerControl('EI',-85);const negative=await snapshot('signed negative responses and ratio domain');
+  assert(Object.values(negative.means).every(value=>value<0)&&Number.isFinite(negative.overMax)&&Number.isFinite(negative.overSum),'Hyperpolarizing input-associated conductance must retain negative signed means and defined negative-denominator arithmetic');
+  assert(/nonpositive/i.test(negative.ratioNote),'Nonpositive reference means need an explicit interpretation warning');
+  await selectMauthnerPreset('overlap');
+  return cases;
+}
 try{
   for(let n=0;n<100;n++){try{if((await fetch('http://127.0.0.1:8765/')).ok)break}catch{}await wait(100)}
   const target=await request('Target.createTarget',{url:'about:blank'});
@@ -220,23 +259,30 @@ try{
   await fs.mkdir('dist/_qa',{recursive:true});
   for(const [size,width,height,mobile] of [['desktop',1440,1000,false],['mobile',390,844,true]]){
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
-    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,plasticityPath,itdPath,rfPath,creditPath,stdpPath,scalingPath,filterPath]){
-      const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isSTDP=path===stdpPath,isFilter=path===filterPath,isApp=isITD||isRF||isCredit||isSTDP||isFilter;
+    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,plasticityPath,itdPath,rfPath,creditPath,stdpPath,scalingPath,filterPath,mauthnerLessonPath,mauthnerPath]){
+      const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isSTDP=path===stdpPath,isFilter=path===filterPath,isMauthner=path===mauthnerPath,isApp=isITD||isRF||isCredit||isSTDP||isFilter||isMauthner;
       const headingSelector=isApp?'main h1':'.entry-title,.page-title';
       activeAppURL=isApp?'http://127.0.0.1:8765/'+path:null;
       appDiagnostics=isApp?{javascriptErrors:[],resourceFailures:[]}:null;
       await send('Page.navigate',{url:'http://127.0.0.1:8765/'+path});
-      const appReady=isITD?'typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':isRF?'typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))':isSTDP?'typeof STDPModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("pairUpdate")?.textContent))':isFilter?'typeof SynapticModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("firstResponse")?.textContent))':'typeof CreditModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("loss")?.textContent))';
+      const appReady=isITD?'typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':isRF?'typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))':isSTDP?'typeof STDPModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("pairUpdate")?.textContent))':isMauthner?'typeof MauthnerModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("meanM")?.textContent))':isFilter?'typeof SynapticModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("firstResponse")?.textContent))':'typeof CreditModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("loss")?.textContent))';
       for(let n=0;n<100;n++){await wait(100);if(await evaluate('document.readyState !== "loading" && !!document.querySelector('+JSON.stringify(headingSelector)+')'+(isApp?' && location.pathname==='+JSON.stringify('/'+path)+' && '+appReady:'')))break}
       await evaluate('document.fonts.ready.then(()=>true)');await wait(300);
       const result=await evaluate('({title:document.title,heading:document.querySelector('+JSON.stringify(headingSelector)+')?.innerText,width:document.documentElement.scrollWidth,viewport:innerWidth})');
       assert(result.heading,'Missing heading: '+path);
       assert(result.width<=result.viewport+1,'Horizontal overflow: '+size+' '+path+' '+JSON.stringify(result));
       if(isApp){
-        result.simulatorCases=await (isITD?checkITDControls(size):isRF?checkRFControls(size):isSTDP?checkSTDPControls(size):isFilter?checkFilterControls(size):checkCreditControls(size));
+        result.simulatorCases=await (isITD?checkITDControls(size):isRF?checkRFControls(size):isSTDP?checkSTDPControls(size):isFilter?checkFilterControls(size):isMauthner?checkMauthnerControls(size):checkCreditControls(size));
         assert.equal(appDiagnostics.javascriptErrors.length,0,'Simulator JavaScript errors: '+JSON.stringify(appDiagnostics.javascriptErrors));
         assert.equal(appDiagnostics.resourceFailures.length,0,'Simulator resource failures: '+JSON.stringify(appDiagnostics.resourceFailures));
         result.diagnostics=appDiagnostics;
+      }
+      if(path===mauthnerLessonPath){
+        await evaluate("document.querySelector('main figure img').scrollIntoView({block:'center'})");
+        for(let n=0;n<50;n++){if(await evaluate("(()=>{const i=document.querySelector('main figure img');return i.complete&&i.naturalWidth>0})()"))break;await wait(100)}
+        const illustration=await evaluate("(()=>{const i=document.querySelector('main figure img');return {src:i.src,width:i.naturalWidth,height:i.naturalHeight,origin:location.origin}})()");
+        assert(illustration.src===illustration.origin+'/lesson-additions/mauthner/figure.png'&&illustration.width===1100&&illustration.height===1400,'Mauthner illustration must load from the local CN assets: '+JSON.stringify(illustration));
+        result.illustration=illustration;
       }
       if(path===scalingPath){
         await evaluate("document.querySelector('#additional-resources figure img').scrollIntoView({block:'center'})");
@@ -290,13 +336,14 @@ try{
       if(!path&&mobile){
         assert(await evaluate('(()=>{const b=document.querySelector(".menu-toggle");b.click();const opened=getComputedStyle(document.getElementById("primary-menu")).display!=="none";b.click();return opened&&b.getAttribute("aria-expanded")==="false"})()'),'Mobile menu did not open and close');
       }
-      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||path===plasticityPath||path===scalingPath||isApp){
+      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||path===plasticityPath||path===scalingPath||path===mauthnerLessonPath||isApp){
         const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.min(6500,await evaluate('document.documentElement.scrollHeight')),scale:1}});
-        await fs.writeFile('dist/_qa/'+size+'-'+(isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':isSTDP?'stdp':isFilter?'synaptic-filtering':path===scalingPath?'scaling-lesson':path===plasticityPath?'stdp-lesson':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
+        await fs.writeFile('dist/_qa/'+size+'-'+(isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':isSTDP?'stdp':isFilter?'synaptic-filtering':isMauthner?'mauthner-integration':path===mauthnerLessonPath?'mauthner-lesson':path===scalingPath?'scaling-lesson':path===plasticityPath?'stdp-lesson':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
       }
       checks.push({size,path,...result});
     }
   }
+  assert.equal(checks.length,50,'Desktop/mobile target coverage must include all existing and new routes');
   await fs.writeFile('dist/_qa/browser-checks.json',JSON.stringify({checks,passed:true},null,2));
   console.log(JSON.stringify({browserChecks:checks.length,passed:true}));
 }finally{chrome.kill('SIGTERM');server.kill('SIGTERM')}

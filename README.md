@@ -45,7 +45,7 @@ Only the current Spring 2027 welcome announcement is published. Greg retired all
 
 Three empty draft pages (Scraps, To Be Placed, and Content) were retired with Greg’s approval on December 6, 2026. `content/page-policy.json` records their redirects to this course’s homepage; they are excluded from search and the site index. Empty lesson headings were removed while all populated sections and reading references were retained.
 
-Sixteen underscored lessons belong to Connections as Course explorations. Their existing URLs, titles, and full content remain intact; editable fragments are in `content/connections/lessons/`, registered by `content/connections/lessons.json`. They remain searchable once each and are grouped under Connections in the site index.
+Sixteen underscored lessons belong to Connections as Course explorations. Their existing URLs, titles, and full content remain intact; editable fragments are in `content/connections/lessons/`, registered by `content/connections/lessons.json`. They remain searchable once each and are grouped under Connections in the site index. New approved optional explorations may extend the same catalog and collection; the Mauthner-cell lesson is separate from the dated reading-note index and has no assigned calendar slot.
 
 ## Instructor Notes
 
@@ -64,6 +64,8 @@ node simulators/receptive-field/verify.cjs
 node simulators/receptive-field/verify-interaction.cjs
 node simulators/credit-assignment/verify.cjs
 node simulators/credit-assignment/verify-interaction.cjs
+node simulators/mauthner-integration/verify.cjs
+node simulators/mauthner-integration/verify-interaction.cjs
 python3 scripts/verify_private_links.py
 python3 scripts/build.py
 python3 scripts/check_site.py

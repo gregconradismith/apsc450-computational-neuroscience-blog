@@ -27,7 +27,7 @@ def _display_date(value):
 
 
 def load_connection_lessons(root):
-    """Resolve curated existing lessons without treating them as dated reading notes."""
+    """Resolve curated course explorations without treating them as dated reading notes."""
     root = Path(root)
     collection = json.loads((root / "content/connections/lessons.json").read_text())
     catalog = {page["ID"]: page for page in json.loads((root / "content/catalog.json").read_text())}

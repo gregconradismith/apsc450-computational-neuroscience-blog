@@ -269,8 +269,20 @@
       "bytes": 3575,
       "sha256": "1f041a1ac8f11e22d8e39b73ebf0c9543737501676d3a73e9b2fc2a7cb2dff03",
       "source": "Approved synaptic scaling illustration; copied unchanged from private instructor notes."
+    },
+    {
+      "file": "lesson-additions/mauthner/figure.svg",
+      "bytes": 9726,
+      "sha256": "e3c85501fc0e8843ba15e2fcb9738a2b8a6915a06d95b44bad495aa4256b7e43",
+      "source": "Original CN teaching illustration; Mauthner integration and indirect circuit evidence, December 9, 2026"
+    },
+    {
+      "file": "lesson-additions/mauthner/figure.png",
+      "bytes": 283185,
+      "sha256": "824feb7d9e0c03c3907e63d6e73e73d29c434bdddfd25de403ea0ebc52e100c2",
+      "source": "Original CN teaching illustration; Mauthner integration and indirect circuit evidence, December 9, 2026"
     }
   ],
   "missing": [],
-  "total_bytes": 234064401
+  "total_bytes": 234706786
 }

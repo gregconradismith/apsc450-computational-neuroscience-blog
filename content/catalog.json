@@ -2030,5 +2030,29 @@
     "author": "Greg@WM",
     "source": "content/pages/2027003-gallery.html",
     "protected": false
+  },
+  {
+    "ID": 2026004,
+    "URL": "/connections/mauthner-cells-from-sensory-evidence-to-escape/",
+    "title": "Mauthner cells: from sensory evidence to escape",
+    "slug": "mauthner-cells-from-sensory-evidence-to-escape",
+    "date": "2026-12-09T12:00:00-05:00",
+    "modified": "2026-12-09T12:00:00-05:00",
+    "type": "page",
+    "page_template": "",
+    "parent": false,
+    "excerpt": "<p>An optional course exploration of multisensory integration, conductance-based inhibition and escape-circuit evidence, with a passive-compartment workbench.</p>",
+    "categories": {},
+    "tags": {},
+    "discussion": {
+      "comments_open": false,
+      "comment_status": "closed",
+      "pings_open": false,
+      "ping_status": "closed",
+      "comment_count": 0
+    },
+    "author": "Greg@WM",
+    "source": "content/connections/lessons/2026004-mauthner-cells.html",
+    "protected": false
   }
 ]

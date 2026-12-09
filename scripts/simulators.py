@@ -22,7 +22,7 @@ def load_simulators(root):
             raise ValueError('Invalid or duplicate simulator slug')
         if not isinstance(entry['title'], str) or not entry['title'].strip():
             raise ValueError('Simulator needs a title')
-        if not isinstance(entry['lesson'], str) or not re.fullmatch(r'/[a-z0-9_-]+/', entry['lesson']):
+        if not isinstance(entry['lesson'], str) or not re.fullmatch(r'/(?:[a-z0-9_-]+|connections/[a-z0-9]+(?:-[a-z0-9]+)*)/', entry['lesson']):
             raise ValueError('Simulator needs a course lesson route')
         files = entry['files']
         if not isinstance(files, list) or not files or len(files) != len(set(files)) or 'index.html' not in files:

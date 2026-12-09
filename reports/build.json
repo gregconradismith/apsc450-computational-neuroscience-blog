@@ -1,17 +1,17 @@
 {
   "preview": false,
-  "public_pages": 83,
+  "public_pages": 84,
   "posts": 1,
   "connections_pages": 5,
-  "connection_lessons": 16,
+  "connection_lessons": 17,
   "protected_shells": 1,
   "archive_pages": 5,
   "retired_calendar_redirects": 4,
   "gallery_redirects": 29,
   "page_redirects": 3,
-  "simulators": 5,
-  "total_html_routes": 142,
-  "copied_media": 45,
+  "simulators": 6,
+  "total_html_routes": 144,
+  "copied_media": 47,
   "oversize_preview_links": [],
   "unresolved_original_links": []
 }

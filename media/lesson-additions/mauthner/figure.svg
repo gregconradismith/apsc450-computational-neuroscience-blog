@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1400" viewBox="0 0 1100 1400" role="img" aria-labelledby="title desc">
+<title id="title">Mauthner integration and output gating: two preparations</title>
+<desc id="desc">An original conceptual illustration separates adult goldfish acoustic and electrical tectal input routes from larval zebrafish indirect reciprocal inhibition and spinal CoLo gating. It is not a complete anatomical map or measured data.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L9 4L0 8Z" fill="context-stroke"/></marker><marker id="bar" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="18" refX="5" refY="9" orient="auto"><path d="M5 1V17" stroke="context-stroke" stroke-width="3"/></marker></defs>
+<rect width="1100" height="1400" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#1d3040">
+<text x="35" y="46" font-size="33" font-weight="700" text-anchor="start">From sensory inputs to an asymmetric output</text>
+<text x="35" y="79" font-size="22" font-weight="400" text-anchor="start" fill="#4e6373">Original functional schematic · different species/preparations · not to scale</text>
+<rect x="25" y="105" width="1050" height="480" rx="12" fill="#f3f7fa" stroke="#b6c6d2" stroke-width="2"/>
+<text x="48" y="145" font-size="27" font-weight="700" text-anchor="start">A  Adult goldfish: input routes and intracellular voltage</text>
+<rect x="55" y="210" width="280" height="90" rx="12" fill="#eaf4fc" stroke="#2a75a5" stroke-width="2"/>
+<text x="75" y="246" font-size="24" font-weight="700" text-anchor="start">Acoustic stimulus (A)</text>
+<text x="75" y="277" font-size="22" font-weight="400" text-anchor="start">Auditory pathway</text>
+<path d="M335 255L535 255L600 290" fill="none" stroke="#236a9a" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="385" y="230" font-size="26" font-weight="700" text-anchor="start" fill="#236a9a">+</text>
+<path d="M385 300L620 300" fill="none" stroke="#236a9a" stroke-width="8"/>
+<text x="388" y="335" font-size="22" font-weight="400" text-anchor="start">Lateral dendrite</text>
+<circle cx="680" cy="300" r="59" fill="white" stroke="#236a9a" stroke-width="3"/>
+<text x="680" y="308" font-size="25" font-weight="700" text-anchor="middle">M cell</text>
+<path d="M680 359L680 495" fill="none" stroke="#236a9a" stroke-width="8"/>
+<text x="704" y="395" font-size="22" font-weight="400" text-anchor="start">Ventral dendrite</text>
+<rect x="55" y="406" width="330" height="100" rx="12" fill="#fff3e9" stroke="#b96a29" stroke-width="2"/>
+<text x="75" y="443" font-size="23" font-weight="700" text-anchor="start">Electrical tectal input (T)</text>
+<text x="75" y="475" font-size="20" font-weight="400" text-anchor="start">Predominantly visual projections</text>
+<path d="M385 456L565 456L670 480" fill="none" stroke="#b96a29" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="470" y="435" font-size="26" font-weight="700" text-anchor="start" fill="#b96a29">+</text>
+<path d="M752 228L713 268" fill="none" stroke="#4e6373" stroke-width="3"/>
+<text x="770" y="220" font-size="24" font-weight="700" text-anchor="start">Intracellular V</text>
+<text x="770" y="250" font-size="21" font-weight="400" text-anchor="start">Mostly subthreshold</text>
+<rect x="825" y="410" width="215" height="88" rx="12" fill="#f2edf8" stroke="#78538f" stroke-width="2"/>
+<text x="932" y="442" font-size="20" font-weight="700" text-anchor="middle">Sensory-evoked</text>
+<text x="932" y="470" font-size="22" font-weight="700" text-anchor="middle">FFI motif</text>
+<path d="M825 447C776 447 786 335 740 324" fill="none" stroke="#78538f" stroke-width="4" marker-end="url(#bar)" stroke-dasharray="7 5"/>
+<text x="48" y="550" font-size="21" font-weight="400" text-anchor="start" fill="#4e6373">T stimulation bypasses upstream visual processing; inhibitory routes are condensed.</text>
+<rect x="25" y="610" width="1050" height="600" rx="12" fill="#f3f7fa" stroke="#b6c6d2" stroke-width="2"/>
+<text x="48" y="650" font-size="25" font-weight="700" text-anchor="start">B  Larval zebrafish: indirect competition and a separate spinal gate</text>
+<text x="48" y="686" font-size="20" font-weight="400" text-anchor="start" fill="#4e6373">One reciprocal direction shown; mirror/recurrent paths and other inputs omitted.</text>
+<rect x="65" y="730" width="130" height="75" rx="12" fill="#eaf4fc" stroke="#236a9a" stroke-width="2"/>
+<text x="130" y="776" font-size="25" font-weight="700" text-anchor="middle">M_A</text>
+<rect x="295" y="730" width="160" height="75" rx="12" fill="#eaf4fc" stroke="#236a9a" stroke-width="2"/>
+<text x="375" y="761" font-size="24" font-weight="700" text-anchor="middle">CRN</text>
+<text x="375" y="788" font-size="18" font-weight="400" text-anchor="middle">excitatory</text>
+<rect x="555" y="730" width="175" height="75" rx="12" fill="#f2edf8" stroke="#78538f" stroke-width="2"/>
+<text x="642" y="761" font-size="23" font-weight="700" text-anchor="middle">Inhibitory</text>
+<text x="642" y="788" font-size="21" font-weight="400" text-anchor="middle">relay</text>
+<rect x="880" y="730" width="130" height="75" rx="12" fill="#eaf4fc" stroke="#236a9a" stroke-width="2"/>
+<text x="945" y="776" font-size="25" font-weight="700" text-anchor="middle">M_B</text>
+<path d="M195 768L295 768" fill="none" stroke="#236a9a" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="245" y="748" font-size="25" font-weight="700" text-anchor="middle">+</text>
+<path d="M455 768L555 768" fill="none" stroke="#236a9a" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="505" y="748" font-size="25" font-weight="700" text-anchor="middle">+</text>
+<path d="M730 768L880 768" fill="none" stroke="#78538f" stroke-width="4" marker-end="url(#bar)"/>
+<text x="805" y="746" font-size="20" font-weight="400" text-anchor="middle" fill="#78538f">inhibition</text>
+<text x="250" y="850" font-size="23" font-weight="700" text-anchor="start">No direct inhibitory M-cell-to-M-cell synapse is drawn.</text>
+<path d="M130 805L130 930" fill="none" stroke="#236a9a" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="155" y="890" font-size="21" font-weight="400" text-anchor="start">Descending signal; M axon crosses the midline</text>
+<rect x="55" y="935" width="255" height="80" rx="12" fill="#eaf4fc" stroke="#236a9a" stroke-width="2"/>
+<text x="182" y="968" font-size="23" font-weight="700" text-anchor="middle">M-axon drive</text>
+<text x="182" y="997" font-size="20" font-weight="400" text-anchor="middle">spinal cord</text>
+<rect x="730" y="935" width="305" height="80" rx="12" fill="#eaf7ed" stroke="#4e8361" stroke-width="2"/>
+<text x="883" y="967" font-size="23" font-weight="700" text-anchor="middle">Motor output</text>
+<text x="883" y="997" font-size="20" font-weight="400" text-anchor="middle">side of descending axon</text>
+<path d="M310 964L730 964" fill="none" stroke="#398258" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="500" y="945" font-size="20" font-weight="400" text-anchor="middle" fill="#398258">excitatory drive</text>
+<rect x="370" y="1080" width="170" height="72" rx="12" fill="#f2edf8" stroke="#78538f" stroke-width="2"/>
+<text x="455" y="1125" font-size="25" font-weight="700" text-anchor="middle">CoLo</text>
+<path d="M310 987L335 987L335 1116L370 1116" fill="none" stroke="#236a9a" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="78" y="1070" font-size="20" font-weight="400" text-anchor="start" fill="#236a9a">electrical excitation</text>
+<rect x="730" y="1080" width="305" height="72" rx="12" fill="#f2edf8" stroke="#78538f" stroke-width="2"/>
+<text x="883" y="1110" font-size="22" font-weight="700" text-anchor="middle">Opposing motor output</text>
+<text x="883" y="1137" font-size="19" font-weight="400" text-anchor="middle">timing-dependent gate</text>
+<path d="M540 1116L730 1116" fill="none" stroke="#78538f" stroke-width="4" marker-end="url(#bar)"/>
+<text x="635" y="1093" font-size="20" font-weight="400" text-anchor="middle" fill="#78538f">inhibition</text>
+<text x="48" y="1182" font-size="21" font-weight="400" text-anchor="start" fill="#4e6373">Bilateral spikes alone do not specify the motor outcome; relative timing matters.</text>
+<text x="35" y="1250" font-size="26" font-weight="700" text-anchor="start">Keep the observable distinct</text>
+<rect x="35" y="1270" width="220" height="74" rx="12" fill="#f3f7fa" stroke="#b6c6d2" stroke-width="2"/>
+<text x="145" y="1300" font-size="21" font-weight="700" text-anchor="middle">Membrane voltage</text>
+<text x="145" y="1329" font-size="19" font-weight="400" text-anchor="middle">intracellular</text>
+<rect x="305" y="1270" width="220" height="74" rx="12" fill="#f3f7fa" stroke="#b6c6d2" stroke-width="2"/>
+<text x="415" y="1300" font-size="21" font-weight="700" text-anchor="middle">Spike timing</text>
+<text x="415" y="1329" font-size="19" font-weight="400" text-anchor="middle">loose patch</text>
+<rect x="575" y="1270" width="220" height="74" rx="12" fill="#f3f7fa" stroke="#b6c6d2" stroke-width="2"/>
+<text x="685" y="1300" font-size="21" font-weight="700" text-anchor="middle">Calcium signal</text>
+<text x="685" y="1329" font-size="19" font-weight="400" text-anchor="middle">fluorescence</text>
+<rect x="845" y="1270" width="220" height="74" rx="12" fill="#f3f7fa" stroke="#b6c6d2" stroke-width="2"/>
+<text x="955" y="1300" font-size="21" font-weight="700" text-anchor="middle">Movement</text>
+<text x="955" y="1329" font-size="19" font-weight="400" text-anchor="middle">tail flexion</text>
+<text x="35" y="1380" font-size="19" font-weight="400" text-anchor="start" fill="#4e6373">Sources: Otero-Coronel et al. 2024; Shimazaki et al. 2019. Functional paths, not a full motor map.</text>
+</g></svg>

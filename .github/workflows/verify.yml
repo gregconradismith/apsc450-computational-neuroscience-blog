@@ -31,6 +31,8 @@ jobs:
           node simulators/stdp/verify-interaction.cjs
           node simulators/synaptic-filtering/verify.cjs
           node simulators/synaptic-filtering/verify-interaction.cjs
+          node simulators/mauthner-integration/verify.cjs
+          node simulators/mauthner-integration/verify-interaction.cjs
       - run: python3 scripts/verify_private_links.py
       - run: python3 scripts/build.py
       - run: python3 scripts/check_site.py
