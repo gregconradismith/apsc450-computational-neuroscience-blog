@@ -31,5 +31,16 @@
       "model.js",
       "app.js"
     ]
+  },
+  {
+    "slug": "stdp",
+    "title": "STDP timing-window workbench",
+    "lesson": "/_-spike-timing-dependent-plasticity/",
+    "files": [
+      "index.html",
+      "styles.css",
+      "model.js",
+      "app.js"
+    ]
   }
 ]

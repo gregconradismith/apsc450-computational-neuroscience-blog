@@ -245,6 +245,18 @@
       "bytes": 4551,
       "sha256": "aadd491a64d6d7dc0ee65aac964c5018ec3ad86315ebecd0195357e35dac0728",
       "source": "Greg-approved instructor illustration; copied unchanged from private CN notes after source and visual review"
+    },
+    {
+      "file": "lesson-additions/stdp/figure.png",
+      "bytes": 98560,
+      "sha256": "fc5f47d5f867fb6f031b35edaf26da56b0611d1ba3084f343e173ca342735d7c",
+      "source": "Approved STDP instructor illustration; public copy corrects vertical-axis arrow; private originals retained."
+    },
+    {
+      "file": "lesson-additions/stdp/figure.svg",
+      "bytes": 7554,
+      "sha256": "4d58073a62f11e23abfed6cdcd629ba40b3f89954a4532d0398b13f1cb95aecf",
+      "source": "Approved STDP instructor illustration; public copy corrects vertical-axis arrow; private originals retained."
     }
   ],
   "missing": [],

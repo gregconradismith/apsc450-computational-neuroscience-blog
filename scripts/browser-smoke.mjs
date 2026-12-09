@@ -12,6 +12,8 @@ const rfPath='simulators/receptive-field/';
 const frogPath='feature-detectors-what-the-frogs-eye-tells-the-frogs-brain/';
 const creditPath='simulators/credit-assignment/';
 const crickPath='therecentexcitmentaboutneuralnetworks/';
+const stdpPath='simulators/stdp/';
+const plasticityPath='_-spike-timing-dependent-plasticity/';
 let activeAppURL=null;
 const networkRequests=new Map();
 let appDiagnostics=null;
@@ -144,6 +146,37 @@ async function checkCreditControls(size){
   await selectCreditPreset('default');
   return cases;
 }
+const stdpState=()=>evaluate(`(()=>{
+  const number=id=>Number.parseFloat(document.getElementById(id).textContent.replaceAll('−','-'));
+  return {tPre:Number(document.getElementById('tPre').value),tPost:Number(document.getElementById('tPost').value),deltaT:number('deltaT'),pairUpdate:number('pairUpdate'),predictedTotal:number('predictedTotal'),cumulative:number('cumulative'),pairCount:number('pairCount'),repeats:Number(document.getElementById('repeats').value),width:document.documentElement.scrollWidth,viewport:innerWidth};
+})()`);
+const selectSTDPPreset=value=>evaluate(`(()=>{const e=document.getElementById('preset');e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('change',{bubbles:true}));return true})()`);
+async function checkSTDPControls(size){
+  const cases=[];
+  const snapshot=async name=>{
+    const state=await stdpState();
+    assert([state.deltaT,state.pairUpdate,state.predictedTotal,state.cumulative,state.pairCount].every(Number.isFinite),'Nonfinite STDP state: '+size+' '+name);
+    assert(state.width<=state.viewport+1,'STDP controls caused overflow: '+size+' '+name);
+    assert(Math.abs(state.deltaT-(state.tPost-state.tPre))<1e-9,'STDP lag must be post minus pre');
+    cases.push({name,...state});return state;
+  };
+  let state=await snapshot('isolated pre-before-post initial');
+  assert(state.deltaT===20&&Math.abs(state.pairUpdate-Math.exp(-1))<1e-5&&state.pairCount===0&&state.cumulative===0,'STDP initial state differs from exponential reference');
+  await evaluate("document.getElementById('step').click()");state=await snapshot('one independent pair');
+  assert(state.pairCount===1&&Math.abs(state.cumulative-Math.exp(-1))<1e-5,'STDP step must add one contribution');
+  await evaluate("document.getElementById('full').click()");state=await snapshot('additive repetitions');
+  assert(state.pairCount===state.repeats&&Math.abs(state.cumulative-state.repeats*Math.exp(-1))<1e-4,'STDP repetitions must remain additive');
+  await selectSTDPPreset('negative');state=await snapshot('post-before-pre');
+  assert(state.deltaT===-20&&Math.abs(state.pairUpdate+Math.exp(-1))<1e-5&&state.pairCount===0,'STDP negative preset sign/reset failed');
+  await selectSTDPPreset('zero');await evaluate("document.getElementById('full').click()");state=await snapshot('explicit zero-lag convention');
+  assert(state.deltaT===0&&state.pairUpdate===0&&state.cumulative===0,'STDP exact zero convention failed');
+  await selectSTDPPreset('asymmetric');state=await snapshot('asymmetric depression');
+  assert(state.deltaT===-20&&Math.abs(state.pairUpdate+1.2*Math.exp(-1))<1e-5,'STDP asymmetric amplitude was ignored');
+  await evaluate("(()=>{const e=document.getElementById('tPost');e.value='70';e.dispatchEvent(new Event('change',{bubbles:true}));return true})()");state=await snapshot('absolute timing edit');
+  assert(state.tPost===70&&state.pairCount===0&&state.cumulative===0,'STDP timing edit must reset repeated-pair history');
+  await selectSTDPPreset('positive');
+  return cases;
+}
 try{
   for(let n=0;n<100;n++){try{if((await fetch('http://127.0.0.1:8765/')).ok)break}catch{}await wait(100)}
   const target=await request('Target.createTarget',{url:'about:blank'});
@@ -153,22 +186,30 @@ try{
   await fs.mkdir('dist/_qa',{recursive:true});
   for(const [size,width,height,mobile] of [['desktop',1440,1000,false],['mobile',390,844,true]]){
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
-    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,itdPath,rfPath,creditPath]){
-      const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isApp=isITD||isRF||isCredit;
+    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,plasticityPath,itdPath,rfPath,creditPath,stdpPath]){
+      const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isSTDP=path===stdpPath,isApp=isITD||isRF||isCredit||isSTDP;
       const headingSelector=isApp?'main h1':'.entry-title,.page-title';
       activeAppURL=isApp?'http://127.0.0.1:8765/'+path:null;
       appDiagnostics=isApp?{javascriptErrors:[],resourceFailures:[]}:null;
       await send('Page.navigate',{url:'http://127.0.0.1:8765/'+path});
-      for(let n=0;n<100;n++){await wait(100);if(await evaluate('document.readyState !== "loading" && !!document.querySelector('+JSON.stringify(headingSelector)+')'+(isApp?' && location.pathname==='+JSON.stringify('/'+path)+(isITD?' && typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':(isRF?' && typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))':' && typeof CreditModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("loss")?.textContent))')):'')))break}
+      const appReady=isITD?'typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':isRF?'typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))':isSTDP?'typeof STDPModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("pairUpdate")?.textContent))':'typeof CreditModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("loss")?.textContent))';
+      for(let n=0;n<100;n++){await wait(100);if(await evaluate('document.readyState !== "loading" && !!document.querySelector('+JSON.stringify(headingSelector)+')'+(isApp?' && location.pathname==='+JSON.stringify('/'+path)+' && '+appReady:'')))break}
       await evaluate('document.fonts.ready.then(()=>true)');await wait(300);
       const result=await evaluate('({title:document.title,heading:document.querySelector('+JSON.stringify(headingSelector)+')?.innerText,width:document.documentElement.scrollWidth,viewport:innerWidth})');
       assert(result.heading,'Missing heading: '+path);
       assert(result.width<=result.viewport+1,'Horizontal overflow: '+size+' '+path+' '+JSON.stringify(result));
       if(isApp){
-        result.simulatorCases=await (isITD?checkITDControls(size):isRF?checkRFControls(size):checkCreditControls(size));
+        result.simulatorCases=await (isITD?checkITDControls(size):isRF?checkRFControls(size):isSTDP?checkSTDPControls(size):checkCreditControls(size));
         assert.equal(appDiagnostics.javascriptErrors.length,0,'Simulator JavaScript errors: '+JSON.stringify(appDiagnostics.javascriptErrors));
         assert.equal(appDiagnostics.resourceFailures.length,0,'Simulator resource failures: '+JSON.stringify(appDiagnostics.resourceFailures));
         result.diagnostics=appDiagnostics;
+      }
+      if(path===plasticityPath){
+        await evaluate("document.querySelector('#additional-resources figure img').scrollIntoView({block:'center'})");
+        for(let n=0;n<50;n++){if(await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img');return i.complete&&i.naturalWidth>0})()"))break;await wait(100)}
+        const illustration=await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img');return {src:i.src,width:i.naturalWidth,height:i.naturalHeight,origin:location.origin}})()");
+        assert(illustration.src===illustration.origin+'/lesson-additions/stdp/figure.png'&&illustration.width===720&&illustration.height===1000,'STDP illustration route/dimensions failed: '+JSON.stringify(illustration));
+        result.illustration=illustration;
       }
       if(path===crickPath){
         await evaluate("document.querySelector('#additional-resources figure img').scrollIntoView({block:'center'})");
@@ -206,9 +247,9 @@ try{
       if(!path&&mobile){
         assert(await evaluate('(()=>{const b=document.querySelector(".menu-toggle");b.click();const opened=getComputedStyle(document.getElementById("primary-menu")).display!=="none";b.click();return opened&&b.getAttribute("aria-expanded")==="false"})()'),'Mobile menu did not open and close');
       }
-      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||isApp){
+      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||path===plasticityPath||isApp){
         const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.min(6500,await evaluate('document.documentElement.scrollHeight')),scale:1}});
-        await fs.writeFile('dist/_qa/'+size+'-'+(isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
+        await fs.writeFile('dist/_qa/'+size+'-'+(isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':isSTDP?'stdp':path===plasticityPath?'stdp-lesson':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
       }
       checks.push({size,path,...result});
     }
