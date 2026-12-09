@@ -29,6 +29,8 @@ jobs:
           node simulators/credit-assignment/verify-interaction.cjs
           node simulators/stdp/verify.cjs
           node simulators/stdp/verify-interaction.cjs
+          node simulators/synaptic-filtering/verify.cjs
+          node simulators/synaptic-filtering/verify-interaction.cjs
       - run: python3 scripts/build.py
       - run: python3 scripts/check_site.py
       - run: node --check theme/assets/site.js

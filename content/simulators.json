@@ -42,5 +42,16 @@
       "model.js",
       "app.js"
     ]
+  },
+  {
+    "slug": "synaptic-filtering",
+    "title": "Short-term synaptic-filtering workbench",
+    "lesson": "/synaptic-scaling-and-redistribution/",
+    "files": [
+      "index.html",
+      "styles.css",
+      "model.js",
+      "app.js"
+    ]
   }
 ]

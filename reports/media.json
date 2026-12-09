@@ -257,6 +257,18 @@
       "bytes": 7554,
       "sha256": "4d58073a62f11e23abfed6cdcd629ba40b3f89954a4532d0398b13f1cb95aecf",
       "source": "Approved STDP instructor illustration; public copy corrects vertical-axis arrow; private originals retained."
+    },
+    {
+      "file": "lesson-additions/synaptic-filtering/figure.png",
+      "bytes": 128876,
+      "sha256": "7752fca9a57986d9241192dcf6fe5385a1d8fdf373b8c08e74586c916c953052",
+      "source": "Approved synaptic scaling illustration; copied unchanged from private instructor notes."
+    },
+    {
+      "file": "lesson-additions/synaptic-filtering/figure.svg",
+      "bytes": 3575,
+      "sha256": "1f041a1ac8f11e22d8e39b73ebf0c9543737501676d3a73e9b2fc2a7cb2dff03",
+      "source": "Approved synaptic scaling illustration; copied unchanged from private instructor notes."
     }
   ],
   "missing": [],

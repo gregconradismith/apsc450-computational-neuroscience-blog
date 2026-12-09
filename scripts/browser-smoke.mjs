@@ -14,6 +14,8 @@ const creditPath='simulators/credit-assignment/';
 const crickPath='therecentexcitmentaboutneuralnetworks/';
 const stdpPath='simulators/stdp/';
 const plasticityPath='_-spike-timing-dependent-plasticity/';
+const filterPath='simulators/synaptic-filtering/';
+const scalingPath='synaptic-scaling-and-redistribution/';
 let activeAppURL=null;
 const networkRequests=new Map();
 let appDiagnostics=null;
@@ -177,6 +179,38 @@ async function checkSTDPControls(size){
   await selectSTDPPreset('positive');
   return cases;
 }
+const filterState=()=>evaluate(`(()=>{
+  const value=id=>document.getElementById(id).textContent;
+  const number=id=>Number.parseFloat(value(id).replaceAll('−','-'));
+  return {protocol:document.getElementById('protocol').value,count:Number(document.getElementById('count').value),isi:Number(document.getElementById('isi').value),gap:Number(document.getElementById('gap').value),burstSize:Number(document.getElementById('burstSize').value),U:Number(document.getElementById('U').value),first:number('firstResponse'),secondDep:number('depSecond'),secondFac:number('facSecond'),secondDepText:value('depSecond'),secondFacText:value('facSecond'),pprDep:value('pprDepression'),pprFac:value('pprFacilitation'),index:number('eventIndex'),time:number('eventTime'),qStatic:number('qStatic'),qDep:number('qDepression'),qFac:number('qFacilitation'),Rbefore:number('Rbefore'),Rafter:number('Rafter'),uBefore:number('uBefore'),uAfter:number('uAfter'),width:document.documentElement.scrollWidth,viewport:innerWidth};
+})()`);
+const selectFilterPreset=value=>evaluate(`(()=>{const e=document.getElementById('preset');e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('change',{bubbles:true}));return true})()`);
+async function checkFilterControls(size){
+  const cases=[];
+  const snapshot=async name=>{
+    const state=await filterState();
+    assert([state.first,state.index,state.time,state.qStatic,state.qDep,state.qFac,state.Rbefore,state.Rafter,state.uBefore,state.uAfter].every(Number.isFinite),'Nonfinite synaptic-filtering state: '+size+' '+name);
+    assert(state.width<=state.viewport+1,'Synaptic-filtering overflow: '+size+' '+name);
+    assert([state.Rbefore,state.Rafter,state.uBefore,state.uAfter].every(v=>v>=0&&v<=1),'Short-term state escaped unit interval');
+    cases.push({name,...state});return state;
+  };
+  let state=await snapshot('matched first response');
+  assert(state.protocol==='regular'&&state.index===1&&state.time===100&&state.first===0.2&&state.qStatic===0.2&&state.qDep===0.2&&state.qFac===0.2,'First isolated amplitudes must match');
+  assert(Math.abs(state.secondDep-0.1647001238966162)<1e-5&&Math.abs(state.secondFac-0.2970449055540214)<1e-5,'Second response differs from independent closed-form reference');
+  await evaluate("document.getElementById('step').click()");state=await snapshot('select second spike');
+  assert(state.index===2&&state.time===200&&Math.abs(state.qDep-0.1647001238966162)<1e-5&&Math.abs(state.qFac-0.2970449055540214)<1e-5,'Step selected incorrect jump/response');
+  assert(Math.abs(state.Rafter-(1-state.U)*state.Rbefore)<1e-5&&Math.abs(state.uAfter-(state.uBefore+state.U*(1-state.uBefore)))<1e-5,'Pre/post event states or jump order are inconsistent');
+  await selectFilterPreset('burst');await evaluate("document.getElementById('last').click()");state=await snapshot('burst final event');
+  assert(state.protocol==='burst'&&state.index===state.count&&state.time===100+(state.count-1)*state.isi+Math.floor((state.count-1)/state.burstSize)*state.gap,'Burst extra-gap timing failed');
+  await selectFilterPreset('pause');await evaluate("document.getElementById('last').click()");state=await snapshot('pause final event');
+  assert(state.protocol==='pause'&&state.time===100+(state.count-1)*state.isi+(state.count>1?state.gap:0),'Pause extra-gap timing failed');
+  await evaluate("(()=>{const e=document.getElementById('count');e.value='1';e.dispatchEvent(new Event('change',{bubbles:true}));return true})()");state=await snapshot('one-spike protocol');
+  assert(state.count===1&&state.index===1&&/unavailable/i.test(state.secondDepText)&&/unavailable/i.test(state.secondFacText)&&/unavailable/i.test(state.pprDep)&&/unavailable/i.test(state.pprFac),'One-spike trial must label second-response ratios unavailable');
+  await selectFilterPreset('regular');await evaluate("(()=>{const e=document.getElementById('U');e.value='0';e.dispatchEvent(new Event('change',{bubbles:true}));return true})()");state=await snapshot('zero isolated response');
+  assert(state.first===0&&state.qStatic===0&&state.qDep===0&&state.qFac===0&&/unavailable/i.test(state.pprDep)&&/unavailable/i.test(state.pprFac),'Zero denominator must not appear as a numerical ratio');
+  await selectFilterPreset('regular');
+  return cases;
+}
 try{
   for(let n=0;n<100;n++){try{if((await fetch('http://127.0.0.1:8765/')).ok)break}catch{}await wait(100)}
   const target=await request('Target.createTarget',{url:'about:blank'});
@@ -186,23 +220,32 @@ try{
   await fs.mkdir('dist/_qa',{recursive:true});
   for(const [size,width,height,mobile] of [['desktop',1440,1000,false],['mobile',390,844,true]]){
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
-    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,plasticityPath,itdPath,rfPath,creditPath,stdpPath]){
-      const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isSTDP=path===stdpPath,isApp=isITD||isRF||isCredit||isSTDP;
+    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,plasticityPath,itdPath,rfPath,creditPath,stdpPath,scalingPath,filterPath]){
+      const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isSTDP=path===stdpPath,isFilter=path===filterPath,isApp=isITD||isRF||isCredit||isSTDP||isFilter;
       const headingSelector=isApp?'main h1':'.entry-title,.page-title';
       activeAppURL=isApp?'http://127.0.0.1:8765/'+path:null;
       appDiagnostics=isApp?{javascriptErrors:[],resourceFailures:[]}:null;
       await send('Page.navigate',{url:'http://127.0.0.1:8765/'+path});
-      const appReady=isITD?'typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':isRF?'typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))':isSTDP?'typeof STDPModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("pairUpdate")?.textContent))':'typeof CreditModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("loss")?.textContent))';
+      const appReady=isITD?'typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':isRF?'typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))':isSTDP?'typeof STDPModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("pairUpdate")?.textContent))':isFilter?'typeof SynapticModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("firstResponse")?.textContent))':'typeof CreditModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("loss")?.textContent))';
       for(let n=0;n<100;n++){await wait(100);if(await evaluate('document.readyState !== "loading" && !!document.querySelector('+JSON.stringify(headingSelector)+')'+(isApp?' && location.pathname==='+JSON.stringify('/'+path)+' && '+appReady:'')))break}
       await evaluate('document.fonts.ready.then(()=>true)');await wait(300);
       const result=await evaluate('({title:document.title,heading:document.querySelector('+JSON.stringify(headingSelector)+')?.innerText,width:document.documentElement.scrollWidth,viewport:innerWidth})');
       assert(result.heading,'Missing heading: '+path);
       assert(result.width<=result.viewport+1,'Horizontal overflow: '+size+' '+path+' '+JSON.stringify(result));
       if(isApp){
-        result.simulatorCases=await (isITD?checkITDControls(size):isRF?checkRFControls(size):isSTDP?checkSTDPControls(size):checkCreditControls(size));
+        result.simulatorCases=await (isITD?checkITDControls(size):isRF?checkRFControls(size):isSTDP?checkSTDPControls(size):isFilter?checkFilterControls(size):checkCreditControls(size));
         assert.equal(appDiagnostics.javascriptErrors.length,0,'Simulator JavaScript errors: '+JSON.stringify(appDiagnostics.javascriptErrors));
         assert.equal(appDiagnostics.resourceFailures.length,0,'Simulator resource failures: '+JSON.stringify(appDiagnostics.resourceFailures));
         result.diagnostics=appDiagnostics;
+      }
+      if(path===scalingPath){
+        await evaluate("document.querySelector('#additional-resources figure img').scrollIntoView({block:'center'})");
+        for(let n=0;n<50;n++){if(await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img');return i.complete&&i.naturalWidth>0})()"))break;await wait(100)}
+        const illustration=await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img');return {src:i.src,width:i.naturalWidth,height:i.naturalHeight,origin:location.origin}})()");
+        assert(illustration.src===illustration.origin+'/lesson-additions/synaptic-filtering/figure.png'&&illustration.width===1200&&illustration.height===1425,'Scaling illustration route/dimensions failed: '+JSON.stringify(illustration));
+        const notes=await evaluate("document.querySelector('#reading-and-source-guide').parentElement.textContent");
+        assert(notes.includes('cultured networks')&&notes.includes('temporal asymmetry')&&notes.includes('finite nonnegative interval'),'Missing approved transcription/stability guide');
+        result.illustration=illustration;
       }
       if(path===plasticityPath){
         await evaluate("document.querySelector('#additional-resources figure img').scrollIntoView({block:'center'})");
@@ -247,9 +290,9 @@ try{
       if(!path&&mobile){
         assert(await evaluate('(()=>{const b=document.querySelector(".menu-toggle");b.click();const opened=getComputedStyle(document.getElementById("primary-menu")).display!=="none";b.click();return opened&&b.getAttribute("aria-expanded")==="false"})()'),'Mobile menu did not open and close');
       }
-      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||path===plasticityPath||isApp){
+      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||path===plasticityPath||path===scalingPath||isApp){
         const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.min(6500,await evaluate('document.documentElement.scrollHeight')),scale:1}});
-        await fs.writeFile('dist/_qa/'+size+'-'+(isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':isSTDP?'stdp':path===plasticityPath?'stdp-lesson':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
+        await fs.writeFile('dist/_qa/'+size+'-'+(isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':isSTDP?'stdp':isFilter?'synaptic-filtering':path===scalingPath?'scaling-lesson':path===plasticityPath?'stdp-lesson':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
       }
       checks.push({size,path,...result});
     }
