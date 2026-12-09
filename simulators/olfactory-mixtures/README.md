@@ -69,7 +69,7 @@ For verification, `window.OlfactoryApp.getState()` exposes the actual current `{
 
 A single CSV has typed equilibrium and kinetic rows for each receptor. It includes all matched single/mixed activations, L1 values/defined flags, every five-state occupancy, current phase/reference/input, all committed receptor/concentration/kinetic settings, microscopic rates with unit-bearing headers, all-receptor/units JSON, selected time/phase/receptor, playback state, source and numerical method. Null normalized values are empty numeric fields with false defined flags. All 164 time samples are exported for all receptors regardless of the current reveal time; duplicate pre/post input-edge timestamps are intentional.
 
-PNG includes raw and L1 plots, the selected receptor's currently revealed time course, receptor/concentration/scale settings, source/method and selection/phase context. Both downloads use native Blobs, preserve settings/time/selection/playback and are blocked while an edit is uncommitted.
+PNG includes raw and L1 plots, the selected receptor's currently revealed time course, receptor/concentration/scale settings, source/method and selection/phase context. Its plots are rendered independently on 1140-pixel-wide offscreen canvases at pixel ratio 1 (300 pixels high for population plots, 330 for kinetics), then composed one-to-one. It does not stretch the phone/desktop screen raster or resize any visible canvas. Both downloads use native Blobs, preserve settings/time/selection/playback and are blocked while an edit is uncommitted.
 
 ```sh
 node --check app.js
