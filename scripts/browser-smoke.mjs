@@ -18,6 +18,8 @@ const filterPath='simulators/synaptic-filtering/';
 const scalingPath='synaptic-scaling-and-redistribution/';
 const mauthnerPath='simulators/mauthner-integration/';
 const mauthnerLessonPath='connections/mauthner-cells-from-sensory-evidence-to-escape/';
+const thalamicPath='simulators/thalamic-firing/';
+const thalamusLessonPath='thalamus-firing-mode-and-synaptic-interactions/';
 let activeAppURL=null;
 const networkRequests=new Map();
 let appDiagnostics=null;
@@ -250,6 +252,28 @@ async function checkMauthnerControls(size){
   await selectMauthnerPreset('overlap');
   return cases;
 }
+const thalamicState=()=>evaluate(`(()=>{
+ const number=id=>Number.parseFloat(document.getElementById(id).textContent.replaceAll('−','-'));
+ return {chosenCount:number('testCountConditioned'),referenceCount:number('testCountReference'),chosenV:number('onsetVConditioned'),referenceV:number('onsetVReference'),chosenH:number('onsetHConditioned'),referenceH:number('onsetHReference'),chosenTotal:number('totalCountConditioned'),referenceTotal:number('totalCountReference'),tCurrent:document.getElementById('tCurrent').checked,testCurrent:Number(document.getElementById('testCurrent').value),testDuration:Number(document.getElementById('testDuration').value),timeWindow:document.getElementById('timeWindow').value,width:document.documentElement.scrollWidth,viewport:innerWidth};
+})()`);
+const selectThalamicPreset=value=>evaluate(`(()=>{const e=document.getElementById('preset');e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('change',{bubbles:true}));return true})()`);
+async function checkThalamicControls(size){
+ const cases=[];
+ const snapshot=async name=>{const state=await thalamicState();assert([state.chosenCount,state.referenceCount,state.chosenV,state.referenceV,state.chosenH,state.referenceH].every(Number.isFinite),'Nonfinite thalamic readout: '+size+' '+name);assert(state.chosenH>=0&&state.chosenH<=1&&state.referenceH>=0&&state.referenceH<=1,'Invalid availability');assert(state.width<=state.viewport+1,'Thalamic page overflow: '+size+' '+name);cases.push({name,...state});return state;};
+ let state=await snapshot('conditioned versus depolarized-hold reference');
+ assert(state.chosenCount===5&&state.referenceCount===0,'Default IFB test-window comparison failed');
+ assert(Math.abs(state.chosenV-(-71.2473221179))<0.001&&Math.abs(state.chosenH-.781455824619)<.0001,'Conditioned onset state differs from independent reference');
+ assert(Math.abs(state.referenceV-(-56.6054297923))<.001&&state.referenceH===0,'Depolarized-hold reference state failed');
+ await selectThalamicPreset('noT');state=await snapshot('remove T current');assert(!state.tCurrent&&state.chosenCount===0&&state.referenceCount===0,'Removing T current should remove the default low-threshold-supported response');
+ await selectThalamicPreset('strongNoT');state=await snapshot('ordinary repeated spikes without T');assert(!state.tCurrent&&state.testCurrent===2&&state.testDuration===200&&state.chosenCount===7&&state.referenceCount===7,'Strong input must still produce ordinary repeated reset events without T current');
+ await selectThalamicPreset('short');state=await snapshot('short conditioning history');assert(state.chosenCount===0&&state.referenceCount===0,'Short conditioning preset mismatch');
+ await selectThalamicPreset('longdelay');state=await snapshot('long zero-current delay');assert(state.chosenCount===6&&state.referenceCount===5,'Long delay must allow reference availability to recover');
+ await selectThalamicPreset('conditioning');state=await snapshot('restore default');
+ await evaluate("(()=>{const e=document.getElementById('timeWindow');e.value='test';e.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
+ state=await snapshot('zoom test window without changing predictions');assert(state.timeWindow==='test'&&state.chosenCount===5&&state.referenceCount===0,'Changing view must preserve full model measurements');
+ return cases;
+}
+
 try{
   for(let n=0;n<100;n++){try{if((await fetch('http://127.0.0.1:8765/')).ok)break}catch{}await wait(100)}
   const target=await request('Target.createTarget',{url:'about:blank'});
@@ -259,23 +283,31 @@ try{
   await fs.mkdir('dist/_qa',{recursive:true});
   for(const [size,width,height,mobile] of [['desktop',1440,1000,false],['mobile',390,844,true]]){
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
-    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,plasticityPath,itdPath,rfPath,creditPath,stdpPath,scalingPath,filterPath,mauthnerLessonPath,mauthnerPath]){
-      const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isSTDP=path===stdpPath,isFilter=path===filterPath,isMauthner=path===mauthnerPath,isApp=isITD||isRF||isCredit||isSTDP||isFilter||isMauthner;
+    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,plasticityPath,itdPath,rfPath,creditPath,stdpPath,scalingPath,filterPath,mauthnerLessonPath,mauthnerPath,thalamusLessonPath,thalamicPath]){
+      const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isSTDP=path===stdpPath,isFilter=path===filterPath,isMauthner=path===mauthnerPath,isThalamic=path===thalamicPath,isApp=isITD||isRF||isCredit||isSTDP||isFilter||isMauthner||isThalamic;
       const headingSelector=isApp?'main h1':'.entry-title,.page-title';
       activeAppURL=isApp?'http://127.0.0.1:8765/'+path:null;
       appDiagnostics=isApp?{javascriptErrors:[],resourceFailures:[]}:null;
       await send('Page.navigate',{url:'http://127.0.0.1:8765/'+path});
-      const appReady=isITD?'typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':isRF?'typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))':isSTDP?'typeof STDPModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("pairUpdate")?.textContent))':isMauthner?'typeof MauthnerModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("meanM")?.textContent))':isFilter?'typeof SynapticModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("firstResponse")?.textContent))':'typeof CreditModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("loss")?.textContent))';
+      const appReady=isITD?'typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':isRF?'typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))':isSTDP?'typeof STDPModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("pairUpdate")?.textContent))':isMauthner?'typeof MauthnerModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("meanM")?.textContent))':isThalamic?'typeof ThalamicModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("testCountConditioned")?.textContent))':isFilter?'typeof SynapticModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("firstResponse")?.textContent))':'typeof CreditModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("loss")?.textContent))';
       for(let n=0;n<100;n++){await wait(100);if(await evaluate('document.readyState !== "loading" && !!document.querySelector('+JSON.stringify(headingSelector)+')'+(isApp?' && location.pathname==='+JSON.stringify('/'+path)+' && '+appReady:'')))break}
       await evaluate('document.fonts.ready.then(()=>true)');await wait(300);
       const result=await evaluate('({title:document.title,heading:document.querySelector('+JSON.stringify(headingSelector)+')?.innerText,width:document.documentElement.scrollWidth,viewport:innerWidth})');
       assert(result.heading,'Missing heading: '+path);
       assert(result.width<=result.viewport+1,'Horizontal overflow: '+size+' '+path+' '+JSON.stringify(result));
       if(isApp){
-        result.simulatorCases=await (isITD?checkITDControls(size):isRF?checkRFControls(size):isSTDP?checkSTDPControls(size):isFilter?checkFilterControls(size):isMauthner?checkMauthnerControls(size):checkCreditControls(size));
+        result.simulatorCases=await (isITD?checkITDControls(size):isRF?checkRFControls(size):isSTDP?checkSTDPControls(size):isFilter?checkFilterControls(size):isMauthner?checkMauthnerControls(size):isThalamic?checkThalamicControls(size):checkCreditControls(size));
         assert.equal(appDiagnostics.javascriptErrors.length,0,'Simulator JavaScript errors: '+JSON.stringify(appDiagnostics.javascriptErrors));
         assert.equal(appDiagnostics.resourceFailures.length,0,'Simulator resource failures: '+JSON.stringify(appDiagnostics.resourceFailures));
         result.diagnostics=appDiagnostics;
+      }
+
+      if(path===thalamusLessonPath){
+        await evaluate("document.querySelector('#additional-resources figure img').scrollIntoView({block:'center'})");
+        for(let n=0;n<50;n++){if(await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img');return i.complete&&i.naturalWidth>0})()"))break;await wait(100)}
+        const illustration=await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img');return {src:i.src,width:i.naturalWidth,height:i.naturalHeight,origin:location.origin}})()");
+        assert(illustration.src===illustration.origin+'/lesson-additions/thalamic-firing/figure.png'&&illustration.width===1200&&illustration.height===2655,'Thalamic illustration route/dimensions failed: '+JSON.stringify(illustration));
+        result.illustration=illustration;
       }
       if(path===mauthnerLessonPath){
         await evaluate("document.querySelector('main figure img').scrollIntoView({block:'center'})");
@@ -336,14 +368,14 @@ try{
       if(!path&&mobile){
         assert(await evaluate('(()=>{const b=document.querySelector(".menu-toggle");b.click();const opened=getComputedStyle(document.getElementById("primary-menu")).display!=="none";b.click();return opened&&b.getAttribute("aria-expanded")==="false"})()'),'Mobile menu did not open and close');
       }
-      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||path===plasticityPath||path===scalingPath||path===mauthnerLessonPath||isApp){
+      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||path===plasticityPath||path===scalingPath||path===mauthnerLessonPath||path===thalamusLessonPath||isApp){
         const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.min(6500,await evaluate('document.documentElement.scrollHeight')),scale:1}});
-        await fs.writeFile('dist/_qa/'+size+'-'+(isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':isSTDP?'stdp':isFilter?'synaptic-filtering':isMauthner?'mauthner-integration':path===mauthnerLessonPath?'mauthner-lesson':path===scalingPath?'scaling-lesson':path===plasticityPath?'stdp-lesson':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
+        await fs.writeFile('dist/_qa/'+size+'-'+(isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':isSTDP?'stdp':isFilter?'synaptic-filtering':isMauthner?'mauthner-integration':isThalamic?'thalamic-firing':path===thalamusLessonPath?'thalamus-lesson':path===mauthnerLessonPath?'mauthner-lesson':path===scalingPath?'scaling-lesson':path===plasticityPath?'stdp-lesson':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
       }
       checks.push({size,path,...result});
     }
   }
-  assert.equal(checks.length,50,'Desktop/mobile target coverage must include all existing and new routes');
+  assert.equal(checks.length,54,'Desktop/mobile target coverage must include all existing and new routes');
   await fs.writeFile('dist/_qa/browser-checks.json',JSON.stringify({checks,passed:true},null,2));
   console.log(JSON.stringify({browserChecks:checks.length,passed:true}));
 }finally{chrome.kill('SIGTERM');server.kill('SIGTERM')}

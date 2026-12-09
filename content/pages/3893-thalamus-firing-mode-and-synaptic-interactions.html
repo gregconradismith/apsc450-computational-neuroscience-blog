@@ -17,3 +17,61 @@
 
 
 <p class="wp-block-paragraph"></p>
+
+<section id="additional-resources">
+<h2>Additional resources</h2>
+<p>The guide, illustration, and workbench below supplement the original preparation. The optional readings do not add required pages.</p>
+
+<h3 id="thalamus-reading-guide">A route through the assigned reading</h3>
+<p>Read <strong>Steriade, McCormick, and Sejnowski (1993), <em>Thalamocortical oscillations in the sleeping and aroused brain</em>, complete article, pp. 679–685</strong>. The <a href="https://papers.cnl.salk.edu/PDFs/Thalamocortical%20Oscillations%20in%20the%20Sleeping%20and%20Aroused%20Brain%201993-3480.pdf">open coauthor-archive PDF</a> has a cover sheet: the article occupies <strong>PDF pages 2–8</strong>. This is the same assigned article listed in <strong>Blackboard → Course Content → Readings → April 6</strong>; see the <a href="../readings/">course reading-access guide</a> for access information.</p>
+<ol>
+<li><strong>Start with one relay cell.</strong> Identify a low-threshold calcium event, the faster action potentials it can support, and the preceding membrane-voltage history. What recording or intervention distinguishes the slow event from the fast spikes?</li>
+<li><strong>Add the circuit.</strong> Follow excitation and inhibition through relay and reticular neurons. Which parts of a response depend on intrinsic membrane properties, and which require interaction among cells?</li>
+<li><strong>Change the scale.</strong> Compare spindle, delta, and slower cortical rhythms without assuming they have identical mechanisms. For each example, note the preparation, recording scale, and manipulation: an isolated-cell response, a population rhythm, and an EEG observation establish different things.</li>
+</ol>
+
+<h3 id="thalamus-glossary">Mechanisms and measurements</h3>
+<dl>
+<dt><strong>Low-threshold calcium event</strong></dt>
+<dd>A relatively slow depolarization involving T-type calcium channels. A sufficiently negative voltage history can allow these channels to recover from inactivation; subsequent depolarization can recruit the available current. “Low threshold” distinguishes this event from the threshold for fast action potentials, not a universal voltage shared by every cell.</dd>
+<dt><strong>Fast action potentials</strong></dt>
+<dd>Brief spikes whose rapid upstroke is primarily sodium-dependent. Several can ride on a low-threshold calcium event. They are distinct from its slower envelope.</dd>
+<dt><strong>Operational burst classification</strong></dt>
+<dd>A rule identifying spike clusters from their timing, often using interspike intervals and preceding silence. State the rule used. An extracellularly identified cluster does not directly measure a calcium event or channel availability.</dd>
+<dt><strong>Rebound response</strong></dt>
+<dd>A response after hyperpolarization. Recovery from inactivation can prepare a later low-threshold event, but release from inhibition alone does not guarantee that the cell reaches the activation range.</dd>
+<dt><strong>Population rhythm</strong></dt>
+<dd>Coordinated activity across cells. A rebound in one neuron does not by itself establish a spindle, a sleep state, or a macroscopic EEG rhythm.</dd>
+</dl>
+<p><strong>Availability is a state, not a label.</strong> In the workbench, higher <em>h</em> means greater T-current availability. Hyperpolarization can increase <em>h</em> through recovery from inactivation; depolarization can decrease it through inactivation. A cell’s instantaneous voltage does not specify this history. Burst firing can occur during wakefulness, and tonic firing need not be a passive sensory relay.</p>
+
+<h3 id="thalamus-circuit">A representative circuit and questions about evidence</h3>
+<figure>
+<a href="../lesson-additions/thalamic-firing/figure.png"><img src="../lesson-additions/thalamic-firing/figure.png" alt="Two conceptual panels: voltage history changes T-channel availability and relay-cell responses; a signed circuit shows excitatory relay and layer-6 projections and inhibitory reticular feedback." width="1200" height="2655" loading="lazy" style="display:block;width:100%;max-width:800px;height:auto;margin:auto"></a>
+<figcaption>Original teaching schematic, not recorded data or a fitted simulation. Top: qualitative relay-cell responses, with no universal voltage or time scale. Bottom: selected connections in a representative sensory thalamocortical circuit; arrowheads and + indicate excitation, bars and − indicate inhibition. The cortex box groups recipients of relay output and layer-6 feedback sources; relay output is not restricted to layer 6. Sensory drivers, other inhibitory sources, local interneurons, and neuromodulatory pathways are omitted. Connectivity varies across nuclei and species. <a href="../lesson-additions/thalamic-firing/figure.svg">Editable SVG / larger view</a>.</figcaption>
+</figure>
+<p>Relay neurons excite cortex and reticular neurons. Layer-6 corticothalamic neurons excite relay and reticular neurons; the thalamic reticular nucleus (TRN) inhibits relay neurons. Thus an excitatory cortical projection can have a net suppressive effect through an indirect inhibitory path. Circuit signs alone do not determine the response: timing, strength, voltage history, and other inputs matter.</p>
+<ul>
+<li>Why can inhibition help prepare a later excitatory burst? Explain recovery from inactivation separately from the subsequent depolarization.</li>
+<li>What measurement would distinguish a calcium envelope from a cluster of fast spikes? What could an extracellular recording leave unresolved?</li>
+<li>What coupling and synchrony would need adding before a single-cell rebound could help generate a population rhythm?</li>
+<li>Which observation would refute “bursts occur only in sleep”? Why would that leave relationships between firing mode and behavioral state open for investigation?</li>
+</ul>
+
+<h3 id="thalamus-model">Explore voltage history and T-current availability</h3>
+<p>Open the <a href="../simulators/thalamic-firing/">thalamic firing workbench</a>. It uses the minimal integrate-and-fire-or-burst (IFB) framework of <a href="https://bpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/a/2050/files/2019/11/137-2000-SmithEtal00.pdf">Smith, Cox, Sherman, and Rinzel (2000), <em>Fourier analysis of sinusoidally driven thalamocortical relay neurons and a minimal integrate-and-fire-or-burst model</em></a>, <em>Journal of Neurophysiology</em> 83, 588–610. Compare voltage, applied current, T-current availability <em>h</em>, the modeled T current, and fast-spike event markers.</p>
+<p>The model’s T-current activation is an idealized voltage switch. Fast spikes are threshold/reset events; the workbench does not resolve sodium action-potential waveforms or a detailed calcium-spike waveform. A fast-spike reset changes voltage but leaves <em>h</em> continuous. The hard activation switch also omits the biological dependence on the rate of depolarization. This single-cell model does not reproduce a thalamocortical network, dendritic calcium spread, sleep stages, or EEG.</p>
+<p><strong>Default comparison — current clamp:</strong> both trials start at −55 mV with <em>h</em> = 0; this initial state is imposed, rather than generated by a simulated earlier history. The chosen trial receives −0.3 µA/cm<sup>2</sup> for 160 ms. During the same interval, the <strong>depolarized-hold reference</strong> receives a fixed +0.35 µA/cm<sup>2</sup>, which balances the leak at −55 mV when <em>h</em> = 0; it is not a voltage clamp. Both then receive a 10-ms delay at zero current, the same +0.7 µA/cm<sup>2</sup> test for 100 ms, and 100 ms at zero current afterward. Compare test-onset voltage and <em>h</em>, not just the injected test pulse.</p>
+<ol>
+<li><strong>Condition the state.</strong> Record initial <em>h</em>, conditioning current and duration, delay/holding current, and test-onset voltage. Compare identical test pulses after different histories. A long ordinary rest can itself restore availability; a delay can restore or remove it depending on the intervening voltage. Identical injected pulses need not start from identical voltages.</li>
+<li><strong>Remove the T current.</strong> Repeat a protocol with its conductance set to zero. Which response difference disappears? A sufficiently strong input can still evoke repeated ordinary integrate-and-fire spikes, so “several spikes” is not enough to establish a low-threshold calcium event.</li>
+<li><strong>Explain a limitation.</strong> Predict what should happen after ending hyperpolarization, then check whether voltage actually enters the T-current activation range. Explain why this result cannot by itself identify a spindle or an awake/asleep state.</li>
+</ol>
+
+<h3 id="thalamus-further-reading">Modern perspectives — optional</h3>
+<ul>
+<li><strong>Paricio-Montesinos, R., and Gründemann, J. (2025). <a href="https://pub.dzne.de/record/281108/files/DZNE-2025-01069.pdf">Sensory thalamus function, plasticity and neuromodulation in health and disease</a>.</strong> <em>Brain Research Bulletin</em> 230, 111508. Suggested focus: <strong>Figure 1 and Sections 2 and 4</strong>, on sensory pathways and reticular regulation. Use this review to orient the circuit and extend the account beyond passive relay. First-/higher-order classification concerns driver organization; nuclei differ, and higher-order nuclei need not lack peripheral input.</li>
+<li><strong>Dimwamwa, E. D., Pala, A., Chundru, V., Wright, N. C., and Stanley, G. B. (2024). <a href="https://www.nature.com/articles/s41467-024-47863-8">Dynamic corticothalamic modulation of the somatosensory thalamocortical circuit during wakefulness</a>.</strong> <em>Nature Communications</em> 15, 3529. Suggested focus: <strong>Figures 5–6 and corresponding Results</strong>; Figure 1 gives optional experimental setup. Figure 5 manipulates L6 population synchrony in awake mice without a detected change in mean population firing rate. Increased synchrony enhances ongoing firing in the ventral posteromedial thalamus (VPm); low-synchrony suppression relative to no LED illumination is not significant in that comparison. Keep ongoing and stimulus-evoked responses distinct: selectively increasing synchrony did not further change VPm sensory responses. Figure 6 offers a reduced VPm/TRN leaky integrate-and-fire (LIF) circuit explanation; its conductances are model variables, and its nodes do not model T-channel bursting.</li>
+</ul>
+<p>For the learning question, use the existing CN Connections resource <a href="../connections/do-neuronal-bursts-tell-the-brain-what-to-learn/">Do neuronal bursts tell the brain what to learn?</a>, discussing Heimburg et al. (2026). Its suggested Figures 1–4 and 6 connect recordings, rule reversal, and intervention. Burst suppression implicates T-type-channel-dependent activity in that task without establishing direct instruction of synaptic plasticity or a mathematical error signal.</p>
+</section>

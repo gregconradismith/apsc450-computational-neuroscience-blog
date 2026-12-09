@@ -66,6 +66,8 @@ node simulators/credit-assignment/verify.cjs
 node simulators/credit-assignment/verify-interaction.cjs
 node simulators/mauthner-integration/verify.cjs
 node simulators/mauthner-integration/verify-interaction.cjs
+node simulators/thalamic-firing/verify.cjs
+node simulators/thalamic-firing/verify-interaction.cjs
 python3 scripts/verify_private_links.py
 python3 scripts/build.py
 python3 scripts/check_site.py

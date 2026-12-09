@@ -281,8 +281,20 @@
       "bytes": 283185,
       "sha256": "824feb7d9e0c03c3907e63d6e73e73d29c434bdddfd25de403ea0ebc52e100c2",
       "source": "Original CN teaching illustration; Mauthner integration and indirect circuit evidence, December 9, 2026"
+    },
+    {
+      "file": "lesson-additions/thalamic-firing/figure.png",
+      "bytes": 314582,
+      "sha256": "2fa103e699dc8c8430e9e8f7c6f36ec3c2429bed35d3a6d893b32c41faef8b08",
+      "source": "Approved original thalamic voltage-history and signed-circuit illustration, December 9, 2026"
+    },
+    {
+      "file": "lesson-additions/thalamic-firing/figure.svg",
+      "bytes": 7245,
+      "sha256": "61d9dc75b20b08637763710e6e634915473aec650b981d7e5c3d300a647485ed",
+      "source": "Approved original thalamic voltage-history and signed-circuit illustration, December 9, 2026"
     }
   ],
   "missing": [],
-  "total_bytes": 234706786
+  "total_bytes": 235028613
 }

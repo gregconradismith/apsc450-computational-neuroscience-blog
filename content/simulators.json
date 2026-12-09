@@ -64,5 +64,16 @@
       "model.js",
       "app.js"
     ]
+  },
+  {
+    "slug": "thalamic-firing",
+    "title": "Thalamic firing and voltage-history workbench",
+    "lesson": "/thalamus-firing-mode-and-synaptic-interactions/",
+    "files": [
+      "index.html",
+      "styles.css",
+      "model.js",
+      "app.js"
+    ]
   }
 ]

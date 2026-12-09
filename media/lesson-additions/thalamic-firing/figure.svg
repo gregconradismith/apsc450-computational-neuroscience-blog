@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1770" viewBox="0 0 800 1770" role="img" aria-labelledby="title desc">
+<title id="title">Thalamic firing: intrinsic mechanism and selected circuit connections</title>
+<desc id="desc">Original conceptual teaching diagram. Prior negative voltage history permits T-type calcium current availability to recover, allowing a later depolarization to recruit a slow event and fast spikes. A more depolarized history lowers availability. The second panel has excitatory relay-to-cortex, relay-to-reticular, and layer-six cortical feedback projections, with inhibitory reticular-to-relay input. This is a selected representative circuit, not a universal anatomical map or sleep classifier.</desc>
+<defs>
+<marker id="exc" markerUnits="userSpaceOnUse" viewBox="0 0 18 18" refX="16" refY="9" markerWidth="18" markerHeight="18" orient="auto"><path d="M1 1L17 9L1 17Z" fill="#23628c"/></marker>
+<marker id="inh" markerUnits="userSpaceOnUse" viewBox="0 0 18 28" refX="14" refY="14" markerWidth="18" markerHeight="28" orient="auto"><path d="M14 2V26" stroke="#955215" stroke-width="5"/></marker>
+</defs>
+<rect width="800" height="1770" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172c3d">
+<text x="40" y="58" font-size="39" font-weight="700" text-anchor="start" fill="#172c3d">Thalamic firing: two levels</text>
+<text x="40" y="105" font-size="32" font-weight="700" text-anchor="start" fill="#172c3d">A. Voltage history and the intrinsic response</text>
+<text x="40" y="148" font-size="28" font-weight="400" text-anchor="start" fill="#465d6b">Conceptual traces; not to scale or fitted data</text>
+<text x="60" y="218" font-size="31" font-weight="700" text-anchor="start" fill="#172c3d">Negative history: T availability can recover</text>
+<path d="M100 450H740 M100 450V260" fill="none" stroke="#9badb9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="290" font-size="28" font-weight="400" text-anchor="start" fill="#172c3d">V</text>
+<text x="670" y="489" font-size="28" font-weight="400" text-anchor="start" fill="#172c3d">time</text>
+<path d="M110 426H275 C305 426 325 353 355 353 L367 353 L371 279 L378 351 L393 351 L397 270 L404 354 L420 354 L424 286 L431 362 C467 399 480 426 520 426 H730" fill="none" stroke="#23628c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="130" y="325" font-size="28" font-weight="400" text-anchor="start" fill="#172c3d">Later</text>
+<text x="130" y="360" font-size="28" font-weight="400" text-anchor="start" fill="#172c3d">depolarization</text>
+<path d="M260 372L296 410" fill="none" stroke="#23628c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#exc)"/>
+<text x="495" y="282" font-size="28" font-weight="400" text-anchor="start" fill="#172c3d">Fast action</text>
+<text x="495" y="318" font-size="28" font-weight="400" text-anchor="start" fill="#172c3d">potentials</text>
+<path d="M490 325L432 301" fill="none" stroke="#23628c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#exc)"/>
+<text x="280" y="515" font-size="29" font-weight="400" text-anchor="start" fill="#172c3d">Slow calcium event</text>
+<path d="M355 480L350 388" fill="none" stroke="#23628c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#exc)"/>
+<text x="60" y="585" font-size="31" font-weight="700" text-anchor="start" fill="#172c3d">Depolarized history: T availability falls</text>
+<path d="M100 800H740 M100 800V625" fill="none" stroke="#9badb9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="655" font-size="28" font-weight="400" text-anchor="start" fill="#172c3d">V</text>
+<text x="670" y="839" font-size="28" font-weight="400" text-anchor="start" fill="#172c3d">time</text>
+<path d="M110 736H264 L273 658 L282 736 H357 L366 658 L375 736 H450 L459 658 L468 736 H543 L552 658 L561 736 H730" fill="none" stroke="#955215" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="890" font-size="30" font-weight="400" text-anchor="start" fill="#172c3d">Tonic spikes; no slow envelope shown</text>
+<rect x="40" y="927" width="720" height="76" rx="12" fill="#f0f6fa" stroke="#cbd9e2" stroke-width="2"/>
+<text x="400" y="973" font-size="30" font-weight="700" text-anchor="middle" fill="#172c3d">Availability depends on voltage and time.</text>
+<text x="40" y="1068" font-size="32" font-weight="700" text-anchor="start" fill="#172c3d">B. Selected connections in a sensory circuit</text>
+<path d="M228 1430L335 1247" fill="none" stroke="#23628c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#exc)"/>
+<path d="M275 1230C115 1250 110 1325 165 1430" fill="none" stroke="#23628c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#exc)"/>
+<path d="M522 1247L592 1430" fill="none" stroke="#23628c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#exc)"/>
+<path d="M350 1480H450" fill="none" stroke="#23628c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#exc)"/>
+<path d="M560 1540C540 1640 220 1640 210 1547" fill="none" stroke="#955215" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#inh)"/>
+<rect x="250" y="1120" width="310" height="130" rx="12" fill="#f0f6fa" stroke="#cbd9e2" stroke-width="2"/>
+<text x="405" y="1165" font-size="36" font-weight="700" text-anchor="middle" fill="#172c3d">Cortex</text>
+<text x="405" y="1204" font-size="27" font-weight="400" text-anchor="middle" fill="#172c3d">several target layers</text>
+<text x="405" y="1238" font-size="27" font-weight="400" text-anchor="middle" fill="#172c3d">feedback from L6</text>
+<rect x="70" y="1430" width="280" height="110" rx="12" fill="#f0f6fa" stroke="#cbd9e2" stroke-width="2"/>
+<text x="210" y="1475" font-size="32" font-weight="700" text-anchor="middle" fill="#172c3d">Relay neuron</text>
+<text x="210" y="1515" font-size="28" font-weight="400" text-anchor="middle" fill="#172c3d">excitatory</text>
+<rect x="450" y="1430" width="280" height="110" rx="12" fill="#fbf3e9" stroke="#d9b98e" stroke-width="2"/>
+<text x="590" y="1475" font-size="32" font-weight="700" text-anchor="middle" fill="#172c3d">TRN neuron</text>
+<text x="590" y="1515" font-size="28" font-weight="400" text-anchor="middle" fill="#172c3d">inhibitory</text>
+<text x="320" y="1340" font-size="42" font-weight="700" text-anchor="start" fill="#23628c">+</text>
+<text x="105" y="1340" font-size="42" font-weight="700" text-anchor="start" fill="#23628c">+</text>
+<text x="600" y="1340" font-size="42" font-weight="700" text-anchor="start" fill="#23628c">+</text>
+<text x="390" y="1463" font-size="42" font-weight="700" text-anchor="middle" fill="#23628c">+</text>
+<text x="385" y="1655" font-size="46" font-weight="700" text-anchor="middle" fill="#955215">−</text>
+<text x="40" y="1690" font-size="30" font-weight="400" text-anchor="start" fill="#172c3d">+ excitation (arrow)     − inhibition (bar)</text>
+<text x="40" y="1732" font-size="29" font-weight="400" text-anchor="start" fill="#465d6b">Representative circuit; omitted pathways matter.</text>
+</g></svg>
