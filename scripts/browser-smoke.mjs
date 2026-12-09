@@ -391,7 +391,11 @@ async function checkOlfactoryControls(size){
  s=await snapshot('select a receptor and advance time');
  assert(s.selectedIndex===2&&s.time>0,'Kinetic selection did not advance');
  const csv=await captureOlfactoryExport('exportData');
- assert(csv.bytes>1000&&/19|activation|receptor/i.test(csv.text)&&/kineticScale|kinetic.scale|slowdown/i.test(csv.text),'CSV missing response/parameter context');
+ assert(csv.type.startsWith('text/csv')&&csv.bytes>1000,'CSV must contain a nonempty data payload');
+ const csvHeader=csv.text.split('\n')[0].split(',');
+ assert(csvHeader.length===52&&new Set(csvHeader).size===52,'CSV must preserve its complete unique field schema');
+ for(const key of ['active_fraction','matched_A_alone','matched_B_alone','matched_mixture','kinetic_time_scale_s','selected_time_s','selected_phase','A_kon_uM_inverse_s_inverse','rate_units_json','population_normalization','source','method'])assert(csvHeader.includes(key),'CSV missing context field: '+key);
+ assert(csv.text.trimEnd().split('\n').length===661,'CSV must include four equilibrium and 656 kinetic records');
  await fs.writeFile('dist/_qa/'+size+'-olfactory-export.csv',csv.text);
  const png=await captureOlfactoryExport('snapshot');
  assert(png.type==='image/png'&&png.bytes>5000&&png.data.startsWith('data:image/png;base64,'),'PNG export invalid');
