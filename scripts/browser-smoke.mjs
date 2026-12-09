@@ -321,6 +321,86 @@ async function checkPlaceFieldControls(size){
  return cases;
 }
 
+const olfactoryPath='simulators/olfactory-mixtures/';
+const olfactionLessonPath='olfactory-coding/';
+const olfactoryState=()=>evaluate(`(()=>{
+ const s=OlfactoryApp.getState();
+ return {params:s.params,rows:s.trial.rows,patterns:s.trial.patterns,pending:s.pending,
+  selectedIndex:s.selectedIndex,selectedReceptor:s.selectedReceptor,time:s.time,phase:s.phase,
+  width:document.documentElement.scrollWidth,viewport:innerWidth,
+  normalization:document.getElementById('normalizationNote').textContent,
+  exportDisabled:document.getElementById('exportData').disabled};
+})()`);
+const setOlfactoryControl=(id,value,event='change')=>evaluate(`(()=>{
+ const e=document.getElementById(${JSON.stringify(id)});e.value=${JSON.stringify(String(value))};
+ e.dispatchEvent(new Event(${JSON.stringify(event)},{bubbles:true}));return true;
+})()`);
+async function captureOlfactoryExport(id){
+ return evaluate(`(async()=>{
+  const original=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;
+  let blob;
+  URL.createObjectURL=function(value){blob=value;return original.call(this,value)};
+  HTMLAnchorElement.prototype.click=function(){};
+  try{
+   document.getElementById(${JSON.stringify(id)}).click();
+   for(let n=0;n<80&&!blob;n++)await new Promise(r=>setTimeout(r,25));
+   if(!blob)throw Error('Export produced no Blob');
+   if(blob.type.includes('csv'))return {type:blob.type,bytes:blob.size,text:await blob.text()};
+   const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob)});
+   return {type:blob.type,bytes:blob.size,data};
+  }finally{URL.createObjectURL=original;HTMLAnchorElement.prototype.click=click}
+ })()`);
+}
+async function checkOlfactoryControls(size){
+ const cases=[];
+ const snapshot=async name=>{
+  const s=await olfactoryState();
+  assert(s.rows.length===4&&s.rows.every(r=>[r.A,r.B,r.mix,r.kdA,r.kdB].every(Number.isFinite)),'Invalid receptor response: '+size+' '+name);
+  assert(s.width<=s.viewport+1,'Olfactory controls caused overflow: '+size+' '+name);
+  for(const key of ['A','B','mix']){
+   const raw=s.rows.map(r=>r[key]),total=raw.reduce((a,b)=>a+b,0);
+   if(total===0)assert(s.patterns[key]===null,'Zero input must not manufacture a normalized identity');
+   else assert(Math.abs(s.patterns[key].reduce((a,b)=>a+b,0)-1)<1e-12,'L1 pattern must sum to one');
+  }
+  cases.push({name,...s});return s;
+ };
+ let s=await snapshot('default matched-concentration competition');
+ assert(Math.abs(s.rows[0].A-.45)<1e-12&&Math.abs(s.rows[0].mix-19/120)<1e-12,'Competition fixture differs from independent reference');
+ await setOlfactoryControl('cB',0);s=await snapshot('A only');
+ assert(s.rows.every(r=>r.mix===r.A&&r.B===0),'A-only comparison inconsistent');
+ await setOlfactoryControl('cA',0);s=await snapshot('zero input');
+ assert(s.rows.every(r=>r.A===0&&r.B===0&&r.mix===0)&&/unavailable|undefined|no response|zero/i.test(s.normalization),'Zero response must be explicit');
+ await setOlfactoryControl('cB',20);s=await snapshot('B only at maximum concentration');
+ assert(s.rows.every(r=>r.mix===r.B),'B-only comparison inconsistent');
+ await setOlfactoryControl('preset','concentration');await snapshot('concentration-dependent saturation preset');
+ await setOlfactoryControl('preset','equal-efficacy');await snapshot('equal efficacy preset');
+ await setOlfactoryControl('preset','competition');
+ await evaluate("document.getElementById('advanced').open=true");
+ await setOlfactoryControl('r0_eA',0);await setOlfactoryControl('r0_eB',0);s=await snapshot('valid silent competitive receptor');
+ assert(s.rows[0].A===0&&s.rows[0].B===0&&s.rows[0].mix===0,'Zero efficacy should not create activation');
+ await setOlfactoryControl('preset','competition');
+ const before=await olfactoryState();
+ await setOlfactoryControl('cA','','input');s=await snapshot('temporary blank pauses pending edits');
+ assert(s.pending&&s.exportDisabled&&s.params.cA===before.params.cA,'Pending edit must preserve last committed inputs and block export');
+ await evaluate("document.getElementById('discardEdits').click()");s=await snapshot('discard pending edit');
+ assert(!s.pending&&s.params.cA===before.params.cA,'Discard should restore committed setup');
+ await setOlfactoryControl('kineticScale',.1);const fast=await snapshot('fast illustrative kinetics');
+ await setOlfactoryControl('kineticScale',10);s=await snapshot('slow illustrative kinetics');
+ assert(JSON.stringify(s.rows)===JSON.stringify(fast.rows),'Rate scaling must preserve equilibrium');
+ await setOlfactoryControl('receptor',2);await evaluate("document.getElementById('reset').click();document.getElementById('step').click()");
+ s=await snapshot('select a receptor and advance time');
+ assert(s.selectedIndex===2&&s.time>0,'Kinetic selection did not advance');
+ const csv=await captureOlfactoryExport('exportData');
+ assert(csv.bytes>1000&&/19|activation|receptor/i.test(csv.text)&&/kineticScale|kinetic.scale|slowdown/i.test(csv.text),'CSV missing response/parameter context');
+ await fs.writeFile('dist/_qa/'+size+'-olfactory-export.csv',csv.text);
+ const png=await captureOlfactoryExport('snapshot');
+ assert(png.type==='image/png'&&png.bytes>5000&&png.data.startsWith('data:image/png;base64,'),'PNG export invalid');
+ await fs.writeFile('dist/_qa/'+size+'-olfactory-export.png',Buffer.from(png.data.split(',')[1],'base64'));
+ await setOlfactoryControl('preset','competition');
+ await evaluate("document.getElementById('advanced').open=false");
+ return cases;
+}
+
 try{
   for(let n=0;n<100;n++){try{if((await fetch('http://127.0.0.1:8765/')).ok)break}catch{}await wait(100)}
   const target=await request('Target.createTarget',{url:'about:blank'});
@@ -330,25 +410,38 @@ try{
   await fs.mkdir('dist/_qa',{recursive:true});
   for(const [size,width,height,mobile] of [['desktop',1440,1000,false],['mobile',390,844,true]]){
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
-    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,plasticityPath,itdPath,rfPath,creditPath,stdpPath,scalingPath,filterPath,mauthnerLessonPath,mauthnerPath,thalamusLessonPath,thalamicPath,placeLessonPath,placeFieldPath,'olfactory-coding/','marrs-three-levels-of-inquiry/']){
-      const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isSTDP=path===stdpPath,isFilter=path===filterPath,isMauthner=path===mauthnerPath,isThalamic=path===thalamicPath,isPlaceField=path===placeFieldPath,isApp=isITD||isRF||isCredit||isSTDP||isFilter||isMauthner||isThalamic||isPlaceField;
+    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,plasticityPath,itdPath,rfPath,creditPath,stdpPath,scalingPath,filterPath,mauthnerLessonPath,mauthnerPath,thalamusLessonPath,thalamicPath,placeLessonPath,placeFieldPath,olfactionLessonPath,olfactoryPath,'marrs-three-levels-of-inquiry/']){
+      const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isSTDP=path===stdpPath,isFilter=path===filterPath,isMauthner=path===mauthnerPath,isThalamic=path===thalamicPath,isPlaceField=path===placeFieldPath,isOlfactory=path===olfactoryPath,isApp=isOlfactory||isITD||isRF||isCredit||isSTDP||isFilter||isMauthner||isThalamic||isPlaceField;
       const headingSelector=isApp?'main h1':'.entry-title,.page-title';
       activeAppURL=isApp?'http://127.0.0.1:8765/'+path:null;
       appDiagnostics=isApp?{javascriptErrors:[],resourceFailures:[]}:null;
       await send('Page.navigate',{url:'http://127.0.0.1:8765/'+path});
-      const appReady=isITD?'typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':isRF?'typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))':isSTDP?'typeof STDPModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("pairUpdate")?.textContent))':isMauthner?'typeof MauthnerModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("meanM")?.textContent))':isThalamic?'typeof ThalamicModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("testCountConditioned")?.textContent))':isPlaceField?'typeof PlaceFieldModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("accuracy")?.textContent))':isFilter?'typeof SynapticModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("firstResponse")?.textContent))':'typeof CreditModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("loss")?.textContent))';
+      const appReady=isOlfactory?'typeof OlfactoryModel!=="undefined" && typeof OlfactoryApp!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("totalMix")?.textContent))':isITD?'typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':isRF?'typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))':isSTDP?'typeof STDPModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("pairUpdate")?.textContent))':isMauthner?'typeof MauthnerModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("meanM")?.textContent))':isThalamic?'typeof ThalamicModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("testCountConditioned")?.textContent))':isPlaceField?'typeof PlaceFieldModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("accuracy")?.textContent))':isFilter?'typeof SynapticModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("firstResponse")?.textContent))':'typeof CreditModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("loss")?.textContent))';
       for(let n=0;n<100;n++){await wait(100);if(await evaluate('document.readyState !== "loading" && !!document.querySelector('+JSON.stringify(headingSelector)+')'+(isApp?' && location.pathname==='+JSON.stringify('/'+path)+' && '+appReady:'')))break}
       await evaluate('document.fonts.ready.then(()=>true)');await wait(300);
       const result=await evaluate('({title:document.title,heading:document.querySelector('+JSON.stringify(headingSelector)+')?.innerText,width:document.documentElement.scrollWidth,viewport:innerWidth})');
       assert(result.heading,'Missing heading: '+path);
       assert(result.width<=result.viewport+1,'Horizontal overflow: '+size+' '+path+' '+JSON.stringify(result));
       if(isApp){
-        result.simulatorCases=await (isITD?checkITDControls(size):isRF?checkRFControls(size):isSTDP?checkSTDPControls(size):isFilter?checkFilterControls(size):isMauthner?checkMauthnerControls(size):isThalamic?checkThalamicControls(size):isPlaceField?checkPlaceFieldControls(size):checkCreditControls(size));
+        result.simulatorCases=await (isOlfactory?checkOlfactoryControls(size):isITD?checkITDControls(size):isRF?checkRFControls(size):isSTDP?checkSTDPControls(size):isFilter?checkFilterControls(size):isMauthner?checkMauthnerControls(size):isThalamic?checkThalamicControls(size):isPlaceField?checkPlaceFieldControls(size):checkCreditControls(size));
         assert.equal(appDiagnostics.javascriptErrors.length,0,'Simulator JavaScript errors: '+JSON.stringify(appDiagnostics.javascriptErrors));
         assert.equal(appDiagnostics.resourceFailures.length,0,'Simulator resource failures: '+JSON.stringify(appDiagnostics.resourceFailures));
         result.diagnostics=appDiagnostics;
       }
 
+      if(path===olfactionLessonPath){
+        const section=await evaluate(`(()=>{
+          const s=document.querySelector('#additional-resources');
+          return {count:document.querySelectorAll('#additional-resources').length,
+            text:s?.textContent,catania:!!document.querySelector('#catania-olfaction'),
+            app:s?.querySelector('a[href*="simulators/olfactory-mixtures/"]')?.href,
+            image:s?.querySelector('figure img')?.src};
+        })()`);
+        assert(section.count===1&&section.catania&&section.text.includes('Wachowiak')&&section.text.includes('Karadas')&&section.app,'Missing approved olfaction resources or preserved Catania section');
+        assert(section.image?.endsWith('/lesson-additions/olfactory-coding/response-patterns.svg'),'Olfaction illustration must use its new local SVG route');
+        await evaluate("document.querySelector('#additional-resources').scrollIntoView({block:'start'})");
+        result.olfactionResources=section;
+      }
       if(path===placeLessonPath){
         await evaluate("document.querySelector('#additional-resources figure img').scrollIntoView({block:'center'})");
         for(let n=0;n<50;n++){if(await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img');return i.complete&&i.naturalWidth>0})()"))break;await wait(100)}
@@ -422,14 +515,14 @@ try{
       if(!path&&mobile){
         assert(await evaluate('(()=>{const b=document.querySelector(".menu-toggle");b.click();const opened=getComputedStyle(document.getElementById("primary-menu")).display!=="none";b.click();return opened&&b.getAttribute("aria-expanded")==="false"})()'),'Mobile menu did not open and close');
       }
-      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||path===plasticityPath||path===scalingPath||path===mauthnerLessonPath||path===thalamusLessonPath||path===placeLessonPath||isApp){
+      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||path===plasticityPath||path===scalingPath||path===mauthnerLessonPath||path===thalamusLessonPath||path===placeLessonPath||path===olfactionLessonPath||isApp){
         const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.min(6500,await evaluate('document.documentElement.scrollHeight')),scale:1}});
-        await fs.writeFile('dist/_qa/'+size+'-'+(isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':isSTDP?'stdp':isFilter?'synaptic-filtering':isMauthner?'mauthner-integration':isThalamic?'thalamic-firing':isPlaceField?'place-field-sampling':path===placeLessonPath?'placecells-lesson':path===thalamusLessonPath?'thalamus-lesson':path===mauthnerLessonPath?'mauthner-lesson':path===scalingPath?'scaling-lesson':path===plasticityPath?'stdp-lesson':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
+        await fs.writeFile('dist/_qa/'+size+'-'+(isOlfactory?'olfactory-mixtures':path===olfactionLessonPath?'olfaction-lesson':isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':isSTDP?'stdp':isFilter?'synaptic-filtering':isMauthner?'mauthner-integration':isThalamic?'thalamic-firing':isPlaceField?'place-field-sampling':path===placeLessonPath?'placecells-lesson':path===thalamusLessonPath?'thalamus-lesson':path===mauthnerLessonPath?'mauthner-lesson':path===scalingPath?'scaling-lesson':path===plasticityPath?'stdp-lesson':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
       }
       checks.push({size,path,...result});
     }
   }
-  assert.equal(checks.length,62,'Desktop/mobile target coverage must include all existing and new routes');
+  assert.equal(checks.length,64,'Desktop/mobile target coverage must include all existing and new routes');
   await fs.writeFile('dist/_qa/browser-checks.json',JSON.stringify({checks,passed:true},null,2));
   console.log(JSON.stringify({browserChecks:checks.length,passed:true}));
 }finally{chrome.kill('SIGTERM');server.kill('SIGTERM')}

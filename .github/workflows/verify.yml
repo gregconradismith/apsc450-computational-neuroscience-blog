@@ -37,6 +37,8 @@ jobs:
           node simulators/thalamic-firing/verify-interaction.cjs
           node simulators/place-field-sampling/verify.cjs
           node simulators/place-field-sampling/verify-interaction.cjs
+          node simulators/olfactory-mixtures/verify.cjs
+          node simulators/olfactory-mixtures/verify-interaction.cjs
       - run: python3 scripts/verify_private_links.py
       - run: python3 scripts/build.py
       - run: python3 scripts/check_site.py

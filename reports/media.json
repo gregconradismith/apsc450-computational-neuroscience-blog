@@ -305,8 +305,14 @@
       "bytes": 7374,
       "sha256": "41f9fc219c8450c30cbabe979a30cfea93f9c9aaef9c6520ab7ecc9f4b0c8214",
       "source": "Approved original occupancy/rate teaching illustration adapted from the instructor four-bin example, December 9, 2026"
+    },
+    {
+      "file": "lesson-additions/olfactory-coding/response-patterns.svg",
+      "bytes": 3756,
+      "sha256": "c9cd828f96ef7057e3c34642b79041812441eb77bdeece43b00aff187a4be325",
+      "source": "Approved original CN response-pattern illustration adapted from the instructor invented four-receptor matrix, December 9, 2026"
     }
   ],
   "missing": [],
-  "total_bytes": 235228105
+  "total_bytes": 235231861
 }
