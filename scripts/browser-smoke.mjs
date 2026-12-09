@@ -10,6 +10,8 @@ const pending=new Map();
 const itdPath='simulators/itd-coincidence/';
 const rfPath='simulators/receptive-field/';
 const frogPath='feature-detectors-what-the-frogs-eye-tells-the-frogs-brain/';
+const creditPath='simulators/credit-assignment/';
+const crickPath='therecentexcitmentaboutneuralnetworks/';
 let activeAppURL=null;
 const networkRequests=new Map();
 let appDiagnostics=null;
@@ -108,6 +110,40 @@ async function checkRFControls(size){
   await selectRFPreset('heldbright');
   return cases;
 }
+const creditState=()=>evaluate(`(()=>{
+  const number=id=>Number.parseFloat(document.getElementById(id).textContent.replaceAll('−','-'));
+  return {iteration:number('iteration'),w1:number('currentW1'),w2:number('currentW2'),prediction:number('prediction'),loss:number('loss'),grad1:number('gradient1'),grad2:number('gradient2'),fd1:number('fd1'),fd2:number('fd2'),eta:Number(document.getElementById('eta').value),width:document.documentElement.scrollWidth,viewport:innerWidth};
+})()`);
+const selectCreditPreset=value=>evaluate(`(()=>{const e=document.getElementById('preset');e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('change',{bubbles:true}));return true})()`);
+async function checkCreditControls(size){
+  const cases=[];
+  const snapshot=async name=>{
+    const state=await creditState();
+    assert([state.iteration,state.w1,state.w2,state.prediction,state.loss,state.grad1,state.grad2,state.fd1,state.fd2].every(Number.isFinite),'Nonfinite credit-assignment state: '+size+' '+name);
+    assert(state.width<=state.viewport+1,'Credit-assignment overflow: '+size+' '+name);
+    assert(state.loss>=0,'Loss must remain nonnegative');
+    cases.push({name,...state});return state;
+  };
+  let state=await snapshot('initial example');
+  assert(state.iteration===0&&state.w1===2&&state.w2===3&&state.prediction===6&&state.loss===0.5,'Credit default must show initial state');
+  assert(state.grad1===3&&state.grad2===2&&Math.abs(state.fd1-3)<1e-5&&Math.abs(state.fd2-2)<1e-5,'Credit analytic/finite-difference derivatives disagree');
+  await evaluate("document.getElementById('step').click()");state=await snapshot('one simultaneous update');
+  assert(state.iteration===1&&Math.abs(state.w1-1.97)<1e-8&&Math.abs(state.w2-2.98)<1e-8,'Credit update did not use both old-weight derivatives');
+  assert(Math.abs(state.prediction-5.8706)<1e-5&&Math.abs(state.loss-0.37897218)<1e-6,'Credit first step differs from independent reference');
+  await evaluate("(()=>{const e=document.getElementById('eta');e.value='0.02';e.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
+  state=await snapshot('parameter edit restarts training');
+  assert(state.iteration===0&&state.w1===2&&state.w2===3&&state.eta===0.02,'Credit parameter changes must recompute from the initial weights');
+  await selectCreditPreset('overshoot');await evaluate("document.getElementById('step').click()");state=await snapshot('large finite step increases loss');
+  assert(state.eta===0.2&&Math.abs(state.loss-0.9248)<1e-6&&state.loss>0.5,'Credit overshoot example must retain the actual increased loss');
+  await selectCreditPreset('guard');await evaluate("document.getElementById('full').click()");state=await snapshot('guard preserves last accepted state');
+  assert(state.iteration===3&&state.w1===-145&&state.w2===145,'Credit guard must stop before the rejected fourth update, without clipping');
+  await selectCreditPreset('zero');await evaluate("document.getElementById('step').click()");state=await snapshot('two-zero stationary state');
+  assert(state.w1===0&&state.w2===0&&state.grad1===0&&state.grad2===0&&state.loss===12.5,'Credit zero-gradient example must preserve positive loss');
+  await selectCreditPreset('scale');state=await snapshot('same prediction, different factorization');
+  assert(state.iteration===0&&state.prediction===6&&state.loss===0.5&&state.grad1===4&&state.grad2===1.5,'Credit factorization example must preserve prediction but change individual gradients');
+  await selectCreditPreset('default');
+  return cases;
+}
 try{
   for(let n=0;n<100;n++){try{if((await fetch('http://127.0.0.1:8765/')).ok)break}catch{}await wait(100)}
   const target=await request('Target.createTarget',{url:'about:blank'});
@@ -117,22 +153,30 @@ try{
   await fs.mkdir('dist/_qa',{recursive:true});
   for(const [size,width,height,mobile] of [['desktop',1440,1000,false],['mobile',390,844,true]]){
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
-    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,itdPath,rfPath]){
-      const isITD=path===itdPath,isRF=path===rfPath,isApp=isITD||isRF;
+    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,itdPath,rfPath,creditPath]){
+      const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isApp=isITD||isRF||isCredit;
       const headingSelector=isApp?'main h1':'.entry-title,.page-title';
       activeAppURL=isApp?'http://127.0.0.1:8765/'+path:null;
       appDiagnostics=isApp?{javascriptErrors:[],resourceFailures:[]}:null;
       await send('Page.navigate',{url:'http://127.0.0.1:8765/'+path});
-      for(let n=0;n<100;n++){await wait(100);if(await evaluate('document.readyState !== "loading" && !!document.querySelector('+JSON.stringify(headingSelector)+')'+(isApp?' && location.pathname==='+JSON.stringify('/'+path)+(isITD?' && typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':' && typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))'):'')))break}
+      for(let n=0;n<100;n++){await wait(100);if(await evaluate('document.readyState !== "loading" && !!document.querySelector('+JSON.stringify(headingSelector)+')'+(isApp?' && location.pathname==='+JSON.stringify('/'+path)+(isITD?' && typeof ITDModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("currentScale")?.textContent))':(isRF?' && typeof RFModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("referenceGenerator")?.textContent))':' && typeof CreditModel!=="undefined" && Number.isFinite(Number.parseFloat(document.getElementById("loss")?.textContent))')):'')))break}
       await evaluate('document.fonts.ready.then(()=>true)');await wait(300);
       const result=await evaluate('({title:document.title,heading:document.querySelector('+JSON.stringify(headingSelector)+')?.innerText,width:document.documentElement.scrollWidth,viewport:innerWidth})');
       assert(result.heading,'Missing heading: '+path);
       assert(result.width<=result.viewport+1,'Horizontal overflow: '+size+' '+path+' '+JSON.stringify(result));
       if(isApp){
-        result.simulatorCases=await (isITD?checkITDControls(size):checkRFControls(size));
+        result.simulatorCases=await (isITD?checkITDControls(size):isRF?checkRFControls(size):checkCreditControls(size));
         assert.equal(appDiagnostics.javascriptErrors.length,0,'Simulator JavaScript errors: '+JSON.stringify(appDiagnostics.javascriptErrors));
         assert.equal(appDiagnostics.resourceFailures.length,0,'Simulator resource failures: '+JSON.stringify(appDiagnostics.resourceFailures));
         result.diagnostics=appDiagnostics;
+      }
+      if(path===crickPath){
+        await evaluate("document.querySelector('#additional-resources figure img').scrollIntoView({block:'center'})");
+        for(let n=0;n<50;n++){if(await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img');return i.complete&&i.naturalWidth>0})()"))break;await wait(100)}
+        const illustration=await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img'),a=document.querySelector('#additional-resources figure a');return {src:i.src,width:i.naturalWidth,height:i.naturalHeight,svg:a.href,origin:location.origin}})()");
+        assert(illustration.src===illustration.origin+'/lesson-additions/credit-assignment/figure.png'&&illustration.svg===illustration.origin+'/lesson-additions/credit-assignment/figure.svg','Crick illustration must use the CN local asset route: '+JSON.stringify(illustration));
+        assert(illustration.width===720&&illustration.height===985,'Crick illustration did not load with its reviewed dimensions');
+        result.illustration=illustration;
       }
       if(path===frogPath){
         const table=await evaluate(`(()=>{const t=document.querySelector('#additional-resources table');return {widths:Array.from(t.querySelectorAll('tbody tr:first-child td')).map(c=>c.getBoundingClientRect().width),wraps:Array.from(t.querySelectorAll('tbody tr:first-child td')).map(c=>getComputedStyle(c).whiteSpace),focusable:t.parentElement.tabIndex===0}})()`);
@@ -162,9 +206,9 @@ try{
       if(!path&&mobile){
         assert(await evaluate('(()=>{const b=document.querySelector(".menu-toggle");b.click();const opened=getComputedStyle(document.getElementById("primary-menu")).display!=="none";b.click();return opened&&b.getAttribute("aria-expanded")==="false"})()'),'Mobile menu did not open and close');
       }
-      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||isApp){
+      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||isApp){
         const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.min(6500,await evaluate('document.documentElement.scrollHeight')),scale:1}});
-        await fs.writeFile('dist/_qa/'+size+'-'+(isITD?'itd-coincidence':isRF?'receptive-field':path===frogPath?'frog-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
+        await fs.writeFile('dist/_qa/'+size+'-'+(isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
       }
       checks.push({size,path,...result});
     }

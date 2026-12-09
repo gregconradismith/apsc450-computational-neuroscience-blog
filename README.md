@@ -54,13 +54,15 @@ Keep reading summaries, literature updates, possible activities, and editorial s
 
 ## CN simulators
 
-Standalone course apps live in `simulators/`, registered in `content/simulators.json`. The build copies only declared runtime files to their `/simulators/<slug>/` routes; original course pages keep their existing templates. Every app links back to its assigned CN lesson and receives the same global link/privacy checks, plus exact runtime-byte verification. Both simulator model and interaction suites run in Pages CI. Local checks:
+Standalone course apps live in `simulators/`, registered in `content/simulators.json`. The build copies only declared runtime files to their `/simulators/<slug>/` routes; original course pages keep their existing templates. Every app links back to its assigned CN lesson and receives the same global link/privacy checks, plus exact runtime-byte verification. All simulator model and interaction suites run in Pages CI. Local checks:
 
 ```sh
 node simulators/itd-coincidence/verify.cjs
 node simulators/itd-coincidence/verify-interaction.cjs
 node simulators/receptive-field/verify.cjs
 node simulators/receptive-field/verify-interaction.cjs
+node simulators/credit-assignment/verify.cjs
+node simulators/credit-assignment/verify-interaction.cjs
 python3 scripts/build.py
 python3 scripts/check_site.py
 ```

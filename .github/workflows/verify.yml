@@ -25,6 +25,8 @@ jobs:
           node simulators/itd-coincidence/verify-interaction.cjs
           node simulators/receptive-field/verify.cjs
           node simulators/receptive-field/verify-interaction.cjs
+          node simulators/credit-assignment/verify.cjs
+          node simulators/credit-assignment/verify-interaction.cjs
       - run: python3 scripts/build.py
       - run: python3 scripts/check_site.py
       - run: node --check theme/assets/site.js

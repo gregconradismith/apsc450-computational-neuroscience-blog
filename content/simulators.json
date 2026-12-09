@@ -20,5 +20,16 @@
       "model.js",
       "app.js"
     ]
+  },
+  {
+    "slug": "credit-assignment",
+    "title": "Credit-assignment workbench",
+    "lesson": "/therecentexcitmentaboutneuralnetworks/",
+    "files": [
+      "index.html",
+      "styles.css",
+      "model.js",
+      "app.js"
+    ]
   }
 ]

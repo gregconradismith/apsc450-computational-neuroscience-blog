@@ -323,6 +323,5 @@ assert not list((ROOT/'media').rglob('*.pdf')), 'Reading PDFs must not be in pub
 result={'html_files':len(docs),'simulators':len(simulators),'public_pages':sum(p['type']=='page' for p in catalog),'posts':sum(p['type']=='post' for p in catalog),'connections_pages':len(connections),'connection_lessons':len(connection_lessons),'protected_shells':len(protected),'retired_calendar_redirects':len(retired_calendar_outputs),'gallery_redirects':len(retired_gallery_outputs),'page_redirects':len(retired_page_outputs),'search_entries':len(index),'checked_html_references':links,'external_images':sorted(external_images),'historical_missing_fragments':missing_fragments,'errors':errors}
 (ROOT/'reports/validation.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({**result,'historical_missing_fragments':len(missing_fragments)},indent=2))
-if not errors and __import__('os').environ.get('GITHUB_ACTIONS') == 'true':
-    __import__('subprocess').run(['node', 'scripts/browser-smoke.mjs'], cwd=ROOT, check=True)
+# Desktop/mobile runtime checks run once in the explicit CI browser step.
 sys.exit(bool(errors))

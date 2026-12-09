@@ -138,6 +138,13 @@ def rewrite_url(value,current,tag='',attribute=''):
             return relative('/'+file,current)+('#'+parsed.fragment if parsed.fragment else '')
         return absolute
     if parsed.netloc in HOSTS:
+        # New reviewed lesson assets may live outside the legacy upload tree.
+        file=unquote(parsed.path).lstrip('/')
+        if file in media_files:
+            used_media.add(file)
+            if args.preview and media_files[file]['bytes']>25*1024*1024:
+                preview_external.add(BASE+quote(file));return BASE+quote(file)
+            return relative('/'+file,current)+('#'+parsed.fragment if parsed.fragment else '')
         if attribute=='action':
             if 'wp-login.php' in parsed.path:return absolute
             return relative('/search/',current)

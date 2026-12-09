@@ -233,6 +233,18 @@
       "bytes": 2290127,
       "sha256": "d2b4aa24058ccbdc75e69f2e04d9a24995b92eb78ae96e078f65152ec12108d2",
       "source": "local WordPress media export"
+    },
+    {
+      "file": "lesson-additions/credit-assignment/figure.png",
+      "bytes": 106358,
+      "sha256": "e055ff8e557c0e29935e70440885ff38a73f3ffe1f56a25e74d2a4fec9a020e0",
+      "source": "Greg-approved instructor illustration; copied unchanged from private CN notes after source and visual review"
+    },
+    {
+      "file": "lesson-additions/credit-assignment/figure.svg",
+      "bytes": 4551,
+      "sha256": "aadd491a64d6d7dc0ee65aac964c5018ec3ad86315ebecd0195357e35dac0728",
+      "source": "Greg-approved instructor illustration; copied unchanged from private CN notes after source and visual review"
     }
   ],
   "missing": [],
