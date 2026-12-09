@@ -6,7 +6,7 @@ Faithful static recreation of Greg Conradi Smith's WordPress course blog: 83 pub
 
 Students obtain course files at **Blackboard → Course Content → Readings**, in one Readings item. Public article and resource links remain on the lesson pages; [reading-access instructions](https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/readings/) explain the fallback. The full calendar and lectures remain on this website. Reading PDFs are absent from this public repository and its history.
 
-The private instructor archive is maintained in `gregconradismith/apsc450-computational-neuroscience-private`. Its files and Instructor Notes are for Greg; students do not need access to that repository. Roster pages and links remain excluded from the public site.
+The course uses three repositories: this public blog; `gregconradismith/apsc450-computational-neuroscience-private` for reading PDFs, teaching materials and recordings; and the private `gregconradismith/apsc450-computational-neuroscience-instructor` repository for instructor notes, review records and handoffs. Students use public links, library access or Blackboard for readings. Roster pages and links remain excluded from the public site.
 
 [Connections](https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/connections/), under Resources, links to recent readings with summaries, course placement, and discussion questions. See [CONNECTIONS.md](CONNECTIONS.md) to add a reviewed daily recommendation.
 
@@ -21,6 +21,7 @@ The private instructor archive is maintained in `gregconradismith/apsc450-comput
 Edit content/pages/, content/posts/, content/connections/, content/catalog.json, templates/, theme/ and public media/. A push to main builds, checks, and deploys the site through GitHub Actions.
 
 ```sh
+python3 scripts/verify_private_links.py
 python3 scripts/build.py
 python3 scripts/check_site.py
 python3 -m http.server 8765 --directory dist
@@ -48,7 +49,7 @@ Sixteen underscored lessons belong to Connections as Course explorations. Their 
 
 ## Instructor Notes
 
-Lessons with companion additions have an **Instructor Notes** link below the lecture. The notes live in `docs/instructor-notes/` in the private `apsc450-computational-neuroscience-private` repository; access follows that repository’s existing permissions. `content/instructor-notes.json` maps each reviewed lesson ID to its note URL. Add a mapping only after the private note exists.
+Lessons with companion additions have an **Instructor Notes** link below the lecture. The notes live in `docs/instructor-notes/` in the private `apsc450-computational-neuroscience-instructor` repository; GitHub sign-in and access to that repository are required. `content/instructor-notes.json` maps each reviewed lesson ID to its note URL. Add a mapping only after the private note exists. Only the exact registered note URL is allowed, once in its generated footer; other links to either private CN repository are blocked or routed to the public Readings guide.
 
 Keep reading summaries, literature updates, possible activities, and editorial suggestions in those notes. The footer is generated outside the article so the existing lecture text stays intact. New notes and their footer links follow Greg’s agreed publication batch; substantive lecture changes require a separate decision.
 
@@ -63,6 +64,7 @@ node simulators/receptive-field/verify.cjs
 node simulators/receptive-field/verify-interaction.cjs
 node simulators/credit-assignment/verify.cjs
 node simulators/credit-assignment/verify-interaction.cjs
+python3 scripts/verify_private_links.py
 python3 scripts/build.py
 python3 scripts/check_site.py
 ```

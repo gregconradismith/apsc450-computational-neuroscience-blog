@@ -6,6 +6,7 @@ from datetime import datetime
 import argparse, collections, html, json, os, posixpath, re, shutil
 from connections import load_connections, load_connection_lessons
 from simulators import load_simulators
+from private_links import is_private_cn_url, is_registered_instructor_note, is_allowed_instructor_reference
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://apsc450computationalneuroscience.wordpress.com/'
@@ -26,6 +27,8 @@ gallery_policy=json.loads((ROOT/'content/gallery-policy.json').read_text())
 page_policy=json.loads((ROOT/'content/page-policy.json').read_text())
 lesson_reviews=json.loads((ROOT/'content/lesson-reviews.json').read_text())
 instructor_notes=json.loads((ROOT/'content/instructor-notes.json').read_text())
+REGISTERED_INSTRUCTOR_NOTES=frozenset(instructor_notes.values())
+assert all(is_registered_instructor_note(url,REGISTERED_INSTRUCTOR_NOTES) for url in REGISTERED_INSTRUCTOR_NOTES), 'Instructor Notes must use canonical URLs in the private instructor repository'
 review_routes={f'/lesson-review/{entry["slug"]}/{version}'
                for entry in lesson_reviews for version in ('','original/','revised/')}
 page_targets={entry['path']:entry['target'] for entry in page_policy['retired']}
@@ -42,15 +45,11 @@ READINGS_ROUTE=reading_access['readings_route']
 READING_LESSON_IDS=set(reading_access['lesson_ids'])
 GALLERY_PENDING={entry['url'] for entry in reading_access['gallery_pending_projects']}
 SITE_URL='https://gregconradismith.github.io/apsc450-computational-neuroscience-blog'
-PRIVATE_READING_REPOS={'computational-neuroscience-blog-private','apsc450-computational-neuroscience-private'}
-
-def is_private_reading(value):
-    parsed=urlsplit(value)
-    parts=unquote(parsed.path).strip('/').split('/')
-    return (parsed.hostname in {'github.com','raw.githubusercontent.com'}
-            and len(parts)>1 and parts[0]=='gregconradismith'
-            and parts[1] in PRIVATE_READING_REPOS
-            and '/docs/instructor-notes/' not in parsed.path)
+def is_private_reading(value,tag='',attribute='',*,in_notes_navigation=False):
+    # A private URL survives only as its registered notes-footer anchor.
+    return (is_private_cn_url(value)
+            and not is_allowed_instructor_reference(tag,attribute,value,
+                REGISTERED_INSTRUCTOR_NOTES,in_notes_navigation=in_notes_navigation))
 
 def readings_notice():
     return ('<aside class="reading-access" aria-label="Reading access"><p>'
@@ -108,10 +107,10 @@ def relative(target,current):
         return posixpath.relpath(dest or '.',start or '.')+'/'
     return posixpath.relpath(dest,start or '.')
 
-def rewrite_url(value,current,tag='',attribute=''):
+def rewrite_url(value,current,tag='',attribute='',*,in_notes_navigation=False):
     value=html.unescape(value)
     if not value or value.startswith(('#','data:','mailto:','tel:','javascript:')):return value
-    if is_private_reading(value):
+    if is_private_reading(value,tag,attribute,in_notes_navigation=in_notes_navigation):
         # Student projects are pending a separate access decision; never imply
         # they are assigned readings or already present in Blackboard.
         if value in GALLERY_PENDING and current=='/gallery/':return value
@@ -172,21 +171,25 @@ def rewrite_url(value,current,tag='',attribute=''):
     return absolute if value.startswith('//') else value
 
 class Rewriter(HTMLParser):
-    def __init__(self,current):super().__init__(convert_charrefs=False);self.current=current;self.out=[]
+    def __init__(self,current):super().__init__(convert_charrefs=False);self.current=current;self.out=[];self.notes_navigation=[]
     def handle_starttag(self,tag,attrs):
+        if tag=='nav':self.notes_navigation.append('instructor-notes-navigation' in dict(attrs).get('class','').split())
+        in_notes_navigation=any(self.notes_navigation)
         fixed=[]
         for key,value in attrs:
             if value is None:fixed.append(key);continue
             if key in ('href','src','action','poster','data-orig-file','data-large-file'):
-                value=rewrite_url(value,self.current,tag,key)
+                value=rewrite_url(value,self.current,tag,key,in_notes_navigation=in_notes_navigation)
             elif key=='srcset':
-                value=', '.join(' '.join([rewrite_url(v.strip().split()[0],self.current,tag,'src')]+v.strip().split()[1:]) for v in value.split(',') if v.strip())
+                value=', '.join(' '.join([rewrite_url(v.strip().split()[0],self.current,tag,'src',in_notes_navigation=in_notes_navigation)]+v.strip().split()[1:]) for v in value.split(',') if v.strip())
             elif key=='style':
                 value=re.sub(r'url\(([^)]+)\)',lambda m:'url('+rewrite_url(m.group(1).strip('"\''),self.current)+')',value)
             fixed.append(key+'="'+html.escape(value,quote=True)+'"')
         self.out.append('<'+tag+(' '+' '.join(fixed) if fixed else '')+'>')
     def handle_startendtag(self,tag,attrs):self.handle_starttag(tag,attrs)
-    def handle_endtag(self,tag):self.out.append('</'+tag+'>')
+    def handle_endtag(self,tag):
+        if tag=='nav' and self.notes_navigation:self.notes_navigation.pop()
+        self.out.append('</'+tag+'>')
     def handle_data(self,data):
         # Inline theme background image paths are relative to each page.
         self.out.append(re.sub(r'url\(["\']?(assets/[^)"\']+)["\']?\)',lambda m:'url("'+relative('/'+m.group(1),self.current)+'")',data))

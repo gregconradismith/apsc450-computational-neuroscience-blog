@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import json,re,sys,hashlib,posixpath
 from connections import load_connections, load_connection_lessons
 from simulators import load_simulators
+from private_links import is_private_cn_url, is_registered_instructor_note, is_allowed_instructor_reference
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'dist'
 errors=[];links=0;external_images=set();missing_fragments=[]
 simulators=load_simulators(ROOT)
@@ -20,13 +21,16 @@ retired_gallery_outputs={(OUT/entry['path'].strip('/')/'index.html').resolve() f
 retired_calendar_outputs={(OUT/entry['path'].strip('/')/'index.html').resolve() for entry in calendar_policy['retired']}
 reading_access=json.loads((ROOT/'content/reading-access.json').read_text())
 gallery_pending={entry['url'] for entry in reading_access['gallery_pending_projects']}
-private_repo_names={'computational-neuroscience-blog-private','apsc450-computational-neuroscience-private'}
-private_file_prefix='https://github.com/gregconradismith/apsc450-computational-neuroscience-private/blob/main/media/'
+instructor_notes=json.loads((ROOT/'content/instructor-notes.json').read_text())
+registered_instructor_notes=frozenset(instructor_notes.values())
 class Document(HTMLParser):
-    def __init__(self,path):super().__init__(convert_charrefs=True);self.path=path;self.refs=[];self.ids=set();self.content=[];self.level=0;self.content_level=None;self.li_stack=[];self.connections_menu=[];self.section_level=0;self.course_fit_level=None;self.course_refs=[];self.refresh=None;self.noindex=False
+    def __init__(self,path):super().__init__(convert_charrefs=True);self.path=path;self.refs=[];self.reference_contexts=[];self.instructor_note_refs=[];self.notes_navigation=[];self.ids=set();self.content=[];self.level=0;self.content_level=None;self.li_stack=[];self.connections_menu=[];self.section_level=0;self.course_fit_level=None;self.course_refs=[];self.refresh=None;self.noindex=False
     def handle_starttag(self,tag,attrs):
         global links
         a=dict(attrs)
+        if tag=='nav':self.notes_navigation.append('instructor-notes-navigation' in a.get('class','').split())
+        in_notes_navigation=any(self.notes_navigation)
+        if tag=='a' and a.get('href') and in_notes_navigation:self.instructor_note_refs.append(a['href'])
         if tag=='meta' and a.get('http-equiv','').lower()=='refresh':self.refresh=a.get('content')
         if tag=='meta' and a.get('name')=='robots':self.noindex='noindex' in a.get('content','')
         if a.get('id'):self.ids.add(a['id'])
@@ -42,11 +46,14 @@ class Document(HTMLParser):
             self.level+=1
             if self.content_level is None and 'entry-content' in a.get('class','').split():self.content_level=self.level
         for key in ['href','src','poster','action']:
-            if a.get(key):self.refs.append((tag,key,a[key]));links+=1
+            if a.get(key):
+                self.refs.append((tag,key,a[key]));self.reference_contexts.append((tag,key,a[key],in_notes_navigation));links+=1
         if a.get('srcset'):
             for part in a['srcset'].split(','):
-                if part.strip():self.refs.append((tag,'srcset',part.strip().split()[0]))
+                if part.strip():
+                    value=part.strip().split()[0];self.refs.append((tag,'srcset',value));self.reference_contexts.append((tag,'srcset',value,in_notes_navigation))
     def handle_endtag(self,tag):
+        if tag=='nav' and self.notes_navigation:self.notes_navigation.pop()
         if tag=='li' and self.li_stack:self.li_stack.pop()
         if tag=='section':
             if self.course_fit_level==self.section_level:self.course_fit_level=None
@@ -66,7 +73,7 @@ for f in OUT.rglob('*.html'):
 for f,d in docs.items():
     if f not in retired_calendar_outputs|retired_gallery_outputs|retired_page_outputs|simulator_outputs and (len(d.connections_menu)!=1 or not d.connections_menu[0][1]):
         errors.append({'page':str(f.relative_to(OUT)),'error':'Connections must appear once under Resources'})
-    for tag,key,value in d.refs:
+    for tag,key,value,in_notes_navigation in d.reference_contexts:
         u=urlsplit(value)
         course_path=u.path.rstrip('/')+'/'
         if (u.hostname=='scienceauthority.wordpress.com'
@@ -80,13 +87,12 @@ for f,d in docs.items():
                 errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'reviewed legacy course link was not migrated'})
             if u.hostname=='subscribe.wordpress.com' or (u.hostname=='wordpress.com' and 'footer_custom_svg' in u.query):
                 errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':'obsolete WordPress interface link'})
-        # Instructor Notes are for Greg. Student readings must use public links
-        # or the local Blackboard access page, never either private repository.
-        parts=unquote(u.path).strip('/').split('/')
-        if u.hostname in {'github.com','raw.githubusercontent.com'} and len(parts)>1 and parts[0]=='gregconradismith' and parts[1] in private_repo_names:
-            if '/docs/instructor-notes/' not in u.path:
-                kind='Gallery project file access pending' if value in gallery_pending and f== (OUT/'gallery/index.html').resolve() else 'student reading points to private GitHub'
-                errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':kind})
+        # The only private link is each lesson's exact registered notes-footer
+        # anchor. Student readings never point into any private CN repository.
+        if is_private_cn_url(value) and not is_allowed_instructor_reference(
+                tag,key,value,registered_instructor_notes,in_notes_navigation=in_notes_navigation):
+            kind='Gallery project file access pending' if value in gallery_pending and f== (OUT/'gallery/index.html').resolve() else 'private GitHub target is not the registered Instructor Notes footer'
+            errors.append({'page':str(f.relative_to(OUT)),'reference':value,'error':kind})
         if u.scheme or u.netloc:
             if tag=='img' and key=='src' and u.scheme in ['http','https']:external_images.add(value)
             continue
@@ -120,7 +126,6 @@ for app in simulators:
         errors.append({'page':app['route'],'error':'simulator needs a link back to its assigned lesson'})
 catalog=json.loads((ROOT/'content/catalog.json').read_text());protected=json.loads((ROOT/'content/protected.json').read_text())
 lesson_reviews=json.loads((ROOT/'content/lesson-reviews.json').read_text())
-instructor_notes=json.loads((ROOT/'content/instructor-notes.json').read_text())
 for p in catalog:
     path=unquote(urlsplit(p['URL']).path).strip('/')
     f=(OUT/path/'index.html').resolve()
@@ -136,8 +141,9 @@ for p in catalog:
     marker='class="instructor-notes-navigation"'
     target=instructor_notes.get(str(p['ID']))
     assert rendered.count(marker)==int(bool(target)), 'Only lessons with notes get a footer link'
+    assert docs[page].instructor_note_refs==([target] if target else []), 'Only this lesson’s registered note belongs in its footer'
     if target:
-        assert re.fullmatch(r'https://github\.com/gregconradismith/apsc450-computational-neuroscience-private/blob/main/docs/instructor-notes/[a-z0-9-]+\.md',target), 'Instructor Notes must stay in the private CN companion'
+        assert is_registered_instructor_note(target,registered_instructor_notes), 'Instructor Notes must stay in the private CN instructor repository'
         assert rendered.index(marker)>rendered.index('</article>'), 'Keep Instructor Notes outside the lecture article'
         assert ('a','href',target) in docs[page].refs
         assert '>Instructor Notes</a>' in rendered
