@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f4ed"><meta name="description" content="Explore a balanced ON-center receptive field, spatial pooling and a leaky temporal filter."><title>Receptive Field · Computational Neuroscience</title><link rel="stylesheet" href="styles.css"></head>
+<body><main class="app-shell">
+<header class="page-header"><div><p class="eyebrow">Computational Neuroscience · APSC 450</p><h1>Center, surround &amp; motion</h1><p class="subtitle">Follow a bar across an idealized ON-center receptive field.</p></div><a class="back-link" href="../../feature-detectors-what-the-frogs-eye-tells-the-frogs-brain/#additional-resources">← Feature-detectors lesson</a></header>
+
+<section class="controls" aria-label="Trial parameters">
+<div class="control-card"><h2><span class="step-number">1</span> Choose a stimulus</h2>
+<label for="preset">Starting comparison</label><select id="preset"><option value="heldbright">Held bright bar · default</option><option value="helddark">Held dark bar</option><option value="broadbar">Broad bright bar</option><option value="sweepright">Sweep left → right</option><option value="sweepleft">Sweep right → left</option><option value="custom" disabled>Custom parameters</option></select>
+<label for="mode">Protocol</label><select id="mode"><option value="held">Held bar · 1,000 ms</option><option value="sweep">Sweep · 6 model units</option></select>
+<label for="contrast">Contrast</label><input id="contrast" type="number" min="-1" max="1" step="0.01" value="0.5"><input id="contrastSlider" type="range" min="-1" max="1" step="0.01" value="0.5" aria-label="Contrast slider">
+<p class="hint">Positive contrast is bright; negative contrast is dark. A dark bar in the center suppresses this ON-center model's mean rate.</p></div>
+
+<div class="control-card"><h2><span class="step-number">2</span> Set the spatial geometry</h2>
+<label for="position">Held position / sweep midpoint (model units)</label><input id="position" type="number" min="-3" max="3" step="0.01" value="0"><input id="positionSlider" type="range" min="-3" max="3" step="0.01" value="0" aria-label="Bar position or sweep midpoint slider">
+<label for="width">Bar width (model units)</label><input id="width" type="number" min="0.1" max="6" step="0.01" value="1"><input id="widthSlider" type="range" min="0.1" max="6" step="0.01" value="1" aria-label="Bar width slider">
+<p class="hint">The spatial kernel has a narrow positive center (σ = 0.3) and a broad negative surround (σ = 1). Their integrals balance. Space is in abstract model units, without a retinal-degree conversion.</p></div>
+
+<div class="control-card"><h2><span class="step-number">3</span> Set filtering and motion</h2>
+<label for="tau">Filter time constant, <var>τ</var> (ms)</label><input id="tau" type="number" min="5" max="500" step="1" value="50"><input id="tauSlider" type="range" min="5" max="500" step="1" value="50" aria-label="Filter time constant slider">
+<div class="field-pair"><div><label for="speed">Sweep speed (units/s)</label><input id="speed" type="number" min="0.5" max="6" step="0.1" value="3"><input id="speedSlider" type="range" min="0.5" max="6" step="0.1" value="3" aria-label="Sweep speed slider"></div><div><label for="direction">Sweep direction</label><select id="direction"><option value="1">Left → right</option><option value="-1">Right → left</option></select></div></div>
+<button id="mirror">Mirror stimulus about RF center</button><p class="hint">Speed and direction apply to sweeps. Mirroring reverses both midpoint position and direction.</p></div>
+</section>
+<p id="trialStatus" class="trial-status" role="status">Full trial shown. Parameter changes compute a new trial.</p>
+
+<section class="readout" aria-label="Steady predictions and trial summary">
+<div><span>Reference generator, <var>q</var></span><output id="referenceGenerator">—</output></div><div><span>Steady reference rate</span><output id="steadyRate">—</output></div><div><span>Sampled trial maximum</span><output id="peakRate">—</output></div><div><span>Sampled trial minimum</span><output id="troughRate">—</output></div><div><span>Replay time</span><output id="replayTime">—</output></div><div><span>Rate at replay time</span><output id="rateNow">—</output></div>
+</section>
+<p class="scope-note">Rates are illustrative mean rates in Hz: <var>r</var> = max(0, 20 + 100<var>u</var>). No individual spikes are simulated.</p>
+
+<section class="playback panel" aria-label="Playback controls"><div class="button-row"><button id="play" class="primary-button">Replay</button><button id="restart">Restart at t = 0</button><button id="full">Show full trial</button></div><div class="playback-settings"><div><label for="playbackSpeed">Playback speed</label><select id="playbackSpeed"><option value="0.01">0.01×</option><option value="0.1">0.1×</option><option value="1" selected>1× · real time</option><option value="5">5×</option><option value="10">10×</option></select></div><div><label for="timeView">Time window</label><select id="timeView"><option value="full">Full trial</option><option value="focus">Focus on response</option></select></div></div>
+<div class="scrubber"><label for="scrub">Replay position (ms)</label><input id="scrub" type="range" min="0" max="2000" step="1" value="2000"></div><p id="protocolSummary" class="hint">Stimulus timing is shown in milliseconds.</p><p id="dynamicState" class="dynamic-state">—</p></section>
+
+<div class="plot-layout">
+<section class="panel spatial-panel" aria-labelledby="spatialTitle"><div class="panel-heading"><h2 id="spatialTitle">Stimulus &amp; spatial kernel</h2><span id="spatialTimeLabel">Reference geometry</span></div>
+<canvas id="spaceCanvas" width="1000" height="440" aria-label="Upper band shows bar contrast versus spatial position. Lower graph shows the positive center, negative surround and their sum, with its own kernel-density scale.">Separate contrast and spatial-kernel graphs.</canvas>
+<div class="legend"><span class="center">━ Center</span><span class="surround">┄ Surround</span><span class="total">━ Balanced sum</span></div><p id="spatialNote" class="hint">In the full-trial view, the bar is shown at its reference position. During replay, it follows the selected time.</p></section>
+
+<section class="panel scan-panel" aria-labelledby="scanTitle"><div class="panel-heading"><h2 id="scanTitle">Steady position scan</h2><span id="scanMarkerLabel">reference position</span></div>
+<h3>Signed spatial generator</h3><canvas id="generatorScan" width="1000" height="245" aria-label="Center, surround and total spatial generator versus bar position. Vertical marker shows the reference or replay position.">Spatial generator scan.</canvas><div class="legend"><span class="center">━ Center contribution</span><span class="surround">┄ Surround contribution</span><span class="total">━ Total <var>q</var></span></div>
+<h3>Steady mean-rate prediction</h3><canvas id="rateScan" width="1000" height="220" aria-label="Steady rectified mean rate in Hertz versus bar position, with a 20-Hertz baseline.">Steady mean-rate scan.</canvas><div class="legend"><span class="total">━ Steady rate</span><span class="baseline">┈ 20-Hz baseline</span></div><p class="hint">This scan assumes a long-lasting held bar at each position. Changing <var>τ</var> changes the time course, while leaving this equilibrium scan unchanged.</p></section>
+
+<section class="panel time-panel" aria-labelledby="generatorTimeTitle"><div class="panel-heading"><h2 id="generatorTimeTitle">Generator through time</h2><span>dimensionless</span></div>
+<canvas id="generatorTime" width="1000" height="300" aria-label="Filtered center and surround contributions, their total u, and optionally the unfiltered spatial generator q, versus time in milliseconds.">Filtered generator histories.</canvas><div class="legend"><span class="center">━ <var>u</var><sub>C</sub></span><span class="surround">┄ <var>u</var><sub>S</sub></span><span class="total">━ Total <var>u</var></span><span class="target">┈ Input <var>q</var></span></div><label class="checkbox-label"><input id="showTarget" type="checkbox" checked> Show unfiltered input <var>q</var>(<var>t</var>)</label><p class="hint">The pale band marks the stimulus-on interval.</p></section>
+
+<section class="panel time-panel" aria-labelledby="rateTimeTitle"><div class="panel-heading"><h2 id="rateTimeTitle">Rectified mean rate</h2><span>illustrative Hz</span></div>
+<canvas id="rateTime" width="1000" height="300" aria-label="Illustrative rectified mean rate versus time in milliseconds; dashed line is 20-Hertz baseline.">Mean-rate history.</canvas><div class="legend"><span class="total">━ <var>r</var>(<var>t</var>)</span><span class="baseline">┈ 20-Hz baseline</span></div><p class="hint">A held bright bar can give a sustained response here. This model contains a leaky filter and rectification, without an adaptation mechanism.</p></section>
+</div>
+
+<div class="export-row"><button id="exportTrial">Export full trial CSV</button><button id="exportScan">Export steady scan CSV</button><button id="snapshot">Download PNG</button><span class="hint">Exports preserve the current parameters and playback state.</span></div>
+
+<section class="panel teaching" aria-labelledby="experimentsTitle"><h2 id="experimentsTitle">Three experiments</h2><ol>
+<li><strong>Center versus surround.</strong> Compare held bright and dark bars at position 0. Then widen the bright bar. Explain the separate center and surround contributions before interpreting the mean rate. A finite broad bar nearly balances them; truly uniform illumination would cancel exactly.</li>
+<li><strong>Spatial pooling versus time filtering.</strong> Keep position, width and contrast fixed while changing <var>τ</var>. Compare the unchanged steady scan with the altered onset and offset dynamics. A 1,000-ms presentation need not reach equilibrium when <var>τ</var> is long.</li>
+<li><strong>Mirror a sweep.</strong> Compare the two sweep presets. Both use midpoint 0 and the same initial state, so their generator and rate curves match while spatial position reverses. At an off-center midpoint, reversing direction alone changes stimulus history and need not give identical time curves. “Mirror stimulus” flips both midpoint and direction to reflect the whole trial about the RF center.</li>
+</ol><p class="scope-note">This one-dimensional symmetric model does not demonstrate biological direction selectivity, convexity detection, a frog “bug detector,” or an omitted-stimulus response.</p></section>
+
+<details class="panel model-notes"><summary>Model, units &amp; limitations</summary><div class="model-content"><h3>A balanced ON-center spatial kernel</h3>
+<p>Use a difference of normalized Gaussians: <var>K</var>(<var>x</var>) = <var>G</var><sub>0.3</sub>(<var>x</var>) − <var>G</var><sub>1</sub>(<var>x</var>), where each Gaussian integrates to 1. The total kernel therefore integrates to zero over the full line. For a bar of width <var>w</var>, midpoint <var>p</var> and contrast <var>c</var>, the generator is</p>
+<p class="equation"><var>q</var> = <var>c</var> ∫<sub><var>p</var>−<var>w</var>/2</sub><sup><var>p</var>+<var>w</var>/2</sup> <var>K</var>(<var>x</var>) d<var>x</var>.</p>
+<p>Center and surround contributions are integrated separately with their signed weights. The spatial generator and filtered state are dimensionless; kernel density has units of inverse model length. The contrast band and kernel graph use separate vertical scales. Spatial coordinates are abstract model units, not retinal degrees.</p>
+<h3>A temporal filter and a rectified mean rate</h3><p class="equation"><var>τ</var> d<var>u</var>/d<var>t</var> = <var>q</var> − <var>u</var>, &nbsp; <var>r</var> = max(0, 20 + 100<var>u</var>)</p>
+<p>The center and surround states obey the same filter and sum to <var>u</var>. Time and <var>τ</var> are in milliseconds; sweep speed is model units per second. The illustrative baseline is 20 Hz and gain is 100 Hz per unit of filtered generator. These are teaching choices, not fitted frog-retina parameters.</p>
+<p>Every trial starts with <var>u</var> = 0 and a 500-ms pre-stimulus interval. A held bar is on for 1,000 ms. A sweep starts three units before its midpoint and ends three units after it, with travel time 6,000/speed ms. The post-stimulus interval is at least 500 ms and at least six filter time constants.</p>
+<p id="methodNote">The numerical method and time-step information are shown for each trial.</p>
+<p>The displayed trial maxima and minima come from sampled rate values. Replay reveals the already-computed trial and does not alter its dynamics. A parameter change computes a new trial with the same zero initial state.</p>
+<p>A perfectly uniform input cancels in this balanced spatial kernel, including uniform flicker. A width-6 bar is finite and leaves small tail effects. The model has no adaptation, direction-selective asymmetry, two-dimensional shape analysis, predictive timing mechanism or individual-spike generator. Its transients do not establish the richer feature selectivity or omitted-stimulus effects discussed in the course.</p>
+<p>Return to the <a href="../../feature-detectors-what-the-frogs-eye-tells-the-frogs-brain/#additional-resources">feature-detectors lesson</a> for the biological studies and assigned readings.</p>
+</div></details>
+<footer><a href="../../">Computational Neuroscience course home</a><span>Greg Conradi Smith · William &amp; Mary</span></footer>
+</main><script src="model.js"></script><script src="app.js"></script></body></html>

@@ -2,7 +2,7 @@
 
 [Open the public course site](https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/)
 
-Faithful static recreation of Greg Conradi Smith's WordPress course blog: 90 public course pages (with older calendars retired and past student work consolidated in Gallery), one welcome announcement, archives, navigation, local search, and the original theme.
+Faithful static recreation of Greg Conradi Smith's WordPress course blog: 83 public course pages (with older calendars retired and past student work consolidated in Gallery), one welcome announcement, archives, navigation, local search, and the original theme.
 
 Students obtain course files at **Blackboard → Course Content → Readings**, in one Readings item. Public article and resource links remain on the lesson pages; [reading-access instructions](https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/readings/) explain the fallback. The full calendar and lectures remain on this website. Reading PDFs are absent from this public repository and its history.
 
@@ -54,11 +54,13 @@ Keep reading summaries, literature updates, possible activities, and editorial s
 
 ## CN simulators
 
-Standalone course apps live in `simulators/`, registered in `content/simulators.json`. The build copies only declared runtime files to their `/simulators/<slug>/` routes; original course pages keep their existing templates. Every app links back to its assigned CN lesson and receives the same global link/privacy checks, plus exact runtime-byte verification. ITD model and interaction suites run in Pages CI. Local checks:
+Standalone course apps live in `simulators/`, registered in `content/simulators.json`. The build copies only declared runtime files to their `/simulators/<slug>/` routes; original course pages keep their existing templates. Every app links back to its assigned CN lesson and receives the same global link/privacy checks, plus exact runtime-byte verification. Both simulator model and interaction suites run in Pages CI. Local checks:
 
 ```sh
 node simulators/itd-coincidence/verify.cjs
 node simulators/itd-coincidence/verify-interaction.cjs
+node simulators/receptive-field/verify.cjs
+node simulators/receptive-field/verify-interaction.cjs
 python3 scripts/build.py
 python3 scripts/check_site.py
 ```

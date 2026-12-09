@@ -9,5 +9,16 @@
       "model.js",
       "app.js"
     ]
+  },
+  {
+    "slug": "receptive-field",
+    "title": "Receptive-field workbench",
+    "lesson": "/feature-detectors-what-the-frogs-eye-tells-the-frogs-brain/",
+    "files": [
+      "index.html",
+      "styles.css",
+      "model.js",
+      "app.js"
+    ]
   }
 ]
