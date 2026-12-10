@@ -139,3 +139,37 @@
 
 
 <p class="wp-block-paragraph"></p>
+
+<section class="additional-resources" id="additional-resources" aria-labelledby="information-additions-heading">
+<h2 id="information-additions-heading">Additional resources: quantity, interpretation, and mechanism</h2>
+<p>The existing reading remains <strong>Piccinini and Shagrir’s complete linked author manuscript</strong>. The author PDF has ten pages. Journal pp. 25–30 identify the published article; they do not specify a new selection within the manuscript. There is still no Blackboard writing assignment for this lesson. Everything below is optional.</p>
+
+<h3 id="information-reading-guide">Read the distinctions separately</h3>
+<p>Open the <a href="https://openscholar.huji.ac.il/sites/default/files/oronshagrir/files/foundations_of_computational_neuroscience.pdf">complete author manuscript — ten-page PDF</a>. The older PDF button above opens the general <a href="../readings/">Readings access guide</a>.</p>
+<ul>
+<li><strong>Section 2:</strong> distinguish a Shannon information quantity, what a signal means, and the authors’ stronger notion of representation that permits error. Keep these philosophical distinctions attributed to their account.</li>
+<li><strong>Section 3:</strong> compare the modeling and mechanistic views. What makes an actual neural system computational on each account? A computable description alone does not identify its mechanism.</li>
+<li><strong>Section 4:</strong> distinguish levels of anatomical organization from levels of analysis. Use the oculomotor integrator as the running example without treating an information measurement as a complete explanation.</li>
+</ul>
+
+<h3 id="information-one-bit">A one-bit comparison</h3>
+<p>Let <var>X</var> be a fair bit: each value has probability ½. Compare a copy, <var>Y</var> = <var>X</var>, with an inversion, <var>Z</var> = 1 − <var>X</var>. These are invented channels, not neural measurements.</p>
+<div role="region" aria-label="One-bit channel comparison" tabindex="0" style="max-width:100%;overflow-x:auto">
+<table>
+<thead><tr><th scope="col"><var>X</var></th><th scope="col">Copy <var>Y</var></th><th scope="col">Invert <var>Z</var></th></tr></thead>
+<tbody><tr><th scope="row">0</th><td>0</td><td>1</td></tr><tr><th scope="row">1</th><td>1</td><td>0</td></tr></tbody>
+</table>
+</div>
+<p>Using base-2 logarithms, <var>H</var>(<var>X</var>) = −2(½ log₂ ½) = 1 bit. For the copy, observing <var>Y</var> leaves no uncertainty about <var>X</var>, so:</p>
+<p><var>I</var>(<var>X</var>;<var>Y</var>) = <var>H</var>(<var>X</var>) − <var>H</var>(<var>X</var>|<var>Y</var>) = 1 − 0 = 1 bit.</p>
+<ol>
+<li>Calculate <var>H</var>(<var>X</var>|<var>Z</var>) and <var>I</var>(<var>X</var>;<var>Z</var>). Does reversing the output labels destroy information about <var>X</var>?</li>
+<li>Replace the output with an independent fair bit <var>N</var>. All four input–output pairs now have probability ¼. Calculate <var>I</var>(<var>X</var>;<var>N</var>).</li>
+<li>Change the input distribution to P(<var>X</var> = 1) = 0.1. Do the deterministic channels lose the ability to recover <var>X</var>, or is there less uncertainty to begin with?</li>
+</ol>
+<p>Now supply two interpretations of “0” and “1.” Which changes affect the probability calculation, and which affect what the labels denote? The information number alone does not supply meaning, establish downstream use, or identify a physical computing mechanism. Real neural estimates also depend on variable definitions, sampling, and estimation methods.</p>
+
+<h3 id="information-current-perspective">A current conceptual comparison</h3>
+<p><strong>Pohl et al. (2026), <a href="https://www.nature.com/articles/s41583-026-01030-8"><em>Clarifying the conceptual dimensions of representation in neuroscience</em> — publisher abstract</a>.</strong> <em>Nature Reviews Neuroscience</em> 27, 357–372. <a href="https://doi.org/10.1038/s41583-026-01030-8">DOI</a>. Read the <strong>abstract only</strong> for this short comparison; the link is not a promise of unrestricted full-article access.</p>
+<p>The authors propose distinguishing sensitivity, specificity, invariance, and functionality (use downstream). Which further variables and measurements would you need before using these terms for a neural response? What would an intervention add? This is a proposed framework, not a proof that one information measure settles representation, cognition, or computational architecture.</p>
+</section>

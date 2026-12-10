@@ -48,3 +48,10 @@
     aspect-ratio: var(--video-aspect, 16 / 9);
   }
 }
+
+/* Preserve the archived caption text while allowing its nonbreaking spaces to wrap. */
+#post-3732 .entry-content figcaption { overflow-wrap: anywhere; }
+#organization-sensory-table { min-width: 600px; table-layout: fixed; }
+#organization-sensory-table th,
+#organization-sensory-table td { padding: .5em .65em; vertical-align: top; }
+#organization-sensory-table th:first-child { width: 18%; }

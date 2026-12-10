@@ -325,7 +325,7 @@ const olfactoryPath='simulators/olfactory-mixtures/';
 const olfactionLessonPath='olfactory-coding/';
 const chomskyLessonPath='_-chomsky/';
 const tomLessonPath='theory-of-mind/';
-const foundationPaths=['_-whats-it-like-to-be-a-bat/','materialism-and-mechanism/','the-problem-of-qualia/'];
+const foundationPaths=['_-whats-it-like-to-be-a-bat/','materialism-and-mechanism/','the-problem-of-qualia/','the-organization-of-the-brain/','information-and-physical-computation/'];
 const olfactoryState=()=>evaluate(`(()=>{
  const s=OlfactoryApp.getState();
  return {params:s.params,rows:s.trial.rows,patterns:s.trial.patterns,pending:s.pending,
@@ -559,7 +559,7 @@ try{
       checks.push({size,path,...result});
     }
   }
-  assert.equal(checks.length,74,'Desktop/mobile target coverage must include all existing and new routes');
+  assert.equal(checks.length,78,'Desktop/mobile target coverage must include all existing and new routes');
   await fs.writeFile('dist/_qa/browser-checks.json',JSON.stringify({checks,passed:true},null,2));
   console.log(JSON.stringify({browserChecks:checks.length,passed:true}));
 }finally{chrome.kill('SIGTERM');server.kill('SIGTERM')}
