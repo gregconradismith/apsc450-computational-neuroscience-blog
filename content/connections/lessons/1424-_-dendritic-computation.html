@@ -3,3 +3,17 @@
 <p><a href="https://www.nature.com/articles/nn.4157">Stuart, G.J. and Spruston, N., 2015. Dendritic integration: 60 years of progress. <i>Nature Neuroscience</i>, <i>18</i>(12), p.1713.</a></p>
 <p>&nbsp;</p>
 <hr />
+
+<section class="additional-resources" id="additional-resources" aria-labelledby="dendritic-additions-title">
+<h2 id="dendritic-additions-title">Additional resources: where is the nonlinearity?</h2>
+<p>The original Stuart and Spruston preparation remains above. These guides and calculations are optional, with no new reading requirement.</p>
+<p>The review is <em>Nature Neuroscience</em> 18:1713–1721. A <a href="https://www.janelia.org/sites/default/files/Labs/Spruston%20Lab/Stuart_Spruston_2015.pdf">complete author-hosted PDF</a> is available. Begin with Figure 1 and its caption: distinguish passive spread toward the soma, a locally initiated dendritic spike, and an axonal action potential propagating back into dendrites. A dendritic calcium signal alone does not identify every initiating electrical event.</p>
+<figure><a href="../lesson-additions/dendritic-computation/figure.png"><img src="../lesson-additions/dendritic-computation/figure.png" width="1200" height="1334" style="max-width:100%;height:auto" alt="An invented branch nonlinearity gives different outputs for four clustered inputs and two inputs on each of two branches."></a><figcaption>Original algebraic schematic, not morphology or a fitted biological rule. <a href="../lesson-additions/dendritic-computation/figure.png">Full-size PNG</a> · <a href="../lesson-additions/dendritic-computation/figure.svg">Editable SVG</a>.</figcaption></figure>
+<p>For nonnegative branch input <var>z</var>, let <code>g(z) = max(0, z − 1)</code> and sum the two branch outputs. Four equal unit inputs give <code>g(4)+g(0)=3</code> when clustered and <code>g(2)+g(2)=2</code> when split. A global linear sum gives 4 for either arrangement.</p>
+<ol>
+<li>Replace <var>g</var> with <code>min(z, 1)</code>. Does clustering still produce the larger output?</li>
+<li>Which input–output experiment could distinguish a branch operation from a threshold applied only after global summation? Specify input strength, location and timing controls.</li>
+<li>Separate a model showing possibility, a slice experiment controlling inputs and an observation in the intact brain. What further evidence would establish behavioral use?</li>
+</ol>
+<p>The example omits time, inhibition, morphology and conductance dynamics. Neither every branch nor every neuron must implement one common nonlinear rule.</p>
+</section>

@@ -431,8 +431,56 @@
       "bytes": 165994,
       "sha256": "5dc5952879f2ec1f6b95b74ad430bb4971df7fc9247f80cc35f0e8ea8d6415e2",
       "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/dendritic-computation/figure.svg",
+      "bytes": 4782,
+      "sha256": "b5436943ef4eab36b0d793019b7a58c39395e39aadc9457e2573a8685095087e",
+      "source": "Original instructor-owned CN teaching illustration copied unchanged into optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/dendritic-computation/figure.png",
+      "bytes": 180609,
+      "sha256": "d069389840f7355497abb12f886392ea4d5468795ea0f0526240cf4b94c63c00",
+      "source": "Original instructor-owned CN teaching illustration copied unchanged into optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/bursting-in-sensory-systems/figure.svg",
+      "bytes": 5254,
+      "sha256": "6b5553c71825e1bff0808eed6f709b81e53e7a6fa8c4b3af8187cb327ecab44d",
+      "source": "Original instructor-owned CN teaching illustration copied unchanged into optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/bursting-in-sensory-systems/figure.png",
+      "bytes": 180641,
+      "sha256": "f3a6503a35498036611efc8c062f4b9e7170cc96752072d4785ffd01e50b4303",
+      "source": "Original instructor-owned CN teaching illustration copied unchanged into optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/cortical-microcircuits/figure.svg",
+      "bytes": 4014,
+      "sha256": "733089ba3319234d230b78ddf1fac1515e2fe53651255fa1b74c9bebd3692ca7",
+      "source": "Original instructor-owned CN teaching illustration copied unchanged into optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/cortical-microcircuits/figure.png",
+      "bytes": 157387,
+      "sha256": "8564b79f66bc6a66f8df4a8de694f927839e60817da3de622e6b610e893f98d7",
+      "source": "Original instructor-owned CN teaching illustration copied unchanged into optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/spikes-vs-rates/figure.svg",
+      "bytes": 5281,
+      "sha256": "d511f18b18ca73e5c1e8822d31a43582e17e892858c7bfcccf54866e5231555c",
+      "source": "Original instructor-owned CN teaching illustration copied unchanged into optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/spikes-vs-rates/figure.png",
+      "bytes": 182627,
+      "sha256": "8e237ed1e8ff5f7553b4e988be2abb5ba7f2105d88b97f3738f855ca9813b2ee",
+      "source": "Original instructor-owned CN teaching illustration copied unchanged into optional resources, December9,2026"
     }
   ],
   "missing": [],
-  "total_bytes": 236736021
+  "total_bytes": 237456616
 }
