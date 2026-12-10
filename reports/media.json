@@ -371,8 +371,44 @@
       "bytes": 94236,
       "sha256": "2e6bf55ee7649c44d2fcacb10bce5ab4e6666cf05df0c1e1b4db3349704261fd",
       "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/consciousness-without-cortex/figure.svg",
+      "bytes": 2962,
+      "sha256": "789beba0aba5225950af309ab89ad1cc46b387a564bee1b825d93540a2c11cae",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/consciousness-without-cortex/figure.png",
+      "bytes": 181929,
+      "sha256": "d2b67406da5f42432c7772aa1108ab251f973c81e0f4c5a0f53908677fe13966",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/chomsky-without-language/figure.svg",
+      "bytes": 3193,
+      "sha256": "b0816dc99a49f0fceed769ac19a3304e9300b47f02db9fb12b51489f1581cbe9",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/chomsky-without-language/figure.png",
+      "bytes": 191268,
+      "sha256": "a9f26a12087861aa7090f819f1f0c09b4d9dda1baa1d53acfcf4202848da361c",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/thought-beyond-words/figure.svg",
+      "bytes": 2668,
+      "sha256": "6b9ae558b116f68251f75b23bbeee487b025f2c18a413111f91e0aed75b0ce8c",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/thought-beyond-words/figure.png",
+      "bytes": 181865,
+      "sha256": "6d2084d69ce44dc559bea8a29bcf2ecb143847cd94139733b1eb956e48c5e6f9",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
     }
   ],
   "missing": [],
-  "total_bytes": 235805140
+  "total_bytes": 236369025
 }
