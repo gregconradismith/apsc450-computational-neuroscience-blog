@@ -1,0 +1,56 @@
+<p>Peer-reviewed, open-access research. <a href="https://ora.ox.ac.uk/objects/uuid%3A1ee2f7de-7ab2-45cc-9ee9-7469a244dacf/files/rk3569703f">Full text at Oxford Research Archive (PDF)</a>.</p>
+
+<h2>Central argument</h2>
+<p>Playing goalkeeper, participants predicted a shot’s direction before seeing the shooter. They could then revise their choice. The four shooters formed two pairs. Each shooter’s partner came next 80% of the time, but the pairings changed without warning.</p>
+
+<figure style="margin:1.4em 0">
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1rem" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 134" width="280" height="134" style="flex:1 1 220px;min-width:0;max-width:325px;width:100%;height:auto;font-family:sans-serif">
+      <rect x="1" y="1" width="278" height="132" rx="10" fill="#f2faf8" stroke="#aacfc9"></rect>
+      <text x="140" y="32" text-anchor="middle" fill="#155f56" font-size="18" font-weight="600">Observed pair</text>
+      <g fill="#fff" stroke="#18766a" stroke-width="2">
+        <circle cx="61" cy="82" r="27"></circle><circle cx="219" cy="82" r="27"></circle>
+      </g>
+      <path d="M98 82H182M107 74L98 82L107 90M173 74L182 82L173 90" fill="none" stroke="#18766a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      <g text-anchor="middle" fill="#233c3a" font-size="23" font-weight="600">
+        <text x="61" y="90">A</text><text x="219" y="90">B</text>
+      </g>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 134" width="280" height="134" style="flex:1 1 220px;min-width:0;max-width:325px;width:100%;height:auto;font-family:sans-serif">
+      <rect x="1" y="1" width="278" height="132" rx="10" fill="#fffbf1" stroke="#cdb889"></rect>
+      <text x="140" y="32" text-anchor="middle" fill="#785416" font-size="18" font-weight="600">Inferred pair</text>
+      <g fill="#fff" stroke="#926619" stroke-width="2">
+        <circle cx="61" cy="82" r="27"></circle><circle cx="219" cy="82" r="27"></circle>
+      </g>
+      <path d="M98 82H182" fill="none" stroke="#926619" stroke-width="2.5" stroke-dasharray="7 5"></path>
+      <path d="M107 74L98 82L107 90M173 74L182 82L173 90" fill="none" stroke="#926619" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      <g text-anchor="middle" fill="#473514" font-size="23" font-weight="600">
+        <text x="61" y="90">C</text><text x="219" y="90">D</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>With two pairs, frequent transitions between A and B give you reason to expect D after C, even before you see that sequence.</figcaption>
+</figure>
+
+<p>Goalkeepers were more likely to stick with their prediction when the shooter fit the inferred pairing. In 36 participants, functional MRI revealed hippocampal activity patterns that tracked the pairings.</p>
+<p>Disabling units that encoded pairings in a recurrent neural network weakened both inference and learning from directly observed transitions. In 20 other participants, ultrasound targeting both hippocampi produced a similar pattern compared with stimulation of a control site. Overall prediction accuracy showed no detectable change.</p>
+<p>The experiment supports a causal role for the hippocampus in relational learning. Stimulation may also affect connected regions, and the behavioral match leaves open whether the brain uses the model’s algorithm.</p>
+
+<section id="course-fit">
+<h2>Where this fits in the course</h2>
+<p>Use this reading for the <strong>April 13</strong> discussion of <a href="@@BASE@@hippocampal-place-cells-2/">hippocampal place cells</a>, following the April 8 introduction on the <a href="@@BASE@@calendar-spring-2027/">tentative Spring 2027 calendar</a>. The readings by Moser and colleagues and by Hardcastle and colleagues introduce spatial maps. In the goalkeeper game, a map would represent which shooters are likely to follow one another.</p>
+<p>Start with the <a href="@@BASE@@hippocampal-place-cells-2/#placecells-workbench">place-field sampling workbench</a>. A decoder can recover position from spikes even if the animal never uses that decoder. Compare what decoding establishes with what an intervention can establish.</p>
+<p>Return to <a href="@@BASE@@marrs-three-levels-of-inquiry/">Marr’s three levels of inquiry</a> as you read.</p>
+<table style="text-align:left">
+  <thead><tr><th scope="col">Level</th><th scope="col">Application to the game</th></tr></thead>
+  <tbody>
+    <tr><th scope="row" style="padding-right:12px">Computational</th><td>Predict where to dive before the shooter appears.</td></tr>
+    <tr><th scope="row" style="padding-right:12px">Algorithmic</th><td>Use evidence about one pair to update predictions for both pairs.</td></tr>
+    <tr><th scope="row" style="padding-right:12px">Implementation</th><td>Test how the hippocampus and its connections contribute to that update.</td></tr>
+  </tbody>
+</table>
+<p>Start with Figures 1 and 2c for the game and the two-pair rule. Use Figure 3 for the imaging evidence. Before reading Figure 5, use the model in Figure 4 to predict the effect of stimulation. Compare your prediction with Figure 5f–g and the authors’ interpretation in Figure 6.</p>
+</section>
+
+<h2>Discussion question</h2>
+<p>What additional evidence would establish that spatial navigation and abstract relational inference rely on the same hippocampal computation, rather than merely recruiting the same brain region?</p>
