@@ -4,3 +4,21 @@
 <p><a href="https://www.sciencedirect.com/science/article/pii/S0166223615002830">Hauser, T.U., Fiore, V.G., Moutoussis, M. and Dolan, R.J., 2016. Computational psychiatry of ADHD: neural gain impairments across Marrian levels of analysis. <i>Trends in neurosciences</i>, <i>39</i>(2), pp.63-73.</a></p>
 <p>&nbsp;</p>
 <hr />
+
+<section class="additional-resources" id="additional-resources" aria-labelledby="psychiatry-resources-heading">
+<h2 id="psychiatry-resources-heading">Additional resources</h2>
+<p>This optional guide adds no required reading. The examples below are invented model calculations, not clinical data or diagnostic tools.</p>
+<h3 id="psychiatry-reading-guide">A multilevel hypothesis</h3>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4746317/">Hauser, Fiore, Moutoussis, and Dolan (2016), open full text</a>, is an opinion/review proposing a neural-gain account of ADHD. Begin a focused revisit with <strong>Box 2</strong>: identify the computational problem, a proposed algorithm, and a proposed neural implementation. A bridge between these levels generates testable hypotheses; it does not establish a unique mechanism for every individual with ADHD.</p>
+<h3 id="psychiatry-identifiability">What does a fitted parameter identify?</h3>
+<p>In a toy two-action softmax rule, let Δ<var>Q</var> = <var>Q</var><sub>A</sub> − <var>Q</var><sub>B</sub> and let β &gt; 0 be inverse temperature:</p>
+<p><code>P(A) = 1 / [1 + exp(−β ΔQ)].</code></p>
+<p>For Δ<var>Q</var> = 1, β = 1 predicts approximately 0.731 and β = 4 predicts approximately 0.982. In this model, lower inverse temperature means less sensitivity to that value difference; it is not itself a measurement of dopamine, noradrenaline, or neural gain.</p>
+<ol>
+<li>Compare (β, Δ<var>Q</var>) = (1,1) and (2,0.5). Both predict 0.731. If both β and the value scale are free, can arbitrarily many repeats at this same condition distinguish the two pairs? Explain the exact scale ambiguity, rather than attributing it to a small sample.</li>
+<li>If the value difference is known and fixed instead, explain why twenty choices still give an uncertain estimate of β. How could occasional random lapses imitate reduced value sensitivity over a limited range?</li>
+<li>Propose task conditions, parameter constraints, recovery simulations, and new-data predictions that would help distinguish competing explanations. Separate evidence for a group difference from reliable inference about an individual.</li>
+</ol>
+<h3 id="psychiatry-current-methods">Optional current methods perspective</h3>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13770485/">Mombelli et al. (2026), <em>Integrating theory-driven and data-driven computational psychiatry</em></a>, <em>Journal of Psychiatry &amp; Neuroscience</em> 51:1–13, is an open review. Read <strong>Table 1 and the task-design discussion under “Discussion and pitfalls”</strong> for identifiability, test–retest reliability, and external validation. Its central case is psychosis-risk prediction, not a new test of the ADHD mechanism. Distinguish predicting an outcome from demonstrating what an intervention would cause.</p>
+</section>

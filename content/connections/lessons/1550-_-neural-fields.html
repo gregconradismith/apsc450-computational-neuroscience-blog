@@ -1,3 +1,25 @@
 <h2>Preparation for this class</h2>
 <p>Read &#8230;</p>
 <p><a href="https://link.springer.com/chapter/10.1007/978-3-642-54593-1_1">Coombes, S., beim Graben, P. and Potthast, R., 2014. Tutorial on neural field theory. In <i>Neural fields</i> (pp. 1-43). Springer, Berlin, Heidelberg.</a></p>
+
+<section class="additional-resources" id="additional-resources" aria-labelledby="fields-resources-heading">
+<h2 id="fields-resources-heading">Additional resources</h2>
+<p>This optional mathematical guide adds no preparation requirement. The original tutorial citation and scope remain above.</p>
+<h3 id="fields-reading-guide">From a population variable to a spatial pattern</h3>
+<p>For a focused first encounter with Coombes, beim Graben, and Potthast (2014), begin with <strong>§1, “Background,” and the opening of §2, “Tissue level firing rate models with axo-dendritic connections”</strong>. Identify what is averaged and what the spatial coordinate indexes. Then use <strong>§2.1, “Turing instability analysis”</strong> to distinguish a homogeneous state from a growing spatial perturbation. The <a href="https://link.springer.com/chapter/10.1007/978-3-642-54593-1_1">publisher chapter record</a> may require library access for full text.</p>
+<h3 id="fields-linearization">Kernel, state, and linear stability</h3>
+<p>For an idealized one-dimensional voltage-like field with no transmission delay, take a positive time constant τ, a smooth output function <var>f</var>, an integrable even translation-invariant kernel <var>w</var>, and a constant input <var>I</var><sub>0</sub>:</p>
+<p><code>τ ∂u(x,t)/∂t = −u(x,t) + ∫ w(x−y) f(u(y,t)) dy + I₀,</code></p>
+<p>where the integral is over the real line. A homogeneous equilibrium satisfies <code>u₀ = f(u₀) ∫ w(z) dz + I₀</code>. Substitute <code>u = u₀ + ε exp(λt + ikx)</code>, retain terms linear in ε, and define <code>ŵ(k) = ∫ w(z) exp(−ikz) dz</code>. The perturbation then satisfies</p>
+<p><code>τ λ(k) = −1 + f′(u₀) ŵ(k).</code></p>
+<p>The even kernel makes this Fourier transform real. A positive λ at a nonzero spatial frequency predicts initial growth of that mode. It does not prove that the nonlinear system has a stable bump or that arbitrary initial states reach it. A kernel describes coupling; it is not an activity profile. This smooth-function linearization is different from an interface calculation with a Heaviside threshold.</p>
+<ol>
+<li>For invented values <code>f′(u₀) = 2</code>, <code>ŵ(0) = 0.2</code>, and <code>ŵ(k*) = 0.75</code> at some nonzero <var>k</var>*, calculate the two growth rates: −0.6/τ and 0.5/τ. What is established about those two modes, and what remains unknown about other modes and the final pattern?</li>
+<li>For a periodic version, first specify the ring length <var>L</var> and its periodic kernel; allowed modes have <code>k = 2πn/L</code>. Approximate the one-period integral by <code>Δx ∑ⱼ w(xᵢ−xⱼ) f(uⱼ)</code>. Why must Δ<var>x</var> remain when refining the grid at fixed physical domain and kernel? Use the periodic convolution eigenvalue in the same growth calculation, then compare initial mode growth before large-amplitude dynamics dominate.</li>
+</ol>
+<h3 id="fields-optional-perspectives">Two optional perspectives</h3>
+<ul>
+<li><a href="https://www.ini.rub.de/upload/file/1749137549_00237b344243cffb5483/Amari77.pdf">Amari (1977), <em>Dynamics of Pattern Formation in Lateral-Inhibition Type Neural Fields</em></a>, <em>Biological Cybernetics</em> 27:77–87: use <strong>§§2–3 and Figure 2</strong> for the model and weighting function. Its threshold model uses separate arguments; coupling shape alone does not determine the outcome independently of drive and initial conditions.</li>
+<li><a href="https://www.frontiersin.org/journals/applied-mathematics-and-statistics/articles/10.3389/fams.2023.1128224/full">Coombes (2023), <em>Next generation neural population models</em></a>, <em>Frontiers in Applied Mathematics and Statistics</em> 9:1128224: read <strong>§1 and Figure 1 with its caption</strong>, then consult §2 for the assumptions behind the reduction. This perspective connects spiking networks, firing rate, and synchrony. The exact reduction discussed there requires specified neuron models, coupling, distributions, and a population limit; it is not an exact reduction of arbitrary cortical tissue.</li>
+</ul>
+</section>
