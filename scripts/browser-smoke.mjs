@@ -324,6 +324,7 @@ async function checkPlaceFieldControls(size){
 const olfactoryPath='simulators/olfactory-mixtures/';
 const olfactionLessonPath='olfactory-coding/';
 const chomskyLessonPath='_-chomsky/';
+const tomLessonPath='theory-of-mind/';
 const olfactoryState=()=>evaluate(`(()=>{
  const s=OlfactoryApp.getState();
  return {params:s.params,rows:s.trial.rows,patterns:s.trial.patterns,pending:s.pending,
@@ -415,7 +416,7 @@ try{
   await fs.mkdir('dist/_qa',{recursive:true});
   for(const [size,width,height,mobile] of [['desktop',1440,1000,false],['mobile',390,844,true]]){
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
-    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,plasticityPath,itdPath,rfPath,creditPath,stdpPath,scalingPath,filterPath,mauthnerLessonPath,mauthnerPath,thalamusLessonPath,thalamicPath,placeLessonPath,placeFieldPath,olfactionLessonPath,olfactoryPath,chomskyLessonPath,'marrs-three-levels-of-inquiry/']){
+    for(const path of ['','syllabus/','calendar-spring-2027/','syllabus-spring-2025/','connections/','connections/when-does-an-ai-model-explain-a-brain/','oculomotor-system/','the-empty-brain/','2026/12/05/welcome-to-computational-neuroscience/','posts/','gallery/','gallery/#project-3096','spring-2020-midterm-book-choices/sarah-jo-mcgeady-on-the-deep-history-of-ourselves-the-four-billion-year-story-of-how-we-got-conscious-brains-by-joseph-ledoux/','search/?q=integrator',frogPath,crickPath,plasticityPath,itdPath,rfPath,creditPath,stdpPath,scalingPath,filterPath,mauthnerLessonPath,mauthnerPath,thalamusLessonPath,thalamicPath,placeLessonPath,placeFieldPath,olfactionLessonPath,olfactoryPath,chomskyLessonPath,tomLessonPath,'marrs-three-levels-of-inquiry/']){
       const isITD=path===itdPath,isRF=path===rfPath,isCredit=path===creditPath,isSTDP=path===stdpPath,isFilter=path===filterPath,isMauthner=path===mauthnerPath,isThalamic=path===thalamicPath,isPlaceField=path===placeFieldPath,isOlfactory=path===olfactoryPath,isApp=isOlfactory||isITD||isRF||isCredit||isSTDP||isFilter||isMauthner||isThalamic||isPlaceField;
       const headingSelector=isApp?'main h1':'.entry-title,.page-title';
       activeAppURL=isApp?'http://127.0.0.1:8765/'+path:null;
@@ -434,6 +435,20 @@ try{
         result.diagnostics=appDiagnostics;
       }
 
+      if(path===tomLessonPath){
+        await evaluate("document.querySelector('#additional-resources figure img').scrollIntoView({block:'center'})");
+        for(let n=0;n<50;n++){if(await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img');return i.complete&&i.naturalWidth>0})()"))break;await wait(100)}
+        const lesson=await evaluate(`(()=>{
+          const s=document.querySelector('#additional-resources'),i=s.querySelector('figure img');
+          return {sections:document.querySelectorAll('#additional-resources').length,text:s.textContent,source:i.src,width:i.naturalWidth,height:i.naturalHeight,
+            correction:!!s.querySelector('a[href="https://www.nature.com/articles/s41586-023-06263-6"]'),
+            originalNoPreparation:document.querySelector('.entry-content').textContent.includes('You do not need to read/watch anything before class.')};
+        })()`);
+        assert(lesson.sections===1&&lesson.originalNoPreparation&&lesson.text.includes('No reading or viewing is required before class'),'Theory of mind must preserve no required preparation');
+        assert(lesson.source.endsWith('/lesson-additions/theory-of-mind/belief-history.svg')&&lesson.width===480&&lesson.height===1000,'Theory-of-mind hypothetical schematic failed to load');
+        assert(lesson.correction&&lesson.text.includes('Jamali')&&lesson.text.includes('Royka')&&lesson.text.includes('knowledge/ignorance'),'Theory-of-mind evidence guide must retain correction and competing explanations');
+        result.theoryOfMind=lesson;
+      }
       if(path===chomskyLessonPath){
         await evaluate("document.querySelector('#additional-resources figure img').scrollIntoView({block:'center'})");
         for(let n=0;n<50;n++){if(await evaluate("(()=>{const i=document.querySelector('#additional-resources figure img');return i.complete&&i.naturalWidth>0})()"))break;await wait(100)}
@@ -536,14 +551,14 @@ try{
       if(!path&&mobile){
         assert(await evaluate('(()=>{const b=document.querySelector(".menu-toggle");b.click();const opened=getComputedStyle(document.getElementById("primary-menu")).display!=="none";b.click();return opened&&b.getAttribute("aria-expanded")==="false"})()'),'Mobile menu did not open and close');
       }
-      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||path===plasticityPath||path===scalingPath||path===mauthnerLessonPath||path===thalamusLessonPath||path===placeLessonPath||path===olfactionLessonPath||path===chomskyLessonPath||isApp){
+      if(!path||path==='oculomotor-system/'||path==='calendar-spring-2027/'||path==='syllabus/'||path===frogPath||path===crickPath||path===plasticityPath||path===scalingPath||path===mauthnerLessonPath||path===thalamusLessonPath||path===placeLessonPath||path===olfactionLessonPath||path===chomskyLessonPath||path===tomLessonPath||isApp){
         const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.min(6500,await evaluate('document.documentElement.scrollHeight')),scale:1}});
-        await fs.writeFile('dist/_qa/'+size+'-'+(path===chomskyLessonPath?'chomsky-lesson':isOlfactory?'olfactory-mixtures':path===olfactionLessonPath?'olfaction-lesson':isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':isSTDP?'stdp':isFilter?'synaptic-filtering':isMauthner?'mauthner-integration':isThalamic?'thalamic-firing':isPlaceField?'place-field-sampling':path===placeLessonPath?'placecells-lesson':path===thalamusLessonPath?'thalamus-lesson':path===mauthnerLessonPath?'mauthner-lesson':path===scalingPath?'scaling-lesson':path===plasticityPath?'stdp-lesson':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
+        await fs.writeFile('dist/_qa/'+size+'-'+(path===tomLessonPath?'theory-of-mind-lesson':path===chomskyLessonPath?'chomsky-lesson':isOlfactory?'olfactory-mixtures':path===olfactionLessonPath?'olfaction-lesson':isITD?'itd-coincidence':isRF?'receptive-field':isCredit?'credit-assignment':isSTDP?'stdp':isFilter?'synaptic-filtering':isMauthner?'mauthner-integration':isThalamic?'thalamic-firing':isPlaceField?'place-field-sampling':path===placeLessonPath?'placecells-lesson':path===thalamusLessonPath?'thalamus-lesson':path===mauthnerLessonPath?'mauthner-lesson':path===scalingPath?'scaling-lesson':path===plasticityPath?'stdp-lesson':path===frogPath?'frog-lesson':path===crickPath?'crick-lesson':path?'integrators':'home')+'.png',Buffer.from(image.data,'base64'));
       }
       checks.push({size,path,...result});
     }
   }
-  assert.equal(checks.length,66,'Desktop/mobile target coverage must include all existing and new routes');
+  assert.equal(checks.length,68,'Desktop/mobile target coverage must include all existing and new routes');
   await fs.writeFile('dist/_qa/browser-checks.json',JSON.stringify({checks,passed:true},null,2));
   console.log(JSON.stringify({browserChecks:checks.length,passed:true}));
 }finally{chrome.kill('SIGTERM');server.kill('SIGTERM')}

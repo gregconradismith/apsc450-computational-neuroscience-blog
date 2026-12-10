@@ -317,8 +317,14 @@
       "bytes": 2190,
       "sha256": "24ebf52776b50744cd5038f18cb3eb5d049c6603d010ecb61f1ed7be8bab657e",
       "source": "Original CN teaching adaptation of the instructor agreement schematic, December 9, 2026"
+    },
+    {
+      "file": "lesson-additions/theory-of-mind/belief-history.svg",
+      "bytes": 2704,
+      "sha256": "31b2117aa34a86b5a56b367b853d62d97251bf2d7cf726a5238a188e57b024bd",
+      "source": "Original CN hypothetical belief-history adaptation; no experimental results or article artwork, December 9, 2026"
     }
   ],
   "missing": [],
-  "total_bytes": 235234051
+  "total_bytes": 235236755
 }

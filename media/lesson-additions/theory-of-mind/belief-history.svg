@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1000" viewBox="0 0 480 1000" role="img" aria-labelledby="title desc">
+<title id="title">Separate reality from an agent’s visual access</title>
+<desc id="desc">An object moves from A to B while the participant watches. The agent initially sees it at A. Under belief tracking, an agent who sees the move is predicted to search B; one who misses it is predicted to search A. These are hypothetical predictions, not measured gaze. An additional control must distinguish belief tracking from observable-cue rules.</desc>
+<rect width="480" height="1000" fill="white"/>
+<rect x="28" y="145" width="424" height="140" rx="12" fill="#eef5fa" stroke="#24618c" stroke-width="2"/>
+<rect x="28" y="310" width="424" height="195" rx="12" fill="#eef5fa" stroke="#24618c" stroke-width="2"/>
+<rect x="28" y="532" width="424" height="195" rx="12" fill="#fbf4e9" stroke="#8a5413" stroke-width="2"/>
+<rect x="28" y="850" width="424" height="102" rx="12" fill="#eef5fa" stroke="#24618c" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172c3d">
+<text x="28" y="45" font-size="27" font-weight="700">Separate reality</text>
+<text x="28" y="80" font-size="27" font-weight="700">from visual access</text>
+<text x="28" y="119" font-size="22" font-weight="400">Hypothetical task; not gaze data</text>
+<text x="48" y="180" font-size="24" font-weight="700">Shared events</text>
+<text x="48" y="220" font-size="24" font-weight="400">Object: A → B</text>
+<text x="48" y="259" font-size="22" font-weight="400">Participant sees the move.</text>
+<text x="48" y="348" font-size="24" font-weight="700">Agent sees the move</text>
+<text x="48" y="389" font-size="23" font-weight="400">Reality: B</text>
+<text x="48" y="428" font-size="23" font-weight="400">Agent saw object move to B.</text>
+<text x="48" y="474" font-size="24" font-weight="700">Predict search at B</text>
+<text x="48" y="570" font-size="24" font-weight="700">Agent misses the move</text>
+<text x="48" y="611" font-size="23" font-weight="400">Reality: B</text>
+<text x="48" y="650" font-size="23" font-weight="400">Agent last saw object at A.</text>
+<text x="48" y="696" font-size="24" font-weight="700">Predict search at A</text>
+<text x="28" y="782" font-size="23" font-weight="700">Belief tracking predicts these</text>
+<text x="28" y="817" font-size="23" font-weight="700">actions. Can a cue rule do so?</text>
+<text x="48" y="895" font-size="23" font-weight="700">Add a control where the</text>
+<text x="48" y="932" font-size="23" font-weight="700">two accounts disagree.</text>
+<text x="28" y="980" font-size="22" font-weight="400">Control novelty and learned cues.</text>
+</g></svg>
