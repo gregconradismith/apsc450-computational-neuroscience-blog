@@ -407,8 +407,32 @@
       "bytes": 181865,
       "sha256": "6d2084d69ce44dc559bea8a29bcf2ecb143847cd94139733b1eb956e48c5e6f9",
       "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/human-cognition/figure.svg",
+      "bytes": 2912,
+      "sha256": "79b71b09519eadfc8aac6ea9b04a1f3a3e169635f4794e270aff93658cfeb7e8",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/human-cognition/figure.png",
+      "bytes": 195205,
+      "sha256": "48e70ec2d566b91c3f57b99761cbb60617ac234d679708075dd69e1f3725fe0d",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/ai-story-understanding/figure.svg",
+      "bytes": 2885,
+      "sha256": "9d05c02af9543f81b8cebecc424f3df3451f66e72401f46de2b510fce73b5167",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/ai-story-understanding/figure.png",
+      "bytes": 165994,
+      "sha256": "5dc5952879f2ec1f6b95b74ad430bb4971df7fc9247f80cc35f0e8ea8d6415e2",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
     }
   ],
   "missing": [],
-  "total_bytes": 236369025
+  "total_bytes": 236736021
 }

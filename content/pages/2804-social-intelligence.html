@@ -37,3 +37,36 @@
 <span class="embed-youtube" style="text-align:center; display: block;"><iframe loading="lazy" class="youtube-player responsive-video" title="Piaget&#x27;s Stages of Development" width="640" height="360" src="https://www.youtube.com/embed/TRF27F2bn-A?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0; --video-aspect: 640 / 360;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe></span>
 </div></figure>
 <a class="video-fallback" href="https://www.youtube.com/watch?v=TRF27F2bn-A" aria-label="Watch Piaget&#x27;s Stages of Development on YouTube">Watch on YouTube</a>
+
+<section class="additional-resources" id="additional-resources" aria-labelledby="social-intelligence-additions-heading">
+<h2 id="social-intelligence-additions-heading">Additional resources: measurement and generalization</h2>
+<p>The original preparation remains above. These viewing prompts, activities, and recent readings are optional.</p>
+
+<h3 id="social-intelligence-viewing-guide">What does each measurement establish?</h3>
+<p>The four MIT lectures total approximately <strong>2 hours 42 minutes</strong>, excluding the two embedded demonstrations. Each MIT resource page also offers a downloadable PDF transcript.</p>
+<ul>
+<li><strong>Kanwisher and Nakayama:</strong> choose one social phenomenon, the behavior used to measure it, and a competing explanation. Name the tested contrast before naming a brain region.</li>
+<li><strong>Saxe, Parts 1–2:</strong> distinguish an average-activation contrast from information recoverable in a spatial pattern. What is predicted, and what counts as an independent test?</li>
+<li><strong>The two demonstrations:</strong> separate the behavior shown from an attribution about experience or competence. A rat's response or a child's performance on one task is not a measurement of one general quantity called social intelligence.</li>
+</ul>
+<p>A neural correlate, a classifier's prediction, and evidence that a circuit is necessary for behavior are different results. Social learning, mental-state reasoning, and correlations with social environment likewise require their own operational definitions.</p>
+
+<h3 id="social-intelligence-validation-activity">Short activity: what is new in the test set?</h3>
+<p>Imagine six interaction stories, three cooperative and three competitive, each presented twice. These are invented examples, not experimental data.</p>
+<ol>
+<li>Design a split testing <strong>new presentations of the same stories</strong>. Then design a split testing <strong>entirely new stories</strong>, retaining both labels in training and testing. Which claim does each support?</li>
+<li>Place feature selection, learned scaling, classifier fitting, and final evaluation on a timeline. Which steps may use the held-out test data? Explain why selecting features using all trials before splitting contaminates an inductive test.</li>
+<li>What changes if nearby fMRI time points are correlated, or if the claim concerns new participants? Specify the unit held out and a suitable null comparison. More repeated trials do not automatically mean more independent stories or people.</li>
+</ol>
+<p>Testing a new context and preventing leakage are related but distinct questions. A valid within-context decoder can fail on new stories without its original analysis having leaked test information.</p>
+
+<h3 id="social-intelligence-modern-reading">Optional recent study: social narratives and fMRI</h3>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13223265/">Miao et al. (2026), <em>Common and distinct neural correlates of social interaction processing and theory of mind in narratives</em> — open full text</a>, <em>Nature Communications</em> 17:4830.</p>
+<p>Read <strong>Figure 1a</strong>, <strong>Figure 5a–c</strong>, and their captions, then the Discussion paragraph beginning “Some limitations.” Identify the two populations: <strong>231 online raters</strong> and <strong>90 fMRI participants</strong>. Raters answered either the social-interaction or mental-state question; their median time courses became predictors of another group's BOLD responses. Figure 1's BOLD trace is illustrative, not measured data.</p>
+<p>What does including both ratings in a regression establish? This is a correlational analysis, not a direct decoder of an individual's thoughts or a causal manipulation. Four stories were audio and four different stories were text, so cross-modal agreement does not by itself isolate modality from story content. Overlapping activity does not establish identical computations or an evolutionary origin.</p>
+
+<details>
+<summary>Optional methods update: leakage and generalization</summary>
+<p><a href="https://www.nature.com/articles/s41467-026-79123-2_reference.pdf">Wong et al. (2026), <em>Preventing data leakage in neural decoding</em> — open accepted article PDF</a>, <em>Nature Communications</em>, published online November 25. Read the Abstract and first three Discussion paragraphs. Which preprocessing must be learned within training folds, and why do correlated time points require a suitable split? The paper distinguishes leakage from transfer to a new context, and shows that leakage can bias estimates in either direction. This accepted version remains subject to publisher editing.</p>
+</details>
+</section>
