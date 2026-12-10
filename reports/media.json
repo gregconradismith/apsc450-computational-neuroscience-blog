@@ -335,8 +335,44 @@
       "bytes": 118162,
       "sha256": "f8e0b332ade5288eb15733ee08427afbac426483d9d1fbb1e9a5a3d69a1d88b7",
       "source": "Original instructor-owned CN pressure-difference illustration, copied unchanged for separate optional guide, December9,2026"
+    },
+    {
+      "file": "lesson-additions/cerebellar-credit/figure.svg",
+      "bytes": 4254,
+      "sha256": "bdbda7332ebc558bfddf80662065ce6bf78d1a7c411baabb911a6cd64a507fe0",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/cerebellar-credit/figure.png",
+      "bytes": 223531,
+      "sha256": "35a766d9bbacc9e5e821675d3e3d34d6bc3b37385ed950e4b3523f16d37bdee6",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/biosonar/figure.svg",
+      "bytes": 4903,
+      "sha256": "b7effe437c2097b6b6cf585669bbc0e9cd6d431c91c61668ee47c2b89d1f897d",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/biosonar/figure.png",
+      "bytes": 85841,
+      "sha256": "d82803c886eaa72fd243f3499cfa805ff4720e5b9b03006414aeb22300856e81",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/breathing/figure.svg",
+      "bytes": 18472,
+      "sha256": "c32ea6836e90076301f346ffe936aba0fc0c07261f994e93c1ee65ecb4d767f4",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
+    },
+    {
+      "file": "lesson-additions/breathing/figure.png",
+      "bytes": 94236,
+      "sha256": "2e6bf55ee7649c44d2fcacb10bce5ab4e6666cf05df0c1e1b4db3349704261fd",
+      "source": "Original instructor-owned CN teaching illustration, copied unchanged into separate optional resources, December9,2026"
     }
   ],
   "missing": [],
-  "total_bytes": 235373903
+  "total_bytes": 235805140
 }

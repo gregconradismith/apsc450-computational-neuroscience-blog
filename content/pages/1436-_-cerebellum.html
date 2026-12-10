@@ -45,3 +45,38 @@
 <p><span class="embed-youtube" style="text-align:center; display: block;"><iframe loading="lazy" class="youtube-player responsive-video" title="Neuroanatomy S1 E8: Cerebellum #neuroanatomy #ubcmedicine" width="640" height="360" src="https://www.youtube.com/embed/17mxfO9nklQ?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0; --video-aspect: 640 / 360;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe></span>
 <a class="video-fallback" href="https://www.youtube.com/watch?v=17mxfO9nklQ" aria-label="Watch Neuroanatomy S1 E8: Cerebellum #neuroanatomy #ubcmedicine on YouTube">Watch on YouTube</a>
 </p>
+
+<section class="additional-resources" id="additional-resources" aria-labelledby="cerebellum-additions-title">
+<h2 id="cerebellum-additions-title">Additional resources: which input, and which earlier moment?</h2>
+<p>The original preparation remains above. The following guides, experiment and activity are optional additions; they do not add a required paper or Blackboard assignment.</p>
+
+<h3 id="cerebellum-reading-guide">Identify the source and its scope</h3>
+<ul>
+<li>The first talk is by <strong>Jennifer Raymond, Stanford University</strong>: <a href="https://simons.berkeley.edu/talks/synaptic-learning-rules-tuned-functional-requirements"><em>Synaptic Learning Rules Tuned to Functional Requirements</em>, Simons Institute, February 13, 2018</a>. Its central question is whether the learning rule itself, as well as the circuit, can be specialized for a task.</li>
+<li>The existing anatomical reading is <strong>Apps and Garwicz (2005), <em>Anatomical and physiological foundations of cerebellar information processing</em></strong>, <em>Nature Reviews Neuroscience</em> 6:297–311. <a href="https://www.princeton.edu/~sswang/awake_cerebellar_ms_refs/apps_garwicz05_NRN.pdf">Princeton-hosted PDF — complete 15-page article</a>. Its microcomplex/error-pathway account is a model of particular spinocerebellar organization, not evidence that every climbing-fibre event everywhere carries the same scalar error.</li>
+<li>The linked 2018 Simons Foundation article is a research-news report. Distinguish the tasks and interventions it describes from its broad headline about thinking; it does not establish a universal cerebellar computation or a particular synaptic learning rule.</li>
+</ul>
+
+<h3 id="cerebellum-timing-experiment">A matched primary experiment</h3>
+<p><strong>Suvrathan, Payne and Raymond (2016), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5165237/"><em>Timing rules for synaptic plasticity matched to behavioral function</em></a></strong>, <em>Neuron</em> 92:959–967, doi:10.1016/j.neuron.2016.10.022. Compare Figure 2A–B with Figure 3A–B,F from adult-mouse slices: a population average can hide cells with different preferred intervals. Figure 2C–D reanalyses rhesus-monkey vestibulo-ocular-reflex learning data; trial-to-trial firing and eye-movement changes are different measurements from a synaptic response in a slice.</p>
+<p>In this study, floccular depression was selective for a parallel-fibre input followed by a climbing-fibre event about 120 ms later, whereas vermal cells preferred different intervals. This is evidence against assuming one timing curve for this synapse type throughout the cerebellum. Use the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5777216/">2018 correction</a> when reading Figure 1: the normalized-response label below 100 should be 50. The correction changes a label, not the data or conclusions.</p>
+
+<h3 id="cerebellum-credit-worksheet">A delayed-credit worksheet</h3>
+<figure>
+<a href="../lesson-additions/cerebellar-credit/figure.png"><img src="../lesson-additions/cerebellar-credit/figure.png" width="1200" height="1347" style="max-width:100%;height:auto" alt="A parallel-fibre event at time zero and a climbing-fibre event at 120 milliseconds are separated by a shaded feedback delay. The diagram distinguishes a delayed association from immediate coincidence and states that this is not one timing rule for the whole cerebellum."></a>
+<figcaption>Original timing schematic, not a measured plasticity curve. The shaded gap does not identify a biochemical eligibility trace. <a href="../lesson-additions/cerebellar-credit/figure.png">Full-size PNG</a> · <a href="../lesson-additions/cerebellar-credit/figure.svg">Editable SVG</a>.</figcaption>
+</figure>
+<p>Put parallel-fibre (PF) events at 0 and 80 ms and a climbing-fibre (CF) event at 120 ms. Define <var>Δ</var> = <var>t</var><sub>CF</sub> − <var>t</var><sub>PF</sub>, so the two intervals are 120 and 40 ms. A CF event is a distinct input, not simply the postsynaptic spike used in an ordinary pre/post STDP convention.</p>
+<p>For an invented rule, let <var>K</var><sub>d</sub>(<var>Δ</var>) = 1 when <var>Δ</var> ≥ 0 and |<var>Δ</var> − <var>d</var>| ≤ <var>h</var>, and 0 otherwise. Choose the update <var>Δw</var> = −<var>ηK</var><sub>d</sub>(<var>Δ</var>), with <var>η</var> &gt; 0. This deliberately chosen depression rule is not a fit to the experiment or a universal rule for cerebellar synapses.</p>
+<ol>
+<li>With half-width <var>h</var> = 10 ms, compare a near-coincidence rule (<var>d</var> = 0) and a delayed rule (<var>d</var> = 120 ms). Which event receives a nonzero update?</li>
+<li>Keep <var>d</var> = 120 ms and increase <var>h</var> to 90 ms. Which additional event now receives credit? Explain why tolerating a delay and selecting the relevant earlier event are different problems.</li>
+<li>Separate evidence for a temporally selective rule from a claim about its molecular mechanism. What measurements or interventions would distinguish an instructive CF contribution from an event that merely correlates with an error?</li>
+<li>If you choose each cell’s preferred interval from noisy measurements, how could a separate set of trials test whether the preference generalizes?</li>
+</ol>
+<p>The existing <a href="../simulators/stdp/">STDP workbench</a> illustrates a different, explicitly defined pair rule. Its pre/post timing window does not automatically model delayed PF–CF learning, region-specific plasticity, or learning in the cerebellar nuclei.</p>
+
+<h3 id="cerebellum-distributed-plasticity">Beyond one synapse and one rule (optional)</h3>
+<p><strong>Hull and Regehr (2022), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10268027/"><em>The cerebellar cortex</em></a></strong>, <em>Annual Review of Neuroscience</em> 45:151–175, doi:10.1146/annurev-neuro-091421-125115. Read <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10268027/#S20">Section VI.D, “Distributed Sites of Long-Term Plasticity,”</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10268027/#F4">Figure 4 with its caption</a>. Compare the known plasticity/modulation summarized in Figure 4A with the expanded circuitry that <em>could</em> undergo plasticity in Figure 4B; the latter is not evidence for plasticity at every connection drawn.</p>
+<p>Ask how plasticity at multiple sites, climbing-fibre activity and the state of a Purkinje cell could affect learning. The review discusses region-specific timing and graded, context-dependent effects; it does not establish a single anti-Hebbian rule, a single error variable, or the biochemical mechanism that bridges every feedback delay.</p>
+</section>

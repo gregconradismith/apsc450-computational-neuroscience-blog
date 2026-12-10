@@ -10,3 +10,40 @@
 
 <h2>Further reading</h2>
 <p><a href="https://www.simonsfoundation.org/2018/12/04/a-tale-of-two-brain-regions-population-level-analysis-reveals-differences-not-evident-in-single-cells/">A Tale of Two Brain Regions: Population-level Analysis Reveals Differences Not Evident in Single Cells</a></p>
+
+<section class="additional-resources" id="additional-resources">
+<h2>Additional resources</h2>
+<p>These optional guides and activities supplement the original lesson above. The two close readings remain unchanged.</p>
+
+<h3 id="basal-ganglia-reading-guide">Reading guide: anatomy, evidence, interpretation</h3>
+<p>In Grillner and colleagues (2013), trace the inhibitory connections from striatum through basal ganglia output to a brainstem target. Compare measured circuit properties across species with the broader interpretation that these circuits select actions. A conserved connection does not, by itself, establish the same behavioral role in every task.</p>
+<p>The original <strong>[PDF]</strong> buttons open the general <a href="/readings/">Readings guide</a>. Here is <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3853485/">open full text of the 2013 review</a>. The <a href="https://doi.org/10.1016/j.cub.2016.06.041">2016 review's publisher page</a> may require institutional access for full text.</p>
+<p>The existing population-analysis news story concerns supplementary motor area and motor cortex, rather than recordings from basal ganglia. Its underlying study is <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6048147/">Lara, Cunningham, and Churchland (2018), “Different population dynamics in the supplementary motor area and motor cortex during reaching” (open full text)</a>. Treat it as context for comparing neural populations.</p>
+
+<h3 id="basal-ganglia-disinhibition">Short exercise: what two inhibitory connections explain</h3>
+<p>Consider one simplified direct-pathway channel: inhibitory striatal input inhibits an inhibitory output neuron, which inhibits a target. Let <var>s</var> represent the activity of this selected direct-pathway input, <var>o</var> the output activity, and <var>r</var> the target activity. Assume <var>s</var> ≥ 0 and use these invented, dimensionless steady-state rules:</p>
+<p><code>o = max(0, 2 − s)</code> and <code>r = 3 − o</code>.</p>
+<div role="region" aria-label="Disinhibition exercise values" tabindex="0" style="max-width:100%; overflow-x:auto;">
+<table style="width:100%; max-width:28rem; min-width:20rem; table-layout:fixed;">
+<caption>A toy channel with fixed background drive to the target</caption>
+<thead><tr><th scope="col" style="white-space:normal; overflow-wrap:anywhere;">Input <var>s</var></th><th scope="col" style="white-space:normal; overflow-wrap:anywhere;">Output <var>o</var></th><th scope="col" style="white-space:normal; overflow-wrap:anywhere;">Target <var>r</var></th></tr></thead>
+<tbody>
+<tr><td>0</td><td>2</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>0</td><td>3</td></tr>
+<tr><td>3</td><td>0</td><td>3</td></tr>
+</tbody>
+</table>
+</div>
+<ol>
+<li>Why does increasing <var>s</var> increase <var>r</var> initially, but stop doing so after <var>o</var> reaches zero?</li>
+<li>Where does the target's background drive enter? Explain why disinhibition does not introduce an excitatory synapse.</li>
+<li>Duplicate the channel with identical inputs. Does either channel win? Name one additional interaction or input difference a selection model would need.</li>
+</ol>
+<p>This example omits indirect and hyperdirect pathways, dopamine, recurrent connections, and target cell diversity. It does not identify all striatal neurons with one signal, or equate direct and indirect pathways with universal “go” and “stop” commands.</p>
+
+<h3 id="basal-ganglia-modern-reading">Optional recent experiment: movement-specific output</h3>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12367548/">Falasconi, Kanodia, and Arber (2025), “Dynamic basal ganglia output signals license and suppress forelimb movements,” <em>Nature</em> 644:749–758 (open full text)</a>.</p>
+<p>Start with <strong>Figure 1a,d</strong>: identify the mouse's movements and compare two individual substantia nigra pars reticulata (SNr) neurons. A neuron can pause for one movement and increase firing for another. Then inspect <strong>Figure 4a–d</strong>: distinguish movement-aligned recording from optogenetic perturbation, and relate increased SNr firing to reduced lever pressing during the affected interval.</p>
+<p>Discuss: what does the perturbation add to the recordings, and what would require more selective manipulation? These mouse forelimb results refine the disinhibition account; they do not establish one universal rule for every basal ganglia output population. The Discussion also emphasizes excitatory drive to downstream targets and the limits of subpopulation-specific perturbation.</p>
+</section>

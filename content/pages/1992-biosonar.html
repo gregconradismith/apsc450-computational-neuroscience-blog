@@ -1,2 +1,28 @@
 <h2>Preparation</h2>
 <p>Read Chapter 5 &#8220;The Biosonar System of Bats&#8221; (pp. 106-139) in <a href="https://www.amazon.com/dp/0470972238">Keith T. Sillar, Laurence D. Picton, William J. Heitler.  Neuroethology of Predation and Escape. Wiley-Blackwell, 2016.</a>  <a title="20190308143853267" href="https://github.com/gregconradismith/computational-neuroscience-blog-private/blob/main/media/wp-content/uploads/2019/03/SillarEtAl2016-The%20Biosonar%20System%20of%20Bats.pdf">[PDF]</a> <a class="reading-doi" href="https://doi.org/10.1002/9781118527061.ch5">[doi: 10.1002/9781118527061.ch5]</a></p>
+
+<section class="additional-resources" id="additional-resources" aria-labelledby="biosonar-additions-heading">
+<h2 id="biosonar-additions-heading">Additional resources: timing, echoes and active sensing</h2>
+<p>The original Chapter 5 preparation, printed pp. 106–139, remains above. These optional guides and activities add no required reading or dated assignment. The older PDF button leads to the public <a href="../readings/">Readings access guide</a>, rather than a direct chapter download; the <a href="https://doi.org/10.1002/9781118527061.ch5">chapter DOI</a> identifies the source and may require library access.</p>
+
+<h3 id="biosonar-range-guide">Which delay measures distance?</h3>
+<p>For a stationary point reflector in still air, sound travels from the emitter to the reflector and back. With round-trip acoustic delay <var>Δt</var>, sound speed <var>c</var> and range <var>r</var>, we have 2<var>r</var> = <var>cΔt</var>, so <var>r</var> = <var>cΔt</var>/2. At the assumed <var>c</var> = 343 m/s, echoes 6 and 12 ms after a pulse correspond to about 1.03 and 2.06 m. Convert milliseconds to seconds before multiplying.</p>
+<figure>
+<a href="../lesson-additions/biosonar/figure.png"><img src="../lesson-additions/biosonar/figure.png" width="720" height="1020" style="max-width:100%;height:auto" alt="An outgoing pulse travels to a target and returns as an echo. The round-trip distance is twice the target range. A synthetic trace shows a 5.83-millisecond echo delay for a target one metre away, and a separate loop connects emitting, listening and adjusting."></a>
+<figcaption>Original schematic and synthetic trace, using a stationary target in still air. <a href="../lesson-additions/biosonar/figure.png">Full-size PNG</a> · <a href="../lesson-additions/biosonar/figure.svg">Editable SVG</a>. This represents a measurement and a feedback loop.</figcaption>
+</figure>
+<p>The pulse-to-echo interval is not the neural response latency after sound reaches an ear. The geometry also does not supply a species-independent neural mechanism: identify the bat, call type and task. These numerical values use air; do not transfer that sound speed to underwater biosonar.</p>
+<ol>
+<li>Sketch one emitted pulse and echoes at 6 and 12 ms. Which reflector is nearer? If the later echo is stronger, does that establish which return comes from prey? Name another variable affecting echo strength.</li>
+<li>Now add a new emitted pulse before the last echo returns. State which pulse each return belongs to before assigning a range. What extra measurement or change in call timing could resolve an ambiguous pairing?</li>
+<li>Propose a change in call duration, timing, bandwidth or aim that could help in clutter. State a trade-off and a testable prediction. Changing sensory input and decoding a fixed input are different interventions.</li>
+</ol>
+
+<h3 id="biosonar-wild-sensing">Optional recent review: sampling while moving</h3>
+<p><strong>Stidsholt (2025), <a href="https://doi.org/10.1242/jeb.250777"><em>Unlocking the mysteries of biosonar use and foraging behaviour in wild bats with on-board acoustic recording tags</em></a></strong>, <em>Journal of Experimental Biology</em> 228, jeb250777. Start with “What new information can bioacoustic tags provide?” and Box 1. Separate recorded calls and echoes from model-derived sensory volumes. Which assumptions connect the recordings to an estimated detection region? How could the tag and its position affect the measurements?</p>
+<p>Compare changing the next call with extracting information from the current echo. A tag samples sound near the animal and records aspects of its movement; neither measurement reveals the subjective character of the animal’s experience.</p>
+
+<h3 id="biosonar-multiple-echoes">Optional neural experiment: order versus intensity</h3>
+<p><strong>Beetz, Kössl and Hechavarría (2026), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13286348/"><em>First come, first served: neuronal processing of multi-echo streams in the auditory cortex of echolocating bats</em> — open full text</a></strong>, <em>Journal of Experimental Biology</em> 229, jeb252069. Begin with Figure 1C–E, then Figure 3A–D,I–K and their captions. Identify the equal-level and single-object controls before interpreting the rasters. Why does a recording site’s preference change when an object’s echo becomes the first return?</p>
+<p>The study used playback and cortical multi-unit recordings in nine anaesthetized <em>Carollia perspicillata</em>. Ask which sites depart from a first-echo preference and what an awake, actively sensing experiment would need to test. Multi-units are not individual animals, and this experiment does not show that bats perceive only the nearest object.</p>
+</section>
