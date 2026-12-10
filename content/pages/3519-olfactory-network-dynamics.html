@@ -28,3 +28,43 @@
 
 
 <hr class="wp-block-separator has-alpha-channel-opacity" />
+
+<section class="additional-resources" id="additional-resources" aria-labelledby="olfactory-network-resources-title">
+<h2 id="olfactory-network-resources-title">Additional resources: from an input pattern to a circuit transformation</h2>
+<p>The original Laurent reading and discussion remain above. The Perusall links there identify a Spring 2023 course; consult Blackboard for current assignment instructions. This optional guide adds no required reading or annotation task.</p>
+
+<h3 id="olfactory-network-reading-guide">Read the transformation, not just the response</h3>
+<p>In Laurent’s review, distinguish the slower evolution of population activity from faster oscillatory coordination. Then ask what a downstream circuit could use, with its own connections and integration time, rather than what an investigator can decode after observing an entire trial.</p>
+<ul>
+<li><strong>Population sparseness:</strong> how many cells respond to a specified odor?</li>
+<li><strong>Lifetime sparseness:</strong> how broadly does one cell respond across the tested odors?</li>
+<li><strong>Decorrelation or reduced overlap:</strong> how do representations relate under a stated comparison? A smaller active population does not, by itself, specify this relation.</li>
+</ul>
+<p>For each claim, name the species, cells, tested odors, response criterion and time window. A correlation can concern slow rate fluctuations, spike coincidence or phase relative to an oscillation; those are different measurements.</p>
+<p>A focused empirical companion is <strong>Perez-Orive and colleagues (2002), <em>Oscillations and Sparsening of Odor Representations in the Mushroom Body</em></strong>, <em>Science</em> 297, 359–365. <a href="https://www.its.caltech.edu/~bi250b/2009/papers/Perez-OriveetalScience2002.pdf">Open Caltech-hosted PDF</a> · <a href="https://doi.org/10.1126/science.1070502">DOI</a>. In this locust study, compare Figure 2B–C with Figure 5C–D and their captions: distinguish the descriptive response comparison from the intervention on inhibition. Figure 5 uses electrical stimulation of projection-neuron axons, rather than an odor-guided behavioral test. Blocking inhibition changes several features of the postsynaptic response. What does the manipulation change besides the variable whose function you want to test?</p>
+
+<h3 id="olfactory-network-timing-exercise">Equal counts, different timing: a checkable toy readout</h3>
+<p>Imagine three input lines, each carrying one unit-weight event. A deliberately simple readout reports a detection if any trailing window <code>(t − W, t]</code> contains at least two events. It has no membrane-voltage or refractory dynamics. All times and the threshold are invented teaching choices, not fitted Kenyon-cell parameters.</p>
+<div role="region" aria-label="Event timing and readout comparison" tabindex="0" style="max-width:100%;overflow-x:auto">
+<p>On small screens, scroll within the table to compare all columns.</p>
+<table style="min-width:620px">
+<caption>Same three input events, different grouping in time</caption>
+<thead><tr><th scope="col">Condition</th><th scope="col">Event times (ms)</th><th scope="col">Window W (ms)</th><th scope="col">Largest count in a window</th><th scope="col">Detection?</th></tr></thead>
+<tbody>
+<tr><th scope="row">Synchronous</th><td>10, 10, 10</td><td>5</td><td>3</td><td>Yes</td></tr>
+<tr><th scope="row">Dispersed</th><td>0, 8, 16</td><td>5</td><td>1</td><td>No</td></tr>
+<tr><th scope="row">Dispersed, wider readout</th><td>0, 8, 16</td><td>20</td><td>3</td><td>Yes</td></tr>
+</tbody>
+</table>
+</div>
+<ol>
+<li>Verify each row. Which information is discarded by replacing the input trains with their common total count?</li>
+<li>Change one event time or the window width and predict when the output changes. Explain why the conclusion depends on the readout.</li>
+<li>What physiological measurement would justify an integration window for a particular cell? What perturbation and behavioral test would connect that cell’s timing sensitivity to odor-guided behavior?</li>
+</ol>
+<p>This is a counterexample to the idea that total counts always determine a downstream result. It does not show that all olfactory circuits use this rule or that synchrony alone explains perception. The <a href="../olfactory-coding/#additional-resources">odor-mixture receptor workbench</a> addresses an earlier stage: its outputs are receptor activation, not the spike trains, network inhibition or integration windows assumed here.</p>
+
+<h3 id="olfactory-network-current-review">Optional comparative update</h3>
+<p><strong>Fulton, Zimmerman, Samuel, Vogt and Datta (2024), <em>Common principles for odour coding across vertebrates and invertebrates</em></strong>, <em>Nature Reviews Neuroscience</em> 25, 453–472. <a href="https://www.nature.com/articles/s41583-024-00822-0">Publisher record and institutional-access options</a>.</p>
+<p>Full text may require library access. If you obtain the full text, compare the circuit constraints in “The fly mushroom body and lateral horn” with those in the section on mammalian olfactory cortex. Separate a shared computational problem from evidence for the same cells, wiring or mechanism across species. This is optional background, not a replacement for the original reading.</p>
+</section>

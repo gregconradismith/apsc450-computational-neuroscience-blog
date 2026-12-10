@@ -323,8 +323,20 @@
       "bytes": 2704,
       "sha256": "31b2117aa34a86b5a56b367b853d62d97251bf2d7cf726a5238a188e57b024bd",
       "source": "Original CN hypothetical belief-history adaptation; no experimental results or article artwork, December 9, 2026"
+    },
+    {
+      "file": "lesson-additions/directional-hearing/figure.svg",
+      "bytes": 18986,
+      "sha256": "29e4f901dcc737f5b082d75ed6be0bc0a88059a2d52d62a26f0036f041c9ef85",
+      "source": "Original instructor-owned CN pressure-difference illustration, copied unchanged for separate optional guide, December9,2026"
+    },
+    {
+      "file": "lesson-additions/directional-hearing/figure.png",
+      "bytes": 118162,
+      "sha256": "f8e0b332ade5288eb15733ee08427afbac426483d9d1fbb1e9a5a3d69a1d88b7",
+      "source": "Original instructor-owned CN pressure-difference illustration, copied unchanged for separate optional guide, December9,2026"
     }
   ],
   "missing": [],
-  "total_bytes": 235236755
+  "total_bytes": 235373903
 }

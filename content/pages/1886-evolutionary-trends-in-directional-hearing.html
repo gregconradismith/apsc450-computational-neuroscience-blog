@@ -58,3 +58,40 @@
 
 <li><a href="https://www.frontiersin.org/articles/10.3389/fncir.2015.00043/full">Palanca-Castan, N. and Köppl, C., 2015. Change in the coding of interaural time difference along the tonotopic axis of the chicken nucleus laminaris. <i>Frontiers in neural circuits</i>, <i>9</i>, p.43.</a></li>
 </ul>
+
+<section class="additional-resources" id="additional-resources" aria-labelledby="directional-hearing-additions-title">
+<h2 id="directional-hearing-additions-title">Additional resources: compare the inputs before the code</h2>
+<p>This is an optional companion to the <a href="../iteraural-time-difference-coding-and-sound-localization/">ITD and sound-localization lesson</a>. The original material remains above. These resources add no required reading or Blackboard assignment.</p>
+
+<h3 id="directional-hearing-reading-guide">Open reading routes</h3>
+<ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5056815/">Carr and Christensen-Dalsgaard (2016), <em>Evolutionary trends in directional hearing</em> — open full text</a>. Start with Figure 2 and its caption: distinguish an auditory-nerve response, a central tuning curve and a proposed readout. The selected species and frequency matter.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2580811/">Christensen-Dalsgaard and Manley (2008), <em>Acoustical coupling of lizard eardrums</em> — open full text</a>. Read the introduction and Figure 3: compare tympanic vibration before and after the opposite eardrum is occluded. This is a peripheral mechanical measurement, not a behavioral localization threshold.</li>
+<li><a href="https://www.frontiersin.org/journals/neural-circuits/articles/10.3389/fncir.2015.00043/full">Palanca-Castan and Köppl (2015), <em>Change in the coding of interaural time difference along the tonotopic axis of the chicken nucleus laminaris</em></a>. Figure 2 distinguishes single-unit, multi-unit and neurophonic recordings; Figure 8 compares tuning-curve slopes across frequencies. Do not pool those measurement types or infer a demonstrated alternative code merely because one model fails in a frequency range.</li>
+</ul>
+
+<h3 id="directional-hearing-pressure-worksheet">A pressure-difference worksheet</h3>
+<p>An internally coupled ear receives sound at both faces of its tympanum. To isolate interference, take one frequency, a unit direct pressure and an internal component of amplitude <var>a</var> with relative phase <var>φ</var>. In this invented linear example, the pressure difference is</p>
+<p><var>p</var><sub>diff</sub>(<var>t</var>) = cos(<var>ωt</var>) − <var>a</var> cos(<var>ωt</var> − <var>φ</var>)<br>
+= (1 − <var>a</var> cos <var>φ</var>) cos(<var>ωt</var>) − <var>a</var> sin <var>φ</var> sin(<var>ωt</var>).</p>
+<p>Its amplitude is therefore <var>A</var> = √[(1 − <var>a</var> cos <var>φ</var>)² + (<var>a</var> sin <var>φ</var>)²] = √(1 + <var>a</var>² − 2<var>a</var> cos <var>φ</var>).</p>
+<figure>
+<a href="../lesson-additions/directional-hearing/figure.png"><img src="../lesson-additions/directional-hearing/figure.png" width="720" height="1055" style="max-width:100%;height:auto" alt="An illustrative internal acoustic path connects two tympana. With direct amplitude 1 and internal amplitude 0.8, the pressure-difference amplitude is 0.2 for equal phase and 1.8 for opposite phase; difference traces share a scale."></a>
+<figcaption>Original teaching schematic and normalized waves, not a fitted lizard ear or a complete anatomical map. <a href="../lesson-additions/directional-hearing/figure.png">Full-size PNG</a> · <a href="../lesson-additions/directional-hearing/figure.svg">Editable SVG</a>.</figcaption>
+</figure>
+<ol>
+<li>Set <var>a</var> = 0.8. Verify <var>A</var>(0) = 0.2 and <var>A</var>(π) = 1.8. The amplitude ratio is 9, or 20 log₁₀(9) ≈ 19.1 dB. This toy contrast is not the measured 40-dB result quoted above.</li>
+<li>Set <var>a</var> = 0 to remove the internal component. What dependence on <var>φ</var> disappears? Would this show that an uncoupled animal cannot localize sound? In the real occlusion experiment, what other effects of the manipulation would you need to check?</li>
+<li>List what connects this pressure calculation to tympanic vibration, auditory-nerve spikes and behavior. Real transfer functions depend on frequency and preparation; an amplitude calculation does not supply all three measurements.</li>
+</ol>
+
+<h3 id="directional-hearing-comparison-questions">Mechanism, code and evolutionary explanation</h3>
+<p>For two species, record the medium, acoustic paths, frequency range, measured variable and task before comparing a neural code. A similar behavioral result can arise through different implementations. Similar tuning alone does not establish homology, and a present-day mechanism does not by itself reconstruct its ancestral history.</p>
+<p>Use the existing <a href="../simulators/itd-coincidence/">ITD and coincidence simulator</a> to identify the external timing difference and the internal <em>neural</em> delays. Its prescribed ear inputs do not implement acoustically coupled eardrums. Which measured input would have to change before using that model for a coupled-ear animal?</p>
+
+<h3 id="directional-hearing-current-examples">Two current examples (optional)</h3>
+<ul>
+<li><strong>Han, Fuquen, Willis, Christensen-Dalsgaard and Carr (2024), <a href="https://www.frontiersin.org/journals/amphibian-and-reptile-science/articles/10.3389/famrs.2024.1429172/full"><em>Sound localization circuits in reptiles</em></a></strong>, <em>Frontiers in Amphibian and Reptile Science</em> 2:1429172. Compare Figures 1A, 3A and 4A and the short middle-ear descriptions: alligator sinuses, slider-turtle tubes and Tokay-gecko coupling. This is original research plus comparative synthesis, not a behavioral ranking. Use the selected drawings qualitatively; do not use Figure 3’s erroneous “500 mm” caption as a measurement.</li>
+<li><strong>Veith and colleagues (2024), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11222163/"><em>The mechanism for directional hearing in fish</em></a></strong>, <em>Nature</em> 631:118–124, doi:10.1038/s41586-024-07507-9. Begin with Figure 2c–f and Figure 4; Figure 3 supplies the anatomical/biophysical evidence used to distinguish remaining hypotheses. In <em>Danionella cerebrum</em>, selectively reversing pressure relative to particle motion reversed directional startles. Compare the competing predictions before reading the result. Behavior, micro-CT and vibrometry support a sensory mechanism; they do not identify its neural comparator or establish the same implementation in all fish.</li>
+</ul>
+</section>

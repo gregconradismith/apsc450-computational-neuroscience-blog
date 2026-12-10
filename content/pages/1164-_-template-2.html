@@ -42,3 +42,35 @@
 
 
 <p class="wp-block-paragraph">Object Recognition. &nbsp;Chapter 15 of&nbsp;<a href="http://www.cse.usf.edu/~r1k/MachineVisionBook/MachineVision.pdf">Jain, R., Kasturi, R. and Schunck, B.G., 1995. <i>Machine vision&nbsp;</i>(Vol. 5, pp. 309-364). New York: McGraw-Hill.</a> &nbsp;[<a href="https://www.amazon.com/dp/B00SB59TIU/">Amazon</a>]</p>
+
+<section class="additional-resources" id="additional-resources" aria-labelledby="object-additions-heading">
+<h2 id="object-additions-heading">Additional resources: recognition is not yet explanation</h2>
+<p>The preparation above is unchanged: DiCarlo, Zoccolan, and Rust’s stated printed pp. 415–422 and Conclusion, with the original annotation instructions. These resources and activities are optional.</p>
+
+<h3 id="object-reading-guide">Read the task and the evidence separately</h3>
+<p>The <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3306444/">2012 article’s full text is available in PMC</a>. Identify the task meant by <em>core object recognition</em>, the appearance changes tested, and what neural population decoding establishes. In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3306444/#F2">Figure 2A–B</a>, distinguish the explanatory schematic from a measured cortical geometry.</p>
+<p>Tolerance to a transformation need not erase all information about it. Position and pose can remain useful for action even when an identity readout discounts them. Successful linear decoding does not by itself identify the computation that produced the responses or establish the biological readout.</p>
+
+<h3 id="object-heldout-activity">Predict the failures before seeing the test</h3>
+<ol>
+<li>Draw two asymmetric objects. Check that an allowed translation, scaling, or rotation does not turn one object into the other. Set aside a transformed view of each before choosing a feature rule.</li>
+<li>Write your rule and its predicted successes and failures. Then test the reserved views without retuning. With occlusion, ask whether enough distinguishing evidence remains; invariance cannot recover information that the image no longer supplies.</li>
+<li>Separately, compare the invented four-image test below. Both models score 2/4. Which images distinguish their error patterns? What additional behavioral or neural evidence would justify preferring either as a model of vision?</li>
+</ol>
+<div role="region" aria-label="Model prediction comparison" tabindex="0" style="max-width:100%;overflow-x:auto">
+<table>
+<caption>Invented predictions; “yes” means a correct classification.</caption>
+<thead><tr><th scope="col">Test image</th><th scope="col">Model A</th><th scope="col">Model B</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>yes</td><td>yes</td></tr><tr><th scope="row">2</th><td>yes</td><td>no</td></tr><tr><th scope="row">3</th><td>no</td><td>yes</td></tr><tr><th scope="row">4</th><td>no</td><td>no</td></tr></tbody>
+</table>
+</div>
+<p>These numbers are a teaching example, not outputs of trained networks or neural recordings. Matching average accuracy, image-specific errors, neural activity, and causal effects are different tests.</p>
+
+<h3 id="object-current-reading">A current model-comparison case</h3>
+<p><strong>Maniquet, Op de Beeck, and Costantino (2025), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12534488/"><em>Recurrent issues with deep neural network models of visual recognition</em> — open full text</a>.</strong> <em>Scientific Reports</em> 15, 36344. <a href="https://doi.org/10.1038/s41598-025-20245-w">DOI</a>.</p>
+<p><strong>Scope:</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12534488/#Fig1">Figure 1A,C</a> for the task; compare <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12534488/#Fig4">Figure 4A</a> (average accuracy) with <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12534488/#Fig7">Figure 7A</a> (human–model category-confusion agreement), with captions. Read “Recurrence does not make model mistakes more human-like” and the final Discussion paragraph.</p>
+<p><strong>Ask:</strong> Do the model rankings change with the metric? What should be controlled when comparing recurrence, parameter count, and training? This human-behavior/model comparison tests particular implementations; it neither measures cortical circuits nor shows that biological recurrence is unnecessary. Matching a confusion matrix does not identify a neural mechanism.</p>
+
+<h3 id="object-engineering-reference">An optional engineering reference</h3>
+<p>Jain, Kasturi, and Schunck’s <em>Machine Vision</em> (1995), <a href="https://cse.usf.edu/~r1k/MachineVisionBook/MachineVision.files/MachineVision_Chapter15.pdf">Chapter 15, “Object Recognition” — 33-page institutional PDF</a>, covers <strong>printed pp. 459–491</strong>. The older <em>MachineVision.pdf</em> link above opens a chapter index. The <a href="https://cse.usf.edu/~r1k/MachineVisionBook/MachineVision.htm">institutional book index</a> links the individual chapters. This is an engineering resource; its algorithms do not establish their implementation by cortex.</p>
+</section>
