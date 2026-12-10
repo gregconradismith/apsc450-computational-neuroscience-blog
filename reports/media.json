@@ -311,8 +311,14 @@
       "bytes": 3756,
       "sha256": "c9cd828f96ef7057e3c34642b79041812441eb77bdeece43b00aff187a4be325",
       "source": "Approved original CN response-pattern illustration adapted from the instructor invented four-receptor matrix, December 9, 2026"
+    },
+    {
+      "file": "lesson-additions/chomsky/response-hierarchy.svg",
+      "bytes": 2190,
+      "sha256": "24ebf52776b50744cd5038f18cb3eb5d049c6603d010ecb61f1ed7be8bab657e",
+      "source": "Original CN teaching adaptation of the instructor agreement schematic, December 9, 2026"
     }
   ],
   "missing": [],
-  "total_bytes": 235231861
+  "total_bytes": 235234051
 }

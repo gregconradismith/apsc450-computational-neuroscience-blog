@@ -109,6 +109,9 @@ def relative(target,current):
 
 def rewrite_url(value,current,tag='',attribute='',*,in_notes_navigation=False):
     value=html.unescape(value)
+    # Exact verified external repairs preserve archived lesson source bytes.
+    if value.startswith(('https://','http://')) and value in legacy_aliases:
+        value=legacy_aliases[value]
     if not value or value.startswith(('#','data:','mailto:','tel:','javascript:')):return value
     if is_private_reading(value,tag,attribute,in_notes_navigation=in_notes_navigation):
         # Student projects are pending a separate access decision; never imply

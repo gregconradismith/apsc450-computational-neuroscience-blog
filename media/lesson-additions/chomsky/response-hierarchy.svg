@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="760" viewBox="0 0 720 760" role="img" aria-labelledby="hierarchy-title hierarchy-description">
+<title id="hierarchy-title">Two agreement candidates for an unfilled main verb</title>
+<desc id="hierarchy-description">The dog that the cats chase, followed by a blank main verb. The subject phrase contains head dog and an embedded relative clause, that the cats chase. The nearest preceding noun is cats; the subject head is dog. This is a conceptual grouping for comparing two rules, not a complete parse or proof about acquisition.</desc>
+<rect width="720" height="760" fill="#ffffff"/>
+<g font-family="Courier New, Courier, monospace" fill="#172c3d">
+<text x="360" y="48" font-size="34" font-weight="700" text-anchor="middle">Agreement candidates</text>
+<text x="360" y="103" font-size="32" font-weight="700" text-anchor="middle">The dog that the cats chase ____.</text>
+<rect x="40" y="160" width="430" height="340" rx="12" fill="#eef5fa" stroke="#285f86" stroke-width="3"/>
+<text x="65" y="205" font-size="30" font-weight="700">Subject phrase</text>
+<text x="65" y="269" font-size="34" font-weight="700">Head: dog</text>
+<rect x="65" y="315" width="380" height="135" rx="9" fill="#ffffff" stroke="#8a5413" stroke-width="3"/>
+<text x="255" y="356" font-size="30" font-weight="700" text-anchor="middle">Relative clause</text>
+<text x="255" y="410" font-size="30" text-anchor="middle">that the cats chase</text>
+<rect x="500" y="160" width="180" height="340" rx="12" fill="#eef5fa" stroke="#285f86" stroke-width="3"/>
+<text x="590" y="205" font-size="30" font-weight="700" text-anchor="middle">Main</text>
+<text x="590" y="246" font-size="30" font-weight="700" text-anchor="middle">verb</text>
+<text x="590" y="344" font-size="40" font-weight="700" text-anchor="middle">____</text>
+<text x="50" y="566" font-size="30" font-weight="700">Nearest noun: cats</text>
+<text x="50" y="616" font-size="30" font-weight="700">Subject head: dog</text>
+<text x="360" y="683" font-size="30" text-anchor="middle">Conceptual grouping only.</text>
+<text x="360" y="724" font-size="30" text-anchor="middle">Not a complete parse.</text>
+</g>
+</svg>

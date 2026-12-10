@@ -51,5 +51,6 @@
   "/category/announcement/page/2/": "/posts/",
   "/category/announcement/page/3/": "/posts/",
   "/posts/page/2/": "/posts/",
-  "/posts/page/3/": "/posts/"
+  "/posts/page/3/": "/posts/",
+  "https://www.npr.org/blogs/ombudsman/Politics_and_the_English_Language-1.pdf": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/"
 }
