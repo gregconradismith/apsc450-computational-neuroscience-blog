@@ -45,12 +45,6 @@ jobs:
       - run: node --check theme/assets/site.js
       - name: Check desktop and mobile browser behavior
         run: node scripts/browser-smoke.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: computational-neuroscience-static-site
-          path: dist/
-          include-hidden-files: true
-          retention-days: 14
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
