@@ -1,5 +1,17 @@
 [
   {
+    "slug": "how-does-a-nervous-system-learn-to-ignore-itself",
+    "title": "How does a nervous system learn to ignore itself?",
+    "date": "2026-12-17",
+    "source": "how-does-a-nervous-system-learn-to-ignore-itself.html",
+    "summary": "A cerebellum-like circuit learns to cancel predictable sensory input. Why does learning at two stages help?",
+    "author": "Krista E. Perks, Mariela D. Petkova, Salomon Z. Muller, Michael Genecin, Adishree Ghatare, Richard Schalek, Yuelong Wu, Michal Januszewski, Viren Jain, Jeff W. Lichtman, L. F. Abbott, and Nathaniel B. Sawtell",
+    "publication": "Nature",
+    "published": "2026-09-02",
+    "source_title": "Connectome analysis of a cerebellum-like circuit for sensory prediction",
+    "source_url": "https://doi.org/10.1038/s41586-026-10690-6"
+  },
+  {
     "slug": "does-a-sensory-neurons-destination-determine-what-it-encodes",
     "title": "Does a sensory neuron’s destination determine what it encodes?",
     "date": "2026-12-14",

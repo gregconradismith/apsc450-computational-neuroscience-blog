@@ -1,0 +1,49 @@
+<p>Peer-reviewed research. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13784113/">Free author manuscript</a> · <a href="https://github.com/neurologic/efish_em_ELL">Model code and connectome resources</a>.</p>
+
+<h2>Central argument</h2>
+<p>Weakly electric fish must detect prey-generated electric fields despite interference from their own electrical pulses. In the electrosensory lobe (ELL), granule cells transform a copy of the motor command into signals at different delays. Synaptic plasticity constructs a <strong>negative image</strong> of the expected sensory response (Figure 1).</p>
+
+<figure style="max-width:34em;margin:1.6em auto">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 315" width="380" height="315" role="img" aria-labelledby="cancel-title cancel-desc" style="display:block;width:100%;height:auto;font-family:sans-serif">
+    <title id="cancel-title">Learning to cancel self-generated sensory input</title>
+    <desc id="cancel-desc">Three idealized time traces. An incoming sensory response contains a predictable damped waveform and a later unexpected pulse. Adding a prediction of opposite sign cancels the damped waveform and leaves the unexpected pulse.</desc>
+    <rect x="1" y="1" width="378" height="313" rx="10" fill="#f7fafb" stroke="#c9d7dd"></rect>
+    <g font-size="16" font-weight="600" fill="#253e4c">
+      <text x="16" y="26">Incoming sensory signal</text>
+      <text x="16" y="125">Learned negative image</text>
+      <text x="16" y="226">Residual signal</text>
+    </g>
+    <g stroke="#a0b0b6" stroke-dasharray="4 4" fill="none">
+      <path d="M16 63H362 M16 164H362 M16 265H362"></path>
+    </g>
+    <g stroke-width="2.8" fill="none" stroke-linejoin="round">
+      <path d="M16 63H64C73 63 77 34 88 34S106 91 119 82S137 48 148 52S163 75 176 70S190 60 206 63H255L263 50L271 75L279 63H362" stroke="#305ca1"></path>
+      <path d="M16 164H64C73 164 77 193 88 193S106 136 119 145S137 179 148 175S163 152 176 157S190 167 206 164H362" stroke="#a26025"></path>
+      <path d="M16 265H255L263 252L271 277L279 265H362" stroke="#087062"></path>
+    </g>
+    <g fill="#344a55" font-size="13">
+      <text x="133" y="99" text-anchor="middle">Self-generated response</text>
+      <text x="280" y="99" text-anchor="middle">External input</text>
+      <text x="190" y="302" text-anchor="middle">Time</text>
+    </g>
+    <path d="M222 297H264L258 292M264 297L258 302" fill="none" stroke="#344a55" stroke-width="1.6"></path>
+  </svg>
+  <figcaption>Conceptual illustration of predictive sensory cancellation (Figure 1B). The curves are idealized, with no empirical units or time scale.</figcaption>
+</figure>
+
+<p>Perks and colleagues combined electron microscopy, physiological recordings and simulation. Plastic granule-cell synapses onto inhibitory medium ganglion (MG) cells and output neurons undergo associative weakening and non-associative strengthening. The model identifies two benefits of this arrangement:</p>
+<ul>
+  <li>Recurrent inhibition lets faster-learning MG cells convey predictions to slower-learning partners (Figures 4–5).</li>
+  <li>During unpredictable interference, changes at the two plastic stages reach output neurons with opposing signs, limiting disruption of previously learned signals (Figure 6).</li>
+</ul>
+<p>Recordings showed that cancellation remained robust after simulated discharges from other fish (Figure 6). The reconstructed volume came from one specimen. The specific contribution of recurrent inhibition was inferred through model manipulations, with its physiological effects still requiring direct measurement.</p>
+
+<section id="course-fit">
+<h2>Where this fits in the course</h2>
+<p>Use this reading for the <strong>April 1</strong> discussion of <a href="@@BASE@@synaptic-scaling-and-redistribution/">synaptic scaling and synaptic computation</a> (see the <a href="@@BASE@@calendar-spring-2027/">tentative Spring 2027 calendar</a>). Extend the discussion of Abbott and Regehr by considering how synaptic learning rules and circuit connectivity jointly determine a computation.</p>
+<p>Connect it to <a href="@@BASE@@electroreception/">Electroreception</a> and <a href="@@BASE@@_-cerebellum/">Synaptic Learning Rules — Cerebellum</a>. At <a href="@@BASE@@marrs-three-levels-of-inquiry/">Marr’s three levels</a>, distinguish the task (separating sources of sensory input), the proposed algorithm (prediction and subtraction), and its implementation in inhibitory circuits with distributed plasticity.</p>
+<p>Start with Figure 1 for the circuit and prediction, Figure 4 for wiring, Figure 5 for learning speed and Figure 6 for robustness. Familiarity with excitatory and inhibitory connections, feedback and activity-dependent plasticity is sufficient.</p>
+</section>
+
+<h2>Discussion question</h2>
+<p>How would you experimentally distinguish a circuit that learns to predict its own sensory consequences from one that simply becomes less responsive to repeated stimulation?</p>
