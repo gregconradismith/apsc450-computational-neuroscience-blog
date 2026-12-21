@@ -1,5 +1,17 @@
 [
   {
+    "slug": "where-is-a-memory-actually-stored",
+    "title": "Where is a memory actually stored?",
+    "date": "2026-12-20",
+    "source": "where-is-a-memory-actually-stored.html",
+    "summary": "Is a latent visual memory trace stored in local synapses, or supplied by feedback from elsewhere?",
+    "author": "Noa N. Krause, Albert Compte, and Rosanne L. Rademaker",
+    "publication": "PLOS Computational Biology 22(12), e1014982",
+    "published": "2026-12-01",
+    "source_title": "Top-down feedback can explain the existence of working memory traces in early visual cortex",
+    "source_url": "https://doi.org/10.1371/journal.pcbi.1014982"
+  },
+  {
     "slug": "how-does-a-nervous-system-learn-to-ignore-itself",
     "title": "How does a nervous system learn to ignore itself?",
     "date": "2026-12-17",

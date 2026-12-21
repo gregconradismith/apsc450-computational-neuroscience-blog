@@ -1,0 +1,73 @@
+<p>Peer-reviewed original research; open access. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13847345/">Full text</a> · <a href="https://github.com/NoaNoelle/Feedback_can_explain_EVC_memory_traces">Python model source code</a>.</p>
+
+<h2>Central argument</h2>
+<p>Decoding a remembered stimulus from a neural population does not establish that the population stores the memory independently. Krause and colleagues compare two firing-rate models of visual working memory. Both include persistent frontal activity, but they differ in how information remains available in early visual cortex (EVC).</p>
+
+<figure style="max-width:34em;margin:1.6em auto">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 304" width="360" height="304" role="img" aria-labelledby="wm-title wm-desc" style="display:block;width:100%;height:auto;font-family:sans-serif">
+    <title id="wm-title">Two candidate mechanisms for silent memory traces in visual cortex</title>
+    <desc id="wm-desc">Two panels each show a frontal network with persistent activity and an early visual cortical network that receives sensory input and projects to frontal cortex. In the first, transient local synaptic changes retain a trace. In the second, descending feedback from the frontal network provides a subthreshold trace.</desc>
+    <rect x="1" y="1" width="358" height="302" rx="10" fill="#f7fafb" stroke="#ccd7dd"></rect>
+    <g font-size="13" font-weight="600" fill="#253e4c" text-anchor="middle">
+      <text x="90" y="24">Local synaptic trace</text>
+      <text x="270" y="24">Feedback trace</text>
+    </g>
+    <path d="M180 10V292" stroke="#ccd7dd"></path>
+    <g fill="#e4edf9" stroke="#5379aa">
+      <rect x="10" y="37" width="160" height="74" rx="7"></rect>
+      <rect x="190" y="37" width="160" height="74" rx="7"></rect>
+    </g>
+    <g fill="#253e4c" font-size="12" text-anchor="middle">
+      <text x="90" y="54">Frontal cortex</text>
+      <text x="270" y="54">Frontal cortex</text>
+    </g>
+    <g fill="#376cb0">
+      <path d="M30 93V87H42V93ZM48 93V80H60V93ZM66 93V69H78V93ZM84 93V60H96V93ZM102 93V69H114V93ZM120 93V80H132V93ZM138 93V87H150V93Z"></path>
+      <path d="M210 93V87H222V93ZM228 93V80H240V93ZM246 93V69H258V93ZM264 93V60H276V93ZM282 93V69H294V93ZM300 93V80H312V93ZM318 93V87H330V93Z"></path>
+    </g>
+    <g fill="none" stroke="#647888" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M48 166V116M43 124L48 116L53 124M228 166V116M223 124L228 116L233 124"></path>
+      <path d="M90 278V239M85 247L90 239L95 247M270 278V239M265 247L270 239L275 247"></path>
+    </g>
+    <path d="M310 116V166M305 158L310 166L315 158" fill="none" stroke="#376cb0" stroke-width="2.6" stroke-linejoin="round"></path>
+    <text x="270" y="143" fill="#376cb0" font-size="12" text-anchor="middle">feedback</text>
+    <g fill="#e5f2ef" stroke="#6ba593">
+      <rect x="10" y="170" width="160" height="66" rx="7"></rect>
+      <rect x="190" y="170" width="160" height="66" rx="7"></rect>
+    </g>
+    <g fill="#253e4c" font-size="12" text-anchor="middle">
+      <text x="90" y="188">Visual cortex</text>
+      <text x="270" y="188">Visual cortex</text>
+      <text x="90" y="227">Facilitated synapses</text>
+      <text x="270" y="227">Subthreshold input</text>
+      <text x="90" y="292">Sensory input</text>
+      <text x="270" y="292">Sensory input</text>
+    </g>
+    <g stroke="#16836b" fill="#16836b">
+      <path d="M35 204H53M56 204H74M105 204H123M126 204H144" stroke-width="1.5"></path>
+      <path d="M74 204H105" stroke-width="5"></path>
+      <circle cx="35" cy="204" r="4"></circle><circle cx="55" cy="204" r="4"></circle><circle cx="75" cy="204" r="4"></circle><circle cx="105" cy="204" r="4"></circle><circle cx="125" cy="204" r="4"></circle><circle cx="145" cy="204" r="4"></circle>
+    </g>
+    <g stroke="#6b8880" fill="#6b8880">
+      <path d="M215 204H325" stroke-width="1.5"></path>
+      <circle cx="215" cy="204" r="4"></circle><circle cx="235" cy="204" r="4"></circle><circle cx="255" cy="204" r="4"></circle><circle cx="285" cy="204" r="4"></circle><circle cx="305" cy="204" r="4"></circle><circle cx="325" cy="204" r="4"></circle>
+    </g>
+  </svg>
+  <figcaption>Conceptual comparison adapted from the model architecture in Figure 1. The frontal activity profiles and visual synapses are schematic, not measured or simulated values.</figcaption>
+</figure>
+
+<p>In the local model, short-term synaptic plasticity leaves a temporary trace of recent input. In the feedback model, a frontal ring attractor (a recurrent network sustaining an orientation-specific activity peak) sends weak excitation to EVC without sustained visual firing. Both produce a decodable response to a neutral visual flash during the delay (Figure 2).</p>
+<ul>
+  <li><strong>Selection (Figure 3):</strong> The feedback model preferentially represents the cued item; the tested local-plasticity strategies fail to reproduce that behavior.</li>
+  <li><strong>Distraction (Figure 4):</strong> A competing stimulus disrupts local traces, while frontal recurrent dynamics protect the target and continue to supply feedback.</li>
+</ul>
+<p>This establishes computational sufficiency, not the biological necessity of feedback. Hybrid mechanisms and alternative plasticity or cueing rules remain possible. The value of the comparison is that two models explaining the same observation can be separated by additional behavioral constraints.</p>
+
+<section id="course-fit">
+<h2>Where this fits in the course</h2>
+<p>Start with <a href="@@BASE@@_-working-memory/">Working memory</a>, extending the readings by Durstewitz, Seamans, Sejnowski and Wang on recurrent activity and memory. The <a href="@@BASE@@how-the-brain-keeps-the-eyes-still/">March 2 line-attractor lesson</a> introduces the related idea of storing a continuous quantity through stable network activity; the <a href="@@BASE@@synaptic-scaling-and-redistribution/">April 1 synaptic computation lesson</a> introduces facilitation and depression as alternative substrates for temporary information retention (see the <a href="@@BASE@@calendar-spring-2027/">tentative calendar</a>).</p>
+<p>Figures 1–4 provide a focused reading path. Familiarity with recurrent excitation, inhibition and short-term synaptic plasticity is sufficient. The two-model comparison is also a useful template for a computational capstone project.</p>
+</section>
+
+<h2>Discussion question</h2>
+<p>If information can be decoded from a brain region, what experimental evidence would establish that the region actually stores the information rather than merely receiving it from elsewhere?</p>
