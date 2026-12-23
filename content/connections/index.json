@@ -1,5 +1,17 @@
 [
   {
+    "slug": "can-artificial-intelligence-turn-predictions-into-scientific-explanations",
+    "title": "Can artificial intelligence turn predictions into scientific explanations?",
+    "date": "2026-12-23",
+    "source": "can-artificial-intelligence-turn-predictions-into-scientific-explanations.html",
+    "summary": "Language models can suggest semantic hypotheses and design new stimuli to test them. What kind of explanation does this provide?",
+    "author": "Richard J. Antonello, Chandan Singh, Shailee Jain, Aliyah Hsu, Sihang Guo, Jianfeng Gao, Bin Yu, and Alexander G. Huth",
+    "publication": "Nature Neuroscience",
+    "published": "2026-12-16",
+    "source_title": "Generative causal testing bridges data-driven models and scientific theories in language neuroscience",
+    "source_url": "https://doi.org/10.1038/s41593-026-02526-3"
+  },
+  {
     "slug": "why-does-the-same-sensory-stimulus-produce-different-behaviors",
     "title": "Why does the same sensory stimulus produce different behaviors?",
     "date": "2026-12-22",

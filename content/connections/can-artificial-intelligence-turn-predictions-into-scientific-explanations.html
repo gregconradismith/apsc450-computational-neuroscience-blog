@@ -1,0 +1,114 @@
+<p>Peer-reviewed technical report; open access. <a href="https://microsoft.github.io/automated-brain-explanations/">Project overview</a> · <a href="https://github.com/microsoft/automated-brain-explanations">Code and data access</a>.</p>
+
+<h2>Central argument</h2>
+<p>Accurately predicting neural activity does not necessarily explain it. Antonello and colleagues use large language models (LLMs) to propose semantic hypotheses from predictive models of language processing, then assess those hypotheses with new functional MRI experiments. They call this approach <strong>generative causal testing</strong> (GCT).</p>
+<figure style="max-width:31em;margin:1.6em auto">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 370" width="360" height="370" role="img" aria-labelledby="gct-title gct-desc" style="display:block;width:100%;height:auto;font-family:sans-serif">
+    <title id="gct-title">From neural predictions to experimental tests</title>
+    <desc id="gct-desc">Four steps: fit an encoding model, interpret high-response phrases, generate targeted stories, and measure responses to those new stimuli.</desc>
+    <g stroke="#a6b9c4" fill="#eff5fa">
+      <rect x="10" y="6" width="340" height="74" rx="8"></rect>
+      <rect x="10" y="98" width="340" height="74" rx="8"></rect>
+      <rect x="10" y="190" width="340" height="74" rx="8"></rect>
+    </g>
+    <rect x="10" y="282" width="340" height="78" rx="8" fill="#e5f4ed" stroke="#16836b"></rect>
+    <g fill="#253e4c" text-anchor="middle">
+      <g font-size="17" font-weight="600">
+        <text x="180" y="30">Predict</text>
+        <text x="180" y="122">Interpret</text>
+        <text x="180" y="214">Generate</text>
+        <text x="180" y="306">Test experimentally</text>
+      </g>
+      <g font-size="13">
+        <text x="180" y="51">Fit an encoding model of brain responses</text>
+        <text x="180" y="66">to language.</text>
+        <text x="180" y="143">Summarize shared properties of phrases</text>
+        <text x="180" y="158">predicted to evoke strong responses.</text>
+        <text x="180" y="235">Write coherent passages that target</text>
+        <text x="180" y="250">the proposed semantic preference.</text>
+        <text x="180" y="327">Measure brain responses to new stimuli</text>
+        <text x="180" y="342">in a follow-up fMRI experiment.</text>
+      </g>
+    </g>
+    <g stroke="#647888" stroke-width="1.7" fill="none" stroke-linejoin="round">
+      <path d="M180 80V96M175 91L180 96L185 91"></path>
+      <path d="M180 172V188M175 183L180 188L185 183"></path>
+      <path d="M180 264V280M175 275L180 280L185 275"></path>
+    </g>
+  </svg>
+  <figcaption>Conceptual reconstruction of the experimental framework described in Figure 1.</figcaption>
+</figure>
+<p>In three participants, the team selected 17 well-predicted voxels per person (a voxel is a small volume of tissue in an MRI image). For 41 of the 51 voxels, the designated passage evoked higher average responses than the other passages. Experiments also differentiated semantic preferences across cortical regions.</p>
+<figure style="max-width:31em;margin:1.6em auto">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 125" width="330" height="125" role="img" aria-labelledby="vox-title vox-desc" style="display:block;width:100%;height:auto;font-family:sans-serif">
+    <title id="vox-title">41 of 51 selected voxels showed increased response</title>
+    <desc id="vox-desc">Forty-one green dots indicate selected voxels with positive driving responses, and ten gray dots indicate the remainder. The arrangement does not represent anatomical locations or individual participants.</desc>
+    <text x="12" y="25" font-size="19" font-weight="600" fill="#16836b">41 of 51 selected voxels</text>
+    <circle cx="12" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="31" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="50" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="69" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="88" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="107" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="126" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="145" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="164" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="183" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="202" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="221" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="240" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="259" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="278" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="297" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="316" cy="48" r="6" fill="#16836b"></circle>
+    <circle cx="12" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="31" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="50" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="69" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="88" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="107" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="126" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="145" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="164" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="183" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="202" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="221" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="240" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="259" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="278" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="297" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="316" cy="71" r="6" fill="#16836b"></circle>
+    <circle cx="12" cy="94" r="6" fill="#16836b"></circle>
+    <circle cx="31" cy="94" r="6" fill="#16836b"></circle>
+    <circle cx="50" cy="94" r="6" fill="#16836b"></circle>
+    <circle cx="69" cy="94" r="6" fill="#16836b"></circle>
+    <circle cx="88" cy="94" r="6" fill="#16836b"></circle>
+    <circle cx="107" cy="94" r="6" fill="#16836b"></circle>
+    <circle cx="126" cy="94" r="6" fill="#16836b"></circle>
+    <circle cx="145" cy="94" r="6" fill="#a4b1b8"></circle>
+    <circle cx="164" cy="94" r="6" fill="#a4b1b8"></circle>
+    <circle cx="183" cy="94" r="6" fill="#a4b1b8"></circle>
+    <circle cx="202" cy="94" r="6" fill="#a4b1b8"></circle>
+    <circle cx="221" cy="94" r="6" fill="#a4b1b8"></circle>
+    <circle cx="240" cy="94" r="6" fill="#a4b1b8"></circle>
+    <circle cx="259" cy="94" r="6" fill="#a4b1b8"></circle>
+    <circle cx="278" cy="94" r="6" fill="#a4b1b8"></circle>
+    <circle cx="297" cy="94" r="6" fill="#a4b1b8"></circle>
+    <circle cx="316" cy="94" r="6" fill="#a4b1b8"></circle>
+  </svg>
+  <figcaption>About 80% showed a positive driving effect (Figure 1d). This descriptive fraction is not a population-wide accuracy estimate or a count of individually significant effects.</figcaption>
+</figure>
+<p><strong>Limitation:</strong> Changing linguistic input can support a causal stimulus–response claim without identifying the neural algorithm or physiological mechanism. A single semantic description may miss other response-driving features, and success depends on the quality of the encoding model. The small, selected sample limits generalization.</p>
+
+<section id="course-fit">
+<h2>Where this fits in the course</h2>
+<p>Use this reading for <strong>February 16 — <a href="@@BASE@@marrs-three-levels-of-inquiry/">Marr’s three levels of inquiry</a></strong>. Identifying what a cortical population responds to provides constraints on its representation; it does not by itself establish the function, algorithm, or implementation of the computation.</p>
+<ul>
+  <li><a href="@@BASE@@information-and-physical-computation/">February 11 — Information, representation, and physical computation</a>: connect the Piccinini and Shagrir reading to the distinction between statistical correlations and mechanisms.</li>
+  <li><a href="@@BASE@@feature-detectors-what-the-frogs-eye-tells-the-frogs-brain/">March 11 — Feature detectors</a>: compare Lettvin and colleagues' classic approach to visual selectivity with the AI-assisted construction of experiments on semantic selectivity.</li>
+</ul>
+<p>See the <a href="@@BASE@@calendar-spring-2027/">tentative calendar</a>. Focus on Figures 1–2 and the Discussion; no advanced mathematics or programming is required. This study is valuable because it uses AI as a tool for experimental hypothesis testing without presupposing that artificial and biological networks compute in the same way.</p>
+</section>
+
+<h2>Discussion question</h2>
+<p>If an AI-generated hypothesis successfully predicts which sentences activate a cortical region, what additional evidence would be required to elevate that hypothesis from a description of neural selectivity to an explanation of neural computation?</p>
