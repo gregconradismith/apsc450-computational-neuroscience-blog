@@ -1,5 +1,17 @@
 [
   {
+    "slug": "is-information-encoded-in-firing-rates-or-in-the-geometry-of-neural-activity",
+    "title": "Is information encoded in firing rates or in the geometry of neural activity?",
+    "date": "2026-12-24",
+    "source": "is-information-encoded-in-firing-rates-or-in-the-geometry-of-neural-activity.html",
+    "summary": "Two populations with the same mean firing rate can represent different information. How does the geometry of activity relate to visual search?",
+    "author": "Jie Zhang and Shuo Wang",
+    "publication": "PLOS Biology 24(12), e3004097",
+    "published": "2026-12-10",
+    "source_title": "Neural manifolds dynamically encode and transform visual category and attentional information to support human goal-directed visual search",
+    "source_url": "https://doi.org/10.1371/journal.pbio.3004097"
+  },
+  {
     "slug": "can-artificial-intelligence-turn-predictions-into-scientific-explanations",
     "title": "Can artificial intelligence turn predictions into scientific explanations?",
     "date": "2026-12-23",

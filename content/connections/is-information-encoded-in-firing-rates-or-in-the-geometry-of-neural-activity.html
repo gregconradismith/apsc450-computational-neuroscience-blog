@@ -1,0 +1,60 @@
+<p>Peer-reviewed original research; open access. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13854938/">Full text</a> · <a href="https://osf.io/8sk72/">Data and analysis code</a>.</p>
+
+<h2>Central argument</h2>
+<p>A population's mean firing rate can conceal important differences in its representation of stimuli. This is not an alternative to firing-rate coding: the geometry of population activity is constructed from those individual rates. Each neuron contributes one coordinate to a population activity vector; a <strong>neural manifold</strong> describes collective structure within that space.</p>
+<figure style="max-width:30em;margin:1.6em auto">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 320" width="340" height="320" role="img" aria-labelledby="geometry-title geometry-desc" style="display:block;width:100%;height:auto;font-family:sans-serif">
+    <title id="geometry-title">Same mean firing rate, distinct population vectors</title>
+    <desc id="geometry-desc">Neuron 1 and neuron 2 rates are plotted on perpendicular axes from zero to ten hertz. Two points A at two and eight and B at eight and two lie on the same constant-mean line, perpendicular to the equal-rate axis. Both project to the point five, five; a downstream difference readout distinguishes them.</desc>
+    <rect x="1" y="1" width="338" height="318" rx="10" fill="#f7fafb" stroke="#ccd7dd"></rect>
+    <g stroke="#dde6e9" fill="none" stroke-width="1"><path d="M54 24V224 M54 224H254"></path>
+<path d="M94 24V224 M54 184H254"></path>
+<path d="M134 24V224 M54 144H254"></path>
+<path d="M174 24V224 M54 104H254"></path>
+<path d="M214 24V224 M54 64H254"></path>
+<path d="M254 24V224 M54 24H254"></path></g>
+    <path d="M54 24V224H254" stroke="#253e4c" stroke-width="1.5" fill="none"></path>
+    <g font-size="11" fill="#435b68"><text x="54" y="241" text-anchor="middle">0</text><text x="45" y="228" text-anchor="end">0</text>
+<text x="94" y="241" text-anchor="middle">2</text><text x="45" y="188" text-anchor="end">2</text>
+<text x="134" y="241" text-anchor="middle">4</text><text x="45" y="148" text-anchor="end">4</text>
+<text x="174" y="241" text-anchor="middle">6</text><text x="45" y="108" text-anchor="end">6</text>
+<text x="214" y="241" text-anchor="middle">8</text><text x="45" y="68" text-anchor="end">8</text>
+<text x="254" y="241" text-anchor="middle">10</text><text x="45" y="28" text-anchor="end">10</text></g>
+    <path d="M54 224L254 24" stroke="#7f9098" stroke-width="1.5" stroke-dasharray="5 4" fill="none"></path>
+    <path d="M54 24L254 224" stroke="#16836b" stroke-width="1.6" stroke-dasharray="5 4" fill="none"></path>
+    <path d="M94 64L214 184" stroke="#16836b" stroke-width="2.6" fill="none"></path>
+    <circle cx="94" cy="64" r="5.5" fill="#376cb0" stroke="#fff" stroke-width="1.5"></circle>
+    <circle cx="214" cy="184" r="5.5" fill="#ba6112" stroke="#fff" stroke-width="1.5"></circle>
+    <circle cx="154" cy="124" r="4" fill="#7f9098" stroke="#fff" stroke-width="1"></circle>
+    <g font-size="12" font-weight="600">
+      <text x="105" y="58" fill="#376cb0">A (2, 8)</text>
+      <text x="225" y="180" fill="#ba6112">B (8, 2)</text>
+      <text x="164" y="116" fill="#647888">(5, 5)</text>
+    </g>
+    <g font-size="11" fill="#435b68">
+      <text x="260" y="26">Mean-rate</text><text x="260" y="39">axis</text>
+      <text x="260" y="216" fill="#16836b">Constant</text><text x="260" y="229" fill="#16836b">mean</text>
+      <text x="154" y="260" text-anchor="middle">Neuron 1 firing rate (Hz)</text>
+      <text transform="translate(17 124) rotate(-90)" text-anchor="middle">Neuron 2 firing rate (Hz)</text>
+    </g>
+    <rect x="18" y="276" width="304" height="30" rx="5" fill="#e5f2ef"></rect>
+    <text x="170" y="295" font-size="13" fill="#23534a" font-weight="600" text-anchor="middle">Mean for both A and B: 5 Hz</text>
+  </svg>
+  <figcaption>Illustrative two-neuron example, not experimental data. Both vectors have the same projection onto the mean-rate axis; their difference lies perpendicular to that axis. A readout proportional to neuron 1 minus neuron 2 would distinguish them.</figcaption>
+</figure>
+<p>Zhang and Wang reanalyzed single-neuron recordings and eye tracking from ten patients performing visual search. They used population trajectories and principal component analysis to characterize category and attentional representations in medial temporal and medial frontal cortex (MTL and MFC).</p>
+<ul>
+  <li>Population patterns differentiated target from distractor fixations even when the average across neurons did not (Figure 2).</li>
+  <li>Target representations became more compact upon re-fixation; distractor representations became more dispersed after locating a target (Figure 3).</li>
+  <li>In MFC, faster searches were associated with larger distances between target representations, especially after removing the mean-rate component (Figure 4). This association was not detected in MTL.</li>
+</ul>
+<p><strong>Limitation:</strong> Some analyses combine condition-averaged activity from different sessions rather than preserving simultaneous trial-by-trial fluctuations. The relationship to search speed is correlational, not evidence that the brain necessarily reads out those particular geometric coordinates.</p>
+
+<section id="course-fit">
+<h2>Where this fits in the course</h2>
+<p>Use this reading for <strong>March 11 — <a href="@@BASE@@feature-detectors-what-the-frogs-eye-tells-the-frogs-brain/">Feature detectors and neural representation</a></strong>. Extend Lettvin and colleagues' work and the grandmother-cell discussion from single-neuron selectivity to distributed population representations that change with behavioral goals.</p>
+<p>Connect it to <a href="@@BASE@@information-and-physical-computation/">February 11 — Information, representation, and physical computation</a>: distinguish information available in a population vector from the physical computation that makes use of it. See the <a href="@@BASE@@calendar-spring-2027/">tentative calendar</a>. Focus on Figures 1–4, especially the decomposition in Figure 4. Elementary coordinate geometry is sufficient for the main idea; reproducing the analysis could be a capstone project.</p>
+</section>
+
+<h2>Discussion question</h2>
+<p>How could an experiment establish that downstream neurons actually exploit the geometry of population activity, rather than that geometry merely being a useful mathematical description for neuroscientists?</p>
