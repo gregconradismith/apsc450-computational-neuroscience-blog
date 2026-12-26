@@ -1,5 +1,17 @@
 [
   {
+    "slug": "does-the-motor-cortex-generate-its-own-dynamics",
+    "title": "Does the motor cortex generate its own dynamics?",
+    "date": "2026-12-26",
+    "source": "does-the-motor-cortex-generate-its-own-dynamics.html",
+    "summary": "Similar cortical trajectories can arise from recurrent interactions or time-varying input. How can we distinguish these mechanisms?",
+    "author": "H. Mao, B. A. Hasse, and A. B. Schwartz",
+    "publication": "Nature Communications",
+    "published": "2026-12-07",
+    "source_title": "Continuous input drives motor cortical dynamics during reaching",
+    "source_url": "https://doi.org/10.1038/s41467-026-79438-0"
+  },
+  {
     "slug": "is-information-encoded-in-firing-rates-or-in-the-geometry-of-neural-activity",
     "title": "Is information encoded in firing rates or in the geometry of neural activity?",
     "date": "2026-12-24",
