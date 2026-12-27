@@ -1,5 +1,17 @@
 [
   {
+    "slug": "does-the-thalamic-alpha-rhythm-perform-a-computation",
+    "title": "Does the thalamic alpha rhythm perform a computation?",
+    "date": "2026-12-27",
+    "source": "does-the-thalamic-alpha-rhythm-perform-a-computation.html",
+    "summary": "A conductance-based relay-cell model suggests that the awake alpha rhythm marks a state capable of selective temporal filtering.",
+    "author": "Kees McGahan, Michelle McCarthy, and Nancy Kopell",
+    "publication": "PLOS Computational Biology 22(10), e1014654",
+    "published": "2026-10-08",
+    "source_title": "Awake alpha bursting emerges as the dynamic working state in a lateral geniculate thalamocortical cell model",
+    "source_url": "https://doi.org/10.1371/journal.pcbi.1014654"
+  },
+  {
     "slug": "does-the-motor-cortex-generate-its-own-dynamics",
     "title": "Does the motor cortex generate its own dynamics?",
     "date": "2026-12-26",
