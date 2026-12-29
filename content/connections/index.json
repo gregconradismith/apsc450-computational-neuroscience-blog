@@ -1,5 +1,17 @@
 [
   {
+    "slug": "how-can-a-synapse-learn-from-an-error-that-occurs-later",
+    "title": "How can a synapse learn from an error that occurs later?",
+    "date": "2026-12-29",
+    "source": "how-can-a-synapse-learn-from-an-error-that-occurs-later.html",
+    "summary": "Recurrent dynamics and synaptic eligibility traces provide distinct ways to bridge the gap between earlier activity and later prediction error.",
+    "author": "Julian Ng-Kee-Kwong, Mufeng Tang, Thomas Akam, and Rafal Bogacz",
+    "publication": "PLOS Computational Biology 22(12), e1014545",
+    "published": "2026-12-22",
+    "source_title": "Learning complex temporal dependencies via local synaptic plasticity",
+    "source_url": "https://doi.org/10.1371/journal.pcbi.1014545"
+  },
+  {
     "slug": "does-the-thalamic-alpha-rhythm-perform-a-computation",
     "title": "Does the thalamic alpha rhythm perform a computation?",
     "date": "2026-12-27",

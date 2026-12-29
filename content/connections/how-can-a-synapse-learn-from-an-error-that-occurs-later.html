@@ -1,0 +1,43 @@
+<p>Peer-reviewed original research; open access (uncorrected proof as of December 29, 2026). <a href="https://doi.org/10.1371/journal.pcbi.1014545">Full text</a> · <a href="https://github.com/jngkeekwong/bioplausible_temporal_learning_2026">Simulation code</a>.</p>
+
+<h2>Central argument</h2>
+<p>How can a network identify which earlier synaptic events contributed to a prediction error now? Backpropagation through time (BPTT) addresses this by differentiating through a sequence of recurrent states. Ng-Kee-Kwong and colleagues instead investigate temporal predictive coding (tPC), with prediction-error-dependent local plasticity. Its updates coincide with those of BPTT truncated to one step under particular conditions, but the inference dynamics can produce different learning behavior. Recurrent activity carries recent context, and hierarchical recurrence helps retain context despite distracting inputs.</p>
+
+<figure style="max-width:32em;margin:1.6em auto">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 248" width="340" height="248" role="img" aria-labelledby="trace-title trace-desc" style="display:block;width:100%;height:auto;font-family:sans-serif">
+    <title id="trace-title">Delayed prediction error and synaptic eligibility</title>
+    <desc id="trace-desc">Three time-aligned traces show a brief early activity event, a decaying eligibility trace that persists after activity ends, and a later prediction error. The error overlaps the eligibility trace but not the activity event.</desc>
+    <rect x="1" y="1" width="338" height="246" rx="10" fill="#f7fafb" stroke="#ccd7dd"></rect>
+    <g font-size="12" font-weight="600" fill="#253e4c">
+      <text x="14" y="25">Earlier activity</text>
+      <text x="14" y="86">Eligibility trace</text>
+      <text x="14" y="147">Prediction error</text>
+    </g>
+    <g stroke="#a0aeb4" stroke-width="1.1" fill="none">
+      <path d="M16 62H324M16 123H324M16 184H324"></path>
+      <path d="M86 33V187M228 33V187" stroke-dasharray="4 4"></path>
+    </g>
+    <path d="M16 62H76L86 36L96 62H324" stroke="#376cb0" stroke-width="2.4" fill="none" stroke-linejoin="round"></path>
+    <path d="M16 123H86V93C128 100 168 110 228 116S290 120 324 122" stroke="#21806b" stroke-width="2.4" fill="none"></path>
+    <circle cx="228" cy="116" r="4" fill="#21806b"></circle>
+    <path d="M16 184H218L228 153L238 184H324" stroke="#b66a2c" stroke-width="2.4" stroke-linejoin="round" fill="none"></path>
+    <g font-size="11" fill="#435b68" text-anchor="middle">
+      <text x="86" y="202">Activity</text><text x="228" y="202">Later error</text>
+      <text x="170" y="236">Illustrative timing, not measured data</text>
+    </g>
+    <path d="M16 218H318L311 214M318 218L311 222" stroke="#647888" fill="none"></path>
+    <text x="170" y="215" font-size="10" fill="#435b68" text-anchor="middle">time</text>
+  </svg>
+  <figcaption>Conceptual illustration: an earlier event can influence plasticity when a subsequent error arrives if a local eligibility trace persists. The error and trace jointly determine the update; the trace alone is not a weight change.</figcaption>
+</figure>
+
+<p>In the eligibility-trace extension (tPC-E), earlier activity leaves a transient local variable that can be combined with a subsequent prediction error. In the delayed-cue task (Figure 6), ordinary tPC struggles even with relatively short gaps, whereas tPC-E and eligibility propagation (e-prop) learn to reproduce the cue after longer gaps. <strong>Limitation:</strong> these are rate-network simulations on simplified tasks. Locality of an update is a constraint on a candidate biological algorithm, not evidence that real synapses receive the required error signals or implement the proposed trace.</p>
+
+<section id="course-fit">
+<h2>Where this fits in the course</h2>
+<p><strong>March 25 — <a href="@@BASE@@therecentexcitmentaboutneuralnetworks/">The recent excitement about neural networks</a>.</strong> Extend Crick's commentary and the credit-assignment workbench from spatial credit assignment in a feedforward network to temporal credit assignment in a recurrent network. Compare the information a synapse would require in each algorithm, rather than treating successful learning as evidence of its biological implementation.</p>
+<p><strong>March 30 — <a href="@@BASE@@_-spike-timing-dependent-plasticity/">Hebbian synapses and spike-timing-dependent plasticity</a>.</strong> Contrast the pairwise timing window in the existing workbench with eligibility traces and instructive signals discussed in the optional behavioral timescale plasticity reading. The paper's time steps are not calibrated to those physiological timescales. Focus on Figures 1, 3, 5 and 6; Figure 6 is the natural starting point for a capstone replication. See the <a href="@@BASE@@calendar-spring-2027/">tentative calendar</a>.</p>
+</section>
+
+<h2>Discussion question</h2>
+<p>What experimental evidence could distinguish a memory of previous activity maintained by recurrent neural dynamics from a memory maintained by transient biochemical states at individual synapses?</p>
